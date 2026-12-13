@@ -1,7 +1,9 @@
 <script lang="ts" generics="T">
 import type { ConfigStore } from "rune-lab/core";
 import type { Snippet } from "svelte";
-import AppSettingSelector from "./AppSettingSelector.svelte";
+import AppSettingSelector, {
+	type SelectorGroup,
+} from "./AppSettingSelector.svelte";
 
 interface Props {
 	/** ConfigStore instance to bind to */
@@ -18,20 +20,35 @@ interface Props {
 	triggerLabel: Snippet<[T]>;
 	/** Snippet to render each option in the dropdown */
 	item: Snippet<[T]>;
+	/** Optional tooltip override; defaults to the active item's id */
+	tooltip?: string;
 	/** Dropdown direction */
 	direction?: "top" | "bottom" | "left" | "right" | "end" | "auto";
 	/** Whether to show responsive mobile modal */
 	responsive?: boolean;
+	/** Grid column count inside the popover ("auto" scales 1/2/3 by item count) */
+	columns?: 1 | 2 | 3 | "auto";
+	/** Whether to show a filter input ("auto" enables when > 10 items) */
+	searchable?: boolean | "auto";
+	/** Optional filter tabs (e.g. Light / Dark for ThemeSelector) */
+	groups?: SelectorGroup<T>[];
+	/** Optional custom text extractor for search filtering */
+	searchText?: (option: T) => string;
 }
 
 let {
 	store,
 	idKey,
 	items,
+	tooltip,
 	triggerLabel,
 	item,
 	direction = "bottom",
 	responsive = true,
+	columns = "auto",
+	searchable = "auto",
+	groups = [],
+	searchText,
 }: Props = $props();
 
 let active = $derived(store.get(store.current) ?? store.available[0]);
@@ -50,9 +67,13 @@ let available = $derived(items ?? store.available);
 <AppSettingSelector
   value={active}
   options={available}
-  tooltip={String((active as Record<string, unknown>)[idKey])}
+  tooltip={tooltip ?? String((active as Record<string, unknown>)[idKey])}
   {direction}
   {responsive}
+  {columns}
+  {searchable}
+  {groups}
+  {searchText}
   triggerLabel={_triggerLabel}
   item={_item}
 />

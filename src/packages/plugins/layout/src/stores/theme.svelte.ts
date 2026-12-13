@@ -76,12 +76,26 @@ export function createThemeStore(
 	applyTheme(String(store.current));
 
 	if (BROWSER) {
-		queueMicrotask(() => {
+		// The CSS is the single source of truth for themes. Sync the list from
+		// it now and again once all stylesheets (lazy/linked) have loaded.
+		const sync = () => {
 			const discovered = discoverThemesFromCSS();
-			if (discovered.length > 0) {
-				store.addItems(discovered);
+			if (discovered.length === 0) return;
+			store.addItems(discovered);
+			const names = new Set(discovered.map((t) => t.name));
+			// Drop the placeholder for a saved theme that no longer exists in CSS.
+			store.available = [
+				SYSTEM,
+				...discovered,
+			];
+			if (store.current !== SYSTEM.name && !names.has(String(store.current))) {
+				store.set(SYSTEM.name);
 			}
-		});
+		};
+		queueMicrotask(sync);
+		if (document.readyState !== "complete") {
+			window.addEventListener("load", sync, { once: true });
+		}
 	}
 
 	return store;

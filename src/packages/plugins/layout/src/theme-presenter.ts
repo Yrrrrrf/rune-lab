@@ -6,7 +6,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
 	cmyk: "CMYK",
 };
 
-function themeLabel(name: string): string {
+export function themeLabel(name: string): string {
 	if (name === "system") return "System";
 	return LABEL_OVERRIDES[name] ?? name.charAt(0).toUpperCase() + name.slice(1);
 }

@@ -10,7 +10,7 @@ class ReactiveConfigStoreImpl<T, K extends keyof T>
 {
 	#vanilla: VanillaConfigStoreImpl<T, K>;
 	#current = $state<T[K]>(null!);
-	#available = $state<T[]>([]);
+	#available = $state.raw<T[]>([]);
 
 	constructor(options: ConfigStoreOptions<T, K>) {
 		this.#vanilla = new VanillaConfigStoreImpl(options);
@@ -33,6 +33,7 @@ class ReactiveConfigStoreImpl<T, K extends keyof T>
 		return this.#available;
 	}
 	set available(val: T[]) {
+		this.#vanilla.available = val;
 		this.#available = val;
 	}
 
