@@ -1,5 +1,33 @@
 {
 	"$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-	"entry": ["src/**", "apps/lab/**"],
-	"ignorePatterns": ["scripts/**.ts"]
+	"entry": [
+		"src/packages/core/src/mod.ts",
+		"src/packages/ui/src/mod.ts",
+		"src/packages/plugins/*/src/mod.ts",
+		"src/**/*.test.ts",
+		"apps/*/src/routes/**",
+		"apps/*/src/app.d.ts",
+		"apps/*/vite.config.mts",
+		"vite.config.ts",
+		"scripts/manifest.ts"
+	],
+	"ignoreDependencies": [
+		"@chenglou/pretext",
+		"@sveltejs/adapter-static",
+		"@sveltejs/kit",
+		"@sveltejs/vite-plugin-svelte",
+		"@tailwindcss/vite",
+		"daisyui",
+		"dinero.js",
+		"effect",
+		"esm-env",
+		"hotkeys-js",
+		"iconify-icon",
+		"svelte",
+		"tailwindcss",
+		"up-fetch"
+	],
+	"rules": {
+		"unused-class-member": "off"
+	}
 }

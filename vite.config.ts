@@ -40,6 +40,8 @@ const svelteProject = (name: string, root: string) => ({
 		environment: "jsdom",
 		setupFiles: ["@testing-library/jest-dom/vitest"],
 		globals: true,
+		// Load vite-plus/test through the runner, or it can bring a second runner copy.
+		server: { deps: { inline: [/vite-plus/] } },
 		exclude: [
 			"**/node_modules/**",
 			"**/.git/**",

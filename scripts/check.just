@@ -57,4 +57,4 @@ types *flags:
 [doc('Run all check quality gates, changing no source file (pass -v for detailed logs, -p for parallel)')]
 [group('check')]
 [positional-arguments]
-check *args: fmt-check lint (types args)
+check *args: fmt-check lint audit (types args)
