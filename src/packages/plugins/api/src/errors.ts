@@ -21,3 +21,6 @@ export function describeApiError(cause: unknown): ApiFailure {
 	if (cause instanceof TypeError) return { kind: "network", message, cause };
 	return { kind: "unknown", message, cause };
 }
+
+export const aborted = (message: string): DOMException =>
+	new DOMException(message, "AbortError");
