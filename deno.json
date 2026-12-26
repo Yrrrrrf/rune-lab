@@ -1,5 +1,7 @@
 {
+	"name": "rune-lab",
 	"version": "0.5.5",
+	"exports": "./src/packages/ui/src/mod.ts",
 	"description": "A modern, extensible plugin-based UI shell for Svelte 5 applications",
 	"license": "MIT",
 	"readme": "README.md",
@@ -21,7 +23,6 @@
 	"imports": {
 		"svelte": "npm:svelte@5.63.0",
 		"vite-plus": "npm:vite-plus@1.12.0",
-		"typescript": "npm:typescript@6.0.3",
 		"tsrs": "npm:tsrs@7.1.0",
 		"@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@7.4.0",
 		"effect": "npm:effect@^3",

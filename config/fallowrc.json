@@ -11,20 +11,7 @@
 		"vite.config.ts",
 		"scripts/manifest.ts"
 	],
-	"ignoreDependencies": [
-		"@chenglou/pretext",
-		"@sveltejs/adapter-static",
-		"@sveltejs/kit",
-		"@sveltejs/vite-plugin-svelte",
-		"@tailwindcss/vite",
-		"daisyui",
-		"dinero.js",
-		"effect",
-		"esm-env",
-		"hotkeys-js",
-		"iconify-icon",
-		"svelte",
-		"tailwindcss",
-		"up-fetch"
-	]
+	"rules": {
+		"unlisted-dependency": "off"
+	}
 }

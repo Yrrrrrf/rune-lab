@@ -17,7 +17,7 @@ build:
     # * Package every member in one pass. This must run before build/package.json exists:
     #   its "type": "module" would give build/ another module format than src/ (TS18125).
     ^{{ EXEC }}@sveltejs/package@4.0.1 -i src/packages -o build/dist
-    # * Generate build/package.json (exports & deps derived from scripts/plugins.ts)
+    # * Generate build/package.json (all read from the deno.json files)
     deno run -A scripts/manifest.ts
     # * Drop dev files, rewrite .ts→.js imports, inline the version, verify exports
     nu scripts/build.nu

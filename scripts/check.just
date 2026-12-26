@@ -19,13 +19,13 @@ lint:
 [group('check')]
 [positional-arguments]
 audit *flags:
-    ^{{ CLI }} exec {{ flags }} --title AUDIT -- {{ EXEC }}fallow@4.0.1 -c config/fallowrc.json
+    ^{{ CLI }} exec {{ flags }} --title AUDIT -- {{ EXEC }}fallow -c config/fallowrc.json
 
 [doc('Check code health')]
 [group('check')]
 [positional-arguments]
 health *flags:
-    ^{{ CLI }} exec {{ flags }} --title HEALTH -- {{ EXEC }}fallow@4.0.1 health --score -c config/fallowrc.json
+    ^{{ CLI }} exec {{ flags }} --title HEALTH -- {{ EXEC }}fallow health --score -c config/fallowrc.json
 
 TYPES_RULES := '''
 [
@@ -35,7 +35,7 @@ TYPES_RULES := '''
     "engine": "svelte-check-native",
     "cwd": "src",
     "env": { "SVN_ENGINE": "tsrs" },
-    "command": ["{exec}svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
+    "command": ["{exec}svelte-check-native@2.2.1", "--tsconfig", "./tsconfig.json"]
   },
   {
     "packages": "apps/*",
@@ -43,7 +43,7 @@ TYPES_RULES := '''
     "engine": "svelte-check-native",
     "cwd": "{package}",
     "env": { "SVN_ENGINE": "tsrs" },
-    "command": ["{exec}svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
+    "command": ["{exec}svelte-check-native@2.2.1", "--tsconfig", "./tsconfig.json"]
   }
 ]
 '''

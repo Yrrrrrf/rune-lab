@@ -5,7 +5,6 @@
 	},
 	"imports": {
 		"svelte": "npm:svelte@^5",
-		"@inlang/paraglide-js": "npm:@inlang/paraglide-js@2",
 		"dinero.js": "npm:dinero.js@^2"
 	}
 }

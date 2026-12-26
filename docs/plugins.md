@@ -118,7 +118,7 @@ plugin would import each other.
 ### Add one to this repo
 
 1. Create `src/packages/plugins/<name>/` with a `deno.json` and `src/mod.ts`.
-2. Add it to `workspace` in the root `deno.json`, to `scripts/plugins.ts`, to
+2. Add it to `workspace` in the root `deno.json`, to
    `paths` in `src/tsconfig.json`, and to the aliases and projects in
    `vite.config.ts`.
 3. Run `just ci` and `just build`.

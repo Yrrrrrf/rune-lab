@@ -74,8 +74,10 @@ text, so emoji work.
 1. Compile the translations with Paraglide.
 2. Package all of `src/packages` with `@sveltejs/package`: code in `dist/src`,
    types in `dist/types`.
-3. `scripts/manifest.ts` writes `package.json` from the root `deno.json` and the
-   registry in `scripts/plugins.ts`.
+3. `scripts/manifest.ts` writes `package.json` from the `deno.json` files: the root
+   gives the name, version and list of members, each member its export and
+   dependencies. A dependency that every app in `apps/` also declares becomes a
+   peer dependency. The build stops if the code imports an undeclared package.
 4. `scripts/build.nu` removes development files, sets the version and checks that
    every export exists.
 
@@ -92,6 +94,12 @@ The root `deno.json` is the only place the version is set.
 | `just ci`      | `test` and `check`                                                  |
 | `just publish` | Build and publish to npm                                            |
 
-fallow, the audit tool, only reads `package.json`, and this repo declares its
-dependencies in `deno.json`. When you add one, also add it to `ignoreDependencies`
-in `config/fallowrc.json`.
+## TypeScript
+
+Type checks run on `tsrs`, the Rust port of TypeScript 7.1. The `contentMappers`
+line in `src/tsconfig.json` lets it read `.svelte` files.
+
+SvelteKit uses `tsrs` as well, through the pipes of a child process, which Deno
+refuses with `EBADF`. `config/deno-pipes.ts` works around that, and each app's
+`vite.config.mts` imports it. It can go once
+[tsrs#1436](https://github.com/oxc-project/tsrs/issues/1436) is solved.

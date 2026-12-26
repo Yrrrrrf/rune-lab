@@ -1,3 +1,4 @@
+import "../../config/deno-pipes.ts"; // SvelteKit + tsrs under Deno, see the file
 // vite plus
 
 // sveltekit
