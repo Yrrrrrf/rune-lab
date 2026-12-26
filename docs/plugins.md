@@ -1,0 +1,230 @@
+# Plugins
+
+`RuneProvider` loads only the plugins you pass it. Settings for a plugin go in
+`config.pluginConfig`, by plugin id and then slot name.
+
+| Import              | Requires                               | Gives you                                           |
+| ------------------- | -------------------------------------- | --------------------------------------------------- |
+| `rune-lab/layout`   | –                                      | Workspace layout, themes, status bar, text engine   |
+| `rune-lab/palettes` | `layout`                               | Command palette, shortcuts, toasts, settings window |
+| `rune-lab/i18n`     | –                                      | Languages, currencies, money components             |
+| `rune-lab/api`      | –                                      | HTTP client with environments and health checks     |
+| `rune-lab/observer` | `layout`                               | Developer shell to inspect plugins and storage      |
+| `rune-lab/corpo`    | `layout`, `palettes`, `i18n` and `api` | Company branding and a ready-made app shell         |
+
+Every store has an accessor, such as `getThemeStore()` or `getToastStore()`. Call
+it while a component initializes, not inside an event handler.
+
+## Create a plugin
+
+A plugin is four small files. This one adds a counter, saves it, and puts a toggle
+in the settings window.
+
+```ts
+// counter/store.svelte.ts
+import type { SlotContext } from "rune-lab/core";
+
+export function createCounterStore({ persistence }: SlotContext<unknown>) {
+	let count = $state(Number(persistence.get("count") ?? 0));
+	let visible = $state(true);
+	return {
+		get count() {
+			return count;
+		},
+		get visible() {
+			return visible;
+		},
+		set visible(value: boolean) {
+			visible = value;
+		},
+		increment() {
+			count += 1;
+			persistence.set("count", String(count));
+		},
+	};
+}
+
+export type CounterStore = ReturnType<typeof createCounterStore>;
+```
+
+```ts
+// counter/context.ts
+import { createAccessor } from "rune-lab";
+import type { CounterStore } from "./store.svelte.ts";
+
+export const COUNTER_ID = "my-app.counter";
+export const getCounterStore = createAccessor<CounterStore>(
+	COUNTER_ID,
+	"counter",
+);
+```
+
+```svelte
+<!-- counter/Counter.svelte -->
+<script lang="ts">
+	import { getCounterStore } from "./context.ts";
+
+	const counter = getCounterStore();
+</script>
+
+{#if counter.visible}
+	<button type="button" class="btn" onclick={counter.increment}>
+		{counter.count}
+	</button>
+{/if}
+```
+
+```ts
+// counter/plugin.ts
+import { definePlugin, defineSettings, defineSlot } from "rune-lab/core";
+import { COUNTER_ID } from "./context.ts";
+import Counter from "./Counter.svelte";
+import { createCounterStore } from "./store.svelte.ts";
+
+export const counter = definePlugin({
+	id: COUNTER_ID,
+	slots: {
+		counter: defineSlot({ create: createCounterStore, persist: true }),
+	},
+	overlays: [Counter],
+	settings: defineSettings({
+		id: "counter",
+		label: "Counter",
+		fields: [
+			{
+				id: "counter.visible",
+				label: "Show the counter",
+				type: "toggle",
+				target: { type: "store", storeId: "counter", property: "visible" },
+			},
+		],
+	}),
+});
+```
+
+Then pass it along: `<RuneProvider plugins={[layout, palettes, counter]}>`.
+
+Keep the accessor in `context.ts`. If it lived in `plugin.ts`, the component and the
+plugin would import each other.
+
+| Option          | Use it to                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| `requires`      | List the plugins that must be loaded too                                                 |
+| `slots`         | Create stores. `dependsOn` gives one store access to another, `config` validates options |
+| `overlays`      | Mount components for the whole app                                                       |
+| `settings`      | Add fields to the settings window                                                        |
+| `contributions` | Add items to a shared list: `settingsSections`, `statusbar` or `rootTakeover`            |
+
+### Add one to this repo
+
+1. Create `src/packages/plugins/<name>/` with a `deno.json` and `src/mod.ts`.
+2. Add it to `workspace` in the root `deno.json`, to `scripts/plugins.ts`, to
+   `paths` in `src/tsconfig.json`, and to the aliases and projects in
+   `vite.config.ts`.
+3. Run `just ci` and `just build`.
+
+## api
+
+```svelte
+<script lang="ts">
+	import { RuneProvider } from "rune-lab";
+	import { api, type ApiConfig } from "rune-lab/api";
+
+	const apiConfig: ApiConfig = {
+		environments: [
+			{ id: "dev", label: "Development", baseUrl: "http://localhost:8000/" },
+			{
+				id: "prod",
+				label: "Production",
+				baseUrl: "https://api.example.com/",
+				getToken: () => session.accessToken,
+			},
+		],
+		initialEnvironment: "dev",
+		health: { path: "health" },
+	};
+</script>
+
+<RuneProvider
+	plugins={[api]}
+	config={{ pluginConfig: { "rune-lab.api": { api: apiConfig } } }}
+>
+	{@render children()}
+</RuneProvider>
+```
+
+In a component:
+
+```ts
+const api = getApiStore();
+const order = await api.post("/orders", { quantity: 2 });
+const customer = await api.get("/customers/42", { schema: CustomerSchema });
+```
+
+- **Requests:** `get`, `post`, `put`, `patch`, `delete` and `request`. Paths are
+  relative to the environment's `baseUrl`. With a `schema` the response is validated
+  and typed; without one it is `unknown`.
+- **Errors:** failures reject with the original error. Use `isResponseError` to read
+  the status, or `describeApiError` for a message.
+- **Limits:** 10 seconds per request and no automatic retries, unless you change them.
+- **Environments:** `setEnvironment(id)` cancels pending requests. Use
+  `onEnvironmentChange` to clear your own caches. Tokens are never saved.
+- **Health:** one check at startup if `health` is set. `monitoring: true` repeats it
+  every 30 seconds while the page is visible.
+- **UI:** `<APIMonitor showEnvironmentSelector showDetails />`, or `floating`.
+- **Without Svelte:** `createApiClient(config)` is the same client. On a server,
+  create one per request; never share one that carries a user's token.
+- **SurrealDB:** `surrealApiBaseUrl(server, namespace, database)` returns the base
+  URL for `DEFINE API` routes.
+- **Raw queries:** `execRaw` needs an endpoint in your backend, set with
+  `execRaw: { path }`. The server must decide who may run what.
+
+## corpo
+
+`CorpoShell` replaces `RuneProvider`: it registers `layout`, `palettes`, `i18n`,
+`api` and `corpo`, then draws the branded shell.
+
+```svelte
+<script lang="ts">
+	import { CorpoShell } from "rune-lab/corpo";
+	import { company } from "@acme/sdk";
+</script>
+
+<CorpoShell
+	corpo={{ company, variant: "internal" }}
+	api={apiConfig}
+	config={{ app: { name: "Acme CRM", version: "1.0.0" } }}
+>
+	{@render children()}
+</CorpoShell>
+```
+
+Keep `company` in one shared place and reuse it in every app:
+
+```ts
+import type { CompanyBrand } from "rune-lab/corpo";
+
+export const company = {
+	name: "Acme",
+	tagline: "Tools for your team.",
+	homeHref: "/",
+	logo: { src: "/brand/logo.svg" }, // or { icon: "lucide:building-complex" }
+	links: [{ id: "privacy", label: "Privacy", href: "/privacy" }],
+} satisfies CompanyBrand;
+```
+
+| Variant    | Layout          | Footer | Status bar | Command and settings buttons |
+| ---------- | --------------- | ------ | ---------- | ---------------------------- |
+| `consumer` | Normal page     | On     | Off        | Off                          |
+| `internal` | Workspace       | Off    | On         | On                           |
+| `docs`     | Workspace, docs | Off    | Off        | Off                          |
+
+- **Regions:** turn any of them on or off with `regions: { footer: true }`. Replace
+  their content with the snippets `header`, `navigation`, `workspaceStrip`,
+  `detail`, `statusbar` and `footer`. The snippet `actions` adds buttons.
+- **Navigation:** pass links in `corpo.navigation`, and the current URL in
+  `activeHref`.
+- **Changes at runtime:** `getCorpoStore().configure(next)` or
+  `.setRegion("footer", false)`.
+- **With your own `RuneProvider`:** pass it `{...createCorpoIntegration({ corpo })}`
+  and put `CorpoLayout` inside. `CorpoShell` can't be nested in a provider.

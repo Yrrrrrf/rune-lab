@@ -26,8 +26,5 @@
 		"svelte",
 		"tailwindcss",
 		"up-fetch"
-	],
-	"rules": {
-		"unused-class-member": "off"
-	}
+	]
 }

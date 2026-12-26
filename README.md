@@ -53,6 +53,16 @@ unstyled:
 Adjust the `@source` path to wherever `rune-lab` actually resolves to inside
 your `node_modules`.
 
+### Icons
+
+Rune Lab's own icons work without any setup. To use any other
+[Iconify](https://icon-sets.iconify.design) name, like `mdi:home`, install
+`iconify-icon` and import it once in the browser:
+
+```ts
+onMount(() => import("iconify-icon"));
+```
+
 ### Preventing theme flash
 
 A persisted theme hydrates during component init — after first paint in SPA
@@ -92,7 +102,7 @@ default. Most apps want at least `layout` and `palettes` (which requires
 	import type { Snippet } from "svelte";
 	import AppLayout from "./AppLayout.svelte";
 
-	import faviconUrl from "$lib/assets/img/rune.png";
+	import faviconUrl from "../lib/assets/img/rune.png";
 
 	let { children }: { children: Snippet } = $props();
 </script>
@@ -135,7 +145,7 @@ startup and names what it needs:
 
 ## Plugins
 
-Rune Lab is modular. Plugins are documented in their respective directories:
+[The plugin guide](https://github.com/Yrrrrrf/rune-lab/blob/main/docs/plugins.md) covers how to configure them and create your own:
 
 - **Layout Plugin (`rune-lab/layout`)** — workspace layout shell,
   theming (`data-theme`, daisyUI themes), and the pretext text engine.
@@ -149,6 +159,11 @@ Rune Lab is modular. Plugins are documented in their respective directories:
   health monitoring.
 - **Corpo Plugin (`rune-lab/corpo`)** — requires `layout`, `palettes`, `i18n` and
   `api`: company branding and app chrome. `CorpoShell` registers all of them.
+
+## Documentation
+
+- [Architecture](https://github.com/Yrrrrrf/rune-lab/blob/main/docs/ARCHITECTURE.md): how the kernel, stores and build work.
+- [Plugins](https://github.com/Yrrrrrf/rune-lab/blob/main/docs/plugins.md): the bundled plugins and how to create one.
 
 ## License
 
