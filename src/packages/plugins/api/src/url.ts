@@ -1,6 +1,6 @@
 import { ApiConfigurationError } from "./errors.ts";
 
-export function resolveBaseUrl(base: string, origin?: string): URL {
+function resolveBaseUrl(base: string, origin?: string): URL {
 	let url: URL;
 	try {
 		url = new URL(

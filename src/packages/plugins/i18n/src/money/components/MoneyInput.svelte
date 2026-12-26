@@ -17,8 +17,7 @@
 </script>
 
 <script lang="ts">
-	import { DEV } from "esm-env";
-	import { getCurrencyStore } from "../../plugin.ts";
+	import { getCurrencyStore } from "../../context.ts";
 	import { toMinorUnit } from "../primitives/money.ts";
 
 	let {
@@ -36,14 +35,8 @@
 
 	const currencyStore = getCurrencyStore();
 
-	$effect(() => {
-		if (DEV && money && unit !== "minor") {
-			console.warn(
-				"[MoneyInput] The `unit` prop is deprecated when using `money: MoneyPrimitive`. " +
-					"The unit is derived from the MoneyPrimitive instance.",
-			);
-		}
-	});
+	// A MoneyPrimitive always carries minor units.
+	const effectiveUnit = $derived(money ? "minor" : unit);
 
 	$effect(() => {
 		if (money && amount === 0) {
@@ -71,7 +64,9 @@
 			currencyStore.canConvert
 		) {
 			const minorAmount =
-				unit === "major" ? toMinorUnit(val, resolvedStorageCurrency) : val;
+				effectiveUnit === "major"
+					? toMinorUnit(val, resolvedStorageCurrency)
+					: val;
 			const convertedMinor = currencyStore.convertAmount(
 				Number(minorAmount),
 				resolvedStorageCurrency,
@@ -82,7 +77,7 @@
 			return (convertedMinor / 10 ** decimals).toFixed(decimals);
 		}
 
-		if (unit === "major") {
+		if (effectiveUnit === "major") {
 			return Number(val).toFixed(decimals);
 		}
 		if (decimals === 0) return String(val);
@@ -130,13 +125,13 @@
 			currencyStore.get(resolvedStorageCurrency)?.decimals ?? 2;
 		const minCents =
 			min !== undefined
-				? unit === "major"
+				? effectiveUnit === "major"
 					? toMinorUnit(min, resolvedStorageCurrency)
 					: min
 				: undefined;
 		const maxCents =
 			max !== undefined
-				? unit === "major"
+				? effectiveUnit === "major"
 					? toMinorUnit(max, resolvedStorageCurrency)
 					: max
 				: undefined;
@@ -148,7 +143,7 @@
 			finalStorageCents = Math.min(finalStorageCents, maxCents);
 		}
 
-		if (unit === "major") {
+		if (effectiveUnit === "major") {
 			const majorValue = finalStorageCents / 10 ** storageDecimals;
 			amount = majorValue;
 			oninput?.(majorValue);
@@ -159,7 +154,7 @@
 	}
 </script>
 
-<label class="input flex items-center gap-1" class:input-disabled={disabled}>
+<label class={["input flex items-center gap-1", disabled && "input-disabled"]}>
 	<span class="text-base-content/50 font-medium select-none">{symbol}</span>
 	<input
 		type="text"

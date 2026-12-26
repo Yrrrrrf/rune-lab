@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getT, portal } from "rune-lab/ui";
-	import { getToastStore } from "../plugin.ts";
+	import { getToastStore } from "../context.ts";
 
 	const toastStore = getToastStore();
 	const t = getT();
@@ -37,11 +37,11 @@
 </script>
 
 <div
-	use:portal
+	{@attach portal()}
 	class="toast toast-end toast-bottom z-[9999] p-4 gap-3 pointer-events-none"
 >
 	{#each toastStore.toasts as toast (toast.id)}
-		{@const styles = typeDetails[toast.type] || typeDetails.info}
+		{const styles = $derived(typeDetails[toast.type] || typeDetails.info)}
 
 		<div
 			class="toast-item alert {styles.alertColor} alert-soft pointer-events-auto relative flex w-full max-w-sm items-start gap-4 overflow-hidden rounded-xl p-4 shadow-lg backdrop-blur-xl transition-all duration-300 sm:min-w-[320px] animate-in fade-in slide-in-from-bottom-4 zoom-in-95 ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:slide-out-to-right-full"

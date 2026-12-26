@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ResourceSelector } from "rune-lab/ui";
-	import { getThemeStore } from "../plugin.ts";
+	import { getThemeStore } from "../context.ts";
 	import { themeLabel } from "../theme-presenter.ts";
 	import ThemeSwatch from "./ThemeSwatch.svelte";
 

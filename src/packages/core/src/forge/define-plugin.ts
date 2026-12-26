@@ -1,11 +1,7 @@
 import type { ContributionEntry } from "./define-contribution.ts";
 import type { SettingsSchema } from "./define-settings.ts";
 import type { BaseSlotSpec } from "./define-slot.ts";
-import {
-	getAccessorName,
-	getContextSymbol,
-	type SlotDescriptor,
-} from "./descriptors.ts";
+import { getContextSymbol, type SlotDescriptor } from "./descriptors.ts";
 
 export interface ForgedPlugin<
 	TId extends string = string,
@@ -45,7 +41,6 @@ export function definePlugin<
 		descriptors[slotName] = {
 			slotName,
 			contextKey: getContextSymbol(spec.id, slotName),
-			accessorName: getAccessorName(slotName),
 		};
 	}
 

@@ -44,7 +44,7 @@ export interface NormalizedSlot {
  * plain synchronous functions running before `ManagedRuntime.make`, so they
  * are not in an Effect context — they return `Either` rather than `Effect.fail`.
  */
-export type CompileError =
+type CompileError =
 	| MissingRequirement
 	| CircularPluginDependency
 	| CircularSlotDependency

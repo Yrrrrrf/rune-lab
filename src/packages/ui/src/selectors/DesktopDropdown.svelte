@@ -8,7 +8,7 @@
 
 <script lang="ts" generics="T">
 	import { type Snippet, tick } from "svelte";
-	import { portal } from "../actions/portal.ts";
+	import { portal } from "../attachments/portal.ts";
 
 	let {
 		options,
@@ -190,7 +190,7 @@
 </div>
 {#if tipStyle && tooltip}
 	<div
-		use:portal
+		{@attach portal()}
 		role="tooltip"
 		style={tipStyle}
 		class="rounded bg-neutral text-neutral-content text-xs px-2 py-1 shadow-lg whitespace-nowrap"
@@ -201,7 +201,7 @@
 {#if isOpen}
 	<div
 		bind:this={panelEl}
-		use:portal
+		{@attach portal()}
 		style={panelStyle}
 		class="bg-base-100 rounded-box shadow-xl border border-base-200 p-2 flex flex-col gap-2"
 	>

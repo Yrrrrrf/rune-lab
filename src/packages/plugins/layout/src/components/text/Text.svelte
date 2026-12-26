@@ -4,7 +4,7 @@
 		LayoutLine,
 		PrepareOptions,
 	} from "@chenglou/pretext";
-	import { getTextStore } from "../../plugin.ts";
+	import { getTextStore } from "../../context.ts";
 	import { resizeWidth } from "../../text/resize.ts";
 	import TextLine from "./TextLine.svelte";
 
@@ -75,7 +75,7 @@
 </script>
 
 <div
-	use:resizeWidth={(w) => (measuredWidth = w)}
+	{@attach resizeWidth((w) => (measuredWidth = w))}
 	class="rl-text-container w-full select-text"
 	style="line-height: {lineHeight}px;"
 >

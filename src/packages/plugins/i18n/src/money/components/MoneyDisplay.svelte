@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { DEV } from "esm-env";
-	import { getCurrencyStore, getLanguageStore } from "../../plugin.ts";
+	import { getCurrencyStore, getLanguageStore } from "../../context.ts";
 	import {
 		formatAmount,
 		type ISO4217Code,
@@ -32,14 +31,8 @@
 		compact?: boolean;
 	} = $props();
 
-	$effect(() => {
-		if (DEV && money && unit !== "minor") {
-			console.warn(
-				"[MoneyDisplay] The `unit` prop is deprecated when using `money: MoneyPrimitive`. " +
-					"The unit is derived from the MoneyPrimitive instance.",
-			);
-		}
-	});
+	// A MoneyPrimitive always carries minor units.
+	const effectiveUnit = $derived(money ? "minor" : unit);
 
 	const amount = $derived(money ? money.minor : amountProp);
 	const effectiveSourceCurrency = $derived(
@@ -74,7 +67,7 @@
 		}
 
 		const minorAmount =
-			unit === "major"
+			effectiveUnit === "major"
 				? toMinorUnit(Number(amount), resolvedSourceCurrency)
 				: amount;
 

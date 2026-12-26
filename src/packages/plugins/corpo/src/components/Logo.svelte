@@ -10,7 +10,7 @@
 	const theme = getThemeStore();
 	const mark = $derived(
 		corpo.company.themeLogos?.[theme.current] ??
-			corpo.company.logo ?? { icon: "lucide:building-2" },
+			corpo.company.logo ?? { icon: "lucide:building-complex" },
 	);
 </script>
 
@@ -29,7 +29,7 @@
 			role={decorative ? undefined : "img"}
 			aria-label={decorative ? undefined : corpo.company.name}
 		>
-			<Icon name={mark.icon ?? "lucide:building-2"} />
+			<Icon name={mark.icon ?? "lucide:building-complex"} />
 		</span>
 	{/if}
 </span>

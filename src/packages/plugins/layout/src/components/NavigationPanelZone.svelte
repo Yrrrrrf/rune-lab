@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getT } from "rune-lab/ui";
 	import type { Snippet } from "svelte";
-	import { getLayoutStore } from "../plugin.ts";
+	import { getLayoutStore } from "../context.ts";
 
 	let {
 		navigationPanel,
@@ -30,13 +30,13 @@
 
 {#if navigationPanel}
 	<aside
-		class="rl-nav h-full shrink-0 bg-base-200 overflow-hidden flex flex-col transition-all duration-300 ease-in-out max-md:fixed max-md:!w-[var(--rl-nav-width)]"
-		class:border-r={visible}
-		class:border-base-content={true}
+		class={[
+			"rl-nav h-full shrink-0 bg-base-200 overflow-hidden flex flex-col transition-all duration-300 ease-in-out max-md:fixed max-md:!w-[var(--rl-nav-width)] border-base-content",
+			visible ? "border-r" : "max-md:-translate-x-[200%]",
+		]}
 		style="border-opacity: 0.05; z-index: var(--rl-z-nav, 50); width: {visible
 			? `${size}px`
 			: '0px'}; --rl-nav-width: {size}px; left: {stripSize}px"
-		class:max-md:-translate-x-[200%]={!visible}
 		data-rl-panel="navigation"
 	>
 		<div class="w-full h-full flex flex-col">

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ResourceSelector } from "rune-lab/ui";
-	import { getLanguageStore } from "../../plugin.ts";
+	import { getLanguageStore } from "../../context.ts";
 	import { languagePresenter } from "../presenter.ts";
 	import type { Language } from "../store.svelte.ts";
 
@@ -31,7 +31,7 @@
 	{/snippet}
 
 	{#snippet item(l: any)}
-		{@const p = languagePresenter.present(l)}
+		{const p = $derived(languagePresenter.present(l))}
 		<button
 			type="button"
 			class="flex items-center gap-3 w-full"

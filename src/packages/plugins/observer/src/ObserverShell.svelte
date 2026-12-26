@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { WorkspaceLayout } from "rune-lab/layout";
 	import type { Snippet } from "svelte";
+	import { getStateStore } from "./context.ts";
 	import ContentFrame from "./ContentFrame.svelte";
-	import { getStateStore } from "./mod.ts";
 	import PluginListPanel from "./PluginListPanel.svelte";
 	import SectionSwitcher from "./SectionSwitcher.svelte";
 	import StorageBrowser from "./StorageBrowser.svelte";

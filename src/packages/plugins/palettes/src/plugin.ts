@@ -5,9 +5,9 @@ import {
 	defineSlot,
 	settingsSections,
 } from "rune-lab/core";
-import { createPluginKit } from "rune-lab/ui";
 import type { CommandStore } from "./commands/store.svelte.ts";
 import { createCommandStore } from "./commands/store.svelte.ts";
+import { PALETTES_PLUGIN_ID } from "./context.ts";
 import PaletteHost from "./host/PaletteHost.svelte";
 import type { ToastStore } from "./notifications/store.svelte.ts";
 import { createToastStore } from "./notifications/store.svelte.ts";
@@ -19,11 +19,11 @@ import type {
 } from "./registry/registry.svelte.ts";
 import { createPaletteRegistryStore } from "./registry/registry.svelte.ts";
 import SettingsModal from "./SettingsModal.svelte";
-import { ShortcutSettings } from "./shortcuts/mod.ts";
+import ShortcutSettings from "./shortcuts/ShortcutSettings.svelte";
 import type { ShortcutStore } from "./shortcuts/store.svelte.ts";
 import { createShortcutStore } from "./shortcuts/store.svelte.ts";
 
-export interface RegistrySlotConfig {
+interface RegistrySlotConfig {
 	router?: RouterAdapter;
 }
 
@@ -34,22 +34,19 @@ type PalettesSlots = {
 	registry: SlotSpec<RegistrySlotConfig, PaletteRegistryStore>;
 };
 
-const palettesPluginSpec: ForgedPlugin<"rune-lab.palettes", PalettesSlots> =
+export const palettes: ForgedPlugin<typeof PALETTES_PLUGIN_ID, PalettesSlots> =
 	definePlugin({
-		id: "rune-lab.palettes",
+		id: PALETTES_PLUGIN_ID,
 		requires: ["rune-lab.layout"],
 		slots: {
 			command: defineSlot({
 				create: () => createCommandStore(),
-				expose: true,
 			}),
 			shortcut: defineSlot({
 				create: () => createShortcutStore(),
-				expose: true,
 			}),
 			toast: defineSlot({
 				create: () => createToastStore(),
-				expose: true,
 			}),
 			registry: defineSlot({
 				create: (ctx) => {
@@ -78,7 +75,6 @@ const palettesPluginSpec: ForgedPlugin<"rune-lab.palettes", PalettesSlots> =
 					});
 					return store;
 				},
-				expose: true,
 			}),
 		},
 		contributions: [
@@ -91,16 +87,3 @@ const palettesPluginSpec: ForgedPlugin<"rune-lab.palettes", PalettesSlots> =
 		],
 		overlays: [PaletteHost, Toaster],
 	});
-
-const kit = createPluginKit(palettesPluginSpec);
-
-export const palettes: ForgedPlugin<"rune-lab.palettes", PalettesSlots> =
-	kit.plugin;
-
-export const getCommandStore: () => CommandStore =
-	kit.accessors.getCommandStore;
-export const getShortcutStore: () => ShortcutStore =
-	kit.accessors.getShortcutStore;
-export const getToastStore: () => ToastStore = kit.accessors.getToastStore;
-export const getRegistryStore: () => PaletteRegistryStore =
-	kit.accessors.getRegistryStore;

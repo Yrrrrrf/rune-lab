@@ -6,7 +6,7 @@ export interface Theme {
 	name: string;
 }
 
-export const SYSTEM: Theme = { name: "system" };
+const SYSTEM: Theme = { name: "system" };
 
 const readableSheet = (s: CSSStyleSheet): boolean =>
 	s.href === null || new URL(s.href, location.href).origin === location.origin;
@@ -27,7 +27,7 @@ function extractThemesFromRule(rule: CSSRule, discovered: Set<string>): void {
 	}
 }
 
-export function discoverThemesFromCSS(): Theme[] {
+function discoverThemesFromCSS(): Theme[] {
 	const discovered = new Set<string>();
 
 	if (BROWSER && typeof document !== "undefined") {

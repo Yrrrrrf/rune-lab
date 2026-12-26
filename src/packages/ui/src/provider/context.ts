@@ -1,8 +1,6 @@
-import type { Kernel, SettingsFieldSchema, Translator } from "rune-lab/core";
-import { getContextSymbol, settingsSections } from "rune-lab/core";
-import type { Component } from "svelte";
+import type { Kernel, Translator } from "rune-lab/core";
+import { getContextSymbol } from "rune-lab/core";
 import { getContext } from "svelte";
-import { useCell } from "../reactivity/use-cell.svelte.ts";
 
 export const RUNE_LAB_CONTEXT: {
 	kernel: symbol;
@@ -24,41 +22,23 @@ export function getKernel<TCells = Record<string, unknown>>(): Kernel<TCells> {
 	return kernel;
 }
 
-export function createAccessor<T>(
-	contextKey: symbol,
-	accessorName: string,
-	storeName: string,
-	pluginName: string,
-): () => T {
+/**
+ * Creates the `get<Slot>Store()` function of a plugin slot. Declare it in the
+ * plugin's `context.ts`, apart from `plugin.ts`: components import the accessor
+ * and `plugin.ts` imports the components, so together they would form a cycle.
+ */
+export function createAccessor<T>(pluginId: string, slotName: string): () => T {
+	const contextKey = getContextSymbol(pluginId, slotName);
+	const storeName = `${slotName.charAt(0).toUpperCase()}${slotName.slice(1)}Store`;
 	return () => {
 		const store = getContext<T>(contextKey);
 		if (!store) {
 			throw new Error(
-				`[rune-lab] ${accessorName} found no ${storeName}. Did you register ${pluginName} in <RuneProvider plugins={[…]}>?`,
+				`[rune-lab] get${storeName}() found no ${storeName}. Did you register ${pluginId} in <RuneProvider plugins={[…]}>?`,
 			);
 		}
 		return store;
 	};
-}
-
-export interface SettingsSection {
-	id: string;
-	label: string;
-	icon?: string;
-	fields?: SettingsFieldSchema[];
-	component?: Component;
-	pluginId?: string;
-}
-
-/**
- * Reads settings sections from the live contributions cell.
- * MUST be called during component initialization (it calls getContext).
- */
-export function getSettingsSections(): SettingsSection[] {
-	const kernel = getKernel();
-	const contributions = useCell(kernel, "contributions");
-	return (contributions.current.get(settingsSections) ??
-		[]) as SettingsSection[];
 }
 
 const I18N_MESSAGES_KEY = getContextSymbol("rune-lab.i18n", "messages");

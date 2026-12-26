@@ -1,6 +1,6 @@
 import type { ShortcutEntry } from "./types.ts";
 
-export type GroupedShortcuts = Record<string, Record<string, ShortcutEntry[]>>;
+type GroupedShortcuts = Record<string, Record<string, ShortcutEntry[]>>;
 
 export function groupByScopeAndCategory(
 	entries: ShortcutEntry[],

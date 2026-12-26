@@ -13,7 +13,7 @@
 # Remove everything svelte-package copied into dist that only matters in the repo.
 def strip-dev-files [dist: path]: nothing -> nothing {
   let removals = (
-    ["*.test.*" "*TestHost.*" "deno.json" "README.md" "project.inlang" "translations" ".gitignore"]
+    ["*.test.*" "deno.json" "README.md" "project.inlang" "translations" ".gitignore"]
     | each {|name| glob ($dist | path join "**" $name) }
     | flatten
   )

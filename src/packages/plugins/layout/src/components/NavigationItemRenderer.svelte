@@ -34,9 +34,7 @@
 	{:else}
 		<button
 			type="button"
-			class:menu-active={
-				item.isActive !== undefined ? item.isActive : activeId === item.id
-			}
+			class={{ "menu-active": item.isActive ?? activeId === item.id }}
 			onclick={handleItemClick}
 		>
 			{#if item.icon}

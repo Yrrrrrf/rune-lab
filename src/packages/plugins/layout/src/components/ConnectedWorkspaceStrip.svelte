@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { getLayoutStore } from "../plugin.ts";
+	import { getLayoutStore } from "../context.ts";
 	import type { WorkspaceItem } from "../types.ts";
 	import { createWorkspaceConnection } from "./connection-factory.ts";
 	import WorkspaceStrip from "./WorkspaceStrip.svelte";

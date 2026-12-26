@@ -11,7 +11,7 @@
 	import { getKernel, useCell } from "rune-lab/ui";
 	import { onMount } from "svelte";
 	import { statusbar } from "../contributions.ts";
-	import { getTextStore } from "../plugin.ts";
+	import { getTextStore } from "../context.ts";
 	import StatusbarDropdown from "./StatusbarDropdown.svelte";
 
 	let { items: propsItems }: { items?: StatusbarItem[] } = $props();

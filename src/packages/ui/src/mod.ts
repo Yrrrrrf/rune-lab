@@ -1,17 +1,18 @@
-export * from "./actions/portal.ts";
+export * from "./attachments/portal.ts";
 export { default as FilterableGroupedList } from "./collections/FilterableGroupedList.svelte";
-export { createPluginKit } from "./define/plugin-kit.ts";
 export * from "./persistence/createConfigStore.svelte.ts";
 export * from "./persistence/drivers.ts";
 export * from "./persistence/usePersistence.ts";
 export {
 	createAccessor,
 	getKernel,
-	getSettingsSections,
 	getT,
 	RUNE_LAB_CONTEXT,
-	type SettingsSection,
 } from "./provider/context.ts";
+export {
+	getSettingsSections,
+	type SettingsSection,
+} from "./provider/settings-sections.ts";
 export { default as RuneProvider } from "./RuneProvider.svelte";
 export {
 	type AppData,

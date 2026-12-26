@@ -2,7 +2,7 @@ import { defineSettings } from "rune-lab/core";
 export const corpoSettings = defineSettings({
 	id: "corpo",
 	label: "Application",
-	icon: "lucide:building-2",
+	icon: "lucide:building-complex",
 	fields: [
 		{
 			id: "corpo.showVersion",

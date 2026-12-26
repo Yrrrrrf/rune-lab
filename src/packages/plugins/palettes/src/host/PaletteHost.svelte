@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { getRegistryStore, getShortcutStore } from "../plugin.ts";
+	import { getRegistryStore, getShortcutStore } from "../context.ts";
 	import { installSettingsRoute } from "../settings-modal/route.svelte.ts";
 	import { bindShortcuts } from "./hotkeys.svelte.ts";
 
@@ -82,7 +82,7 @@
 	onclose={() => registryStore.close()}
 >
 	{#if activePalette}
-		{@const Renderer = activePalette.renderer}
+		{const Renderer = $derived(activePalette.renderer)}
 		<div
 			class="modal-box p-0 overflow-hidden border border-base-300 shadow-2xl {activePalette.boxClass ??
 			'max-w-2xl'} w-full flex flex-col"

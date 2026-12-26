@@ -5,7 +5,7 @@ import { themePresenter } from "./theme-presenter.ts";
 export const layoutSettings: SettingsSchema = defineSettings({
 	id: "general",
 	label: "General Settings",
-	icon: "settings",
+	icon: "lucide:settings",
 	fields: [
 		{
 			id: "rune-lab.layout.preset",

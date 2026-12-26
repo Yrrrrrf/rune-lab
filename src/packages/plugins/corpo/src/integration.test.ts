@@ -61,7 +61,7 @@ async function render(config: CorpoConfig, custom = false) {
 	await tick();
 	return { target, state };
 }
-const company = { name: "Acme", logo: { icon: "lucide:building-2" } };
+const company = { name: "Acme", logo: { icon: "lucide:building-complex" } };
 describe("CorpoShell with real Rune-Lab 0.5.3 plugins", () => {
 	it("creates one provider, renders consumer branding and footer, and disposes stores", async () => {
 		const { target, state } = await render({ company });
@@ -73,7 +73,7 @@ describe("CorpoShell with real Rune-Lab 0.5.3 plugins", () => {
 		);
 		expect(target.textContent).toContain("App content");
 		expect(
-			target.querySelector("[data-icon='lucide:building-2']"),
+			target.querySelector("[data-icon='lucide:building-complex']"),
 		).not.toBeNull();
 		const api = state.kernel.stores.get("rl:rune-lab.api:api") as {
 			dispose(): void;

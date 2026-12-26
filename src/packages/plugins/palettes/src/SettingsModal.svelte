@@ -4,7 +4,7 @@
 		getCommandStore,
 		getRegistryStore,
 		getShortcutStore,
-	} from "./plugin.ts";
+	} from "./context.ts";
 	import SettingsSearchResults from "./settings-modal/SettingsSearchResults.svelte";
 	import SettingsSectionContent from "./settings-modal/SettingsSectionContent.svelte";
 	import SettingsSidebar from "./settings-modal/SettingsSidebar.svelte";

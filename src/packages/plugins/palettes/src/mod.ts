@@ -7,8 +7,8 @@ export {
 	getRegistryStore,
 	getShortcutStore,
 	getToastStore,
-	palettes,
-} from "./plugin.ts";
+} from "./context.ts";
+export { palettes } from "./plugin.ts";
 export * from "./registry/registry.svelte.ts";
 export { default as SettingsModal } from "./SettingsModal.svelte";
 export * from "./shortcuts/mod.ts";

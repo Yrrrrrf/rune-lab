@@ -3,7 +3,7 @@ import type { ContributionKey, Kernel } from "rune-lab/core";
 import { createSubscriber } from "svelte/reactivity";
 import { getKernel } from "../provider/context.ts";
 
-export type ContributionsMap = Map<ContributionKey<unknown>, unknown[]>;
+type ContributionsMap = Map<ContributionKey<unknown>, unknown[]>;
 
 export function useCell(cellName?: "contributions"): {
 	readonly current: ContributionsMap;

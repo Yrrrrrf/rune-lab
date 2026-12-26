@@ -5,5 +5,5 @@ export {
 	getCurrencyStore,
 	getExchangeRateStore,
 	getLanguageStore,
-	i18n,
-} from "./plugin.ts";
+} from "./context.ts";
+export { i18n } from "./plugin.ts";

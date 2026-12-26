@@ -1,17 +1,15 @@
+import type { Attachment } from "svelte/attachments";
+
+/** Attachment that reports the element's content width whenever it changes. */
 export function resizeWidth(
-	node: HTMLElement,
 	callback: (width: number) => void,
-) {
-	if (typeof ResizeObserver === "undefined") return;
-	const observer = new ResizeObserver((entries) => {
-		for (const entry of entries) {
-			callback(entry.contentRect.width);
-		}
-	});
-	observer.observe(node);
-	return {
-		destroy() {
-			observer.disconnect();
-		},
+): Attachment<HTMLElement> {
+	return (node) => {
+		if (typeof ResizeObserver === "undefined") return;
+		const observer = new ResizeObserver((entries) => {
+			for (const entry of entries) callback(entry.contentRect.width);
+		});
+		observer.observe(node);
+		return () => observer.disconnect();
 	};
 }

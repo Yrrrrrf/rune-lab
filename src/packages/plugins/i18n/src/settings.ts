@@ -6,7 +6,7 @@ import { currencyPresenter } from "./money/presenter.ts";
 export const i18nSettings: SettingsSchema = defineSettings({
 	id: "i18n",
 	label: "Localization",
-	icon: "translate",
+	icon: "lucide:languages",
 	fields: [
 		{
 			id: "rune-lab.i18n.language",

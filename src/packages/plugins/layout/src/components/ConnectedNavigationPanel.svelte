@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { getLayoutStore } from "../plugin.ts";
+	import { getLayoutStore } from "../context.ts";
 	import type { NavigationSection } from "../types.ts";
 	import { createNavigationConnection } from "./connection-factory.ts";
 	import NavigationPanel from "./NavigationPanel.svelte";

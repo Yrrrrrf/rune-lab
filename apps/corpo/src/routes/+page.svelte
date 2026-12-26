@@ -8,7 +8,7 @@
 		getToastStore,
 		type Command,
 	} from "rune-lab/palettes";
-	import { company } from "$lib/config";
+	import { company } from "../lib/config";
 
 	const commands = getCommandStore();
 	const registry = getRegistryStore();

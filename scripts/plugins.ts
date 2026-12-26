@@ -17,7 +17,7 @@ export const PLUGINS = [
 	"corpo",
 ] as const;
 
-export type PluginName = (typeof PLUGINS)[number];
+type PluginName = (typeof PLUGINS)[number];
 
 export const PLUGIN_DEPS: Record<PluginName, readonly PluginName[]> = {
 	api: [],

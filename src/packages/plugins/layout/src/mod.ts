@@ -12,12 +12,8 @@ export { default as Text } from "./components/text/Text.svelte";
 export { default as WorkspaceLayout } from "./components/WorkspaceLayout.svelte";
 export { default as WorkspaceStrip } from "./components/WorkspaceStrip.svelte";
 export { statusbar } from "./contributions.ts";
-export {
-	getLayoutStore,
-	getTextStore,
-	getThemeStore,
-	layout,
-} from "./plugin.ts";
+export { getLayoutStore, getTextStore, getThemeStore } from "./context.ts";
+export { layout } from "./plugin.ts";
 export { PRESETS } from "./presets.ts";
 export type { Theme } from "./stores/theme.svelte.ts";
 export { themePresenter } from "./theme-presenter.ts";

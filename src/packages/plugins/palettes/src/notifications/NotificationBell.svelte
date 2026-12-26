@@ -30,8 +30,10 @@
 
 <button
 	type="button"
-	class="btn btn-ghost btn-sm btn-square relative"
-	class:rl-bell-animate={animate && showBadge}
+	class={[
+		"btn btn-ghost btn-sm btn-square relative",
+		animate && showBadge && "rl-bell-animate",
+	]}
 	{onclick}
 	aria-label={
 		showBadge

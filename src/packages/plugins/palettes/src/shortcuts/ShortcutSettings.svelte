@@ -1,17 +1,8 @@
 <script lang="ts">
-	/**
-	 * The single shortcuts view (C24).
-	 *
-	 * Replaces the old `ShortcutPalette` / `ShortcutSettings` pair, which
-	 * reimplemented search, grouping and key rendering independently and visibly
-	 * disagreed about the result. The grouped-directory markup now lives in
-	 * `FilterableGroupedList`; the key/scope formatting lives in `./format.ts`;
-	 * what remains here is the one thing genuinely specific to this view — the
-	 * rebind affordance.
-	 */
+	// Lists every shortcut; what is specific to this view is rebinding a key.
 	import { FilterableGroupedList, getT } from "rune-lab/ui";
 	import { onDestroy } from "svelte";
-	import { getShortcutStore } from "../plugin.ts";
+	import { getShortcutStore } from "../context.ts";
 	import type { ShortcutEntry } from "../types.ts";
 	import { formatCombos, matchesQuery, scopeLabel } from "./format.ts";
 	import { sortScopes } from "./grouping.ts";

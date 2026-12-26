@@ -6,7 +6,7 @@
 	"nodeModulesDir": "auto",
 	"minimumDependencyAge": 0,
 	"imports": {
-		"@iconify/iconify": "npm:@iconify/iconify",
+		"iconify-icon": "npm:iconify-icon@^3",
 		"vite-plus": "npm:vite-plus",
 		"typescript": "npm:typescript@6",
 		"svelte": "npm:svelte@^5",

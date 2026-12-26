@@ -1,6 +1,6 @@
 import { DEV } from "esm-env";
 
-export type NullableData<T> = {
+type NullableData<T> = {
 	[K in keyof T]: T[K] | null;
 };
 

@@ -2,13 +2,13 @@
 	import "./layout.css";
 	import { onMount, type Snippet } from "svelte";
 	import { CorpoShell, AppFooter } from "rune-lab/corpo";
-	import { apiConfig, corpoConfig, providerConfig } from "$lib/config";
+	import { apiConfig, corpoConfig, providerConfig } from "../lib/config";
 
 	let { children }: { children: Snippet } = $props();
 
-	// Rune-Lab Icon renders Iconify markup. Load its renderer once on the client.
+	// Renders icons rune-lab does not inline, like the lucide:sparkles logo.
 	onMount(() => {
-		void import("@iconify/iconify");
+		void import("iconify-icon");
 	});
 </script>
 
@@ -17,7 +17,7 @@
 <CorpoShell corpo={corpoConfig} api={apiConfig} config={providerConfig}>
 	{#snippet footer()}
 		<!-- FOOTER CUSTOMIZATION: edit/extend AppFooter here, or replace this snippet.
-         Company text and links live in $lib/config.ts.
+         Company text and links live in src/lib/config.ts.
          To remove it, set corpoConfig.regions.footer = false there. -->
 		<AppFooter />
 	{/snippet}

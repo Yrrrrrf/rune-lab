@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { SettingsFieldSchema } from "rune-lab/core";
 	import type { Component } from "svelte";
-	import { getKernel, type SettingsSection } from "../provider/context.ts";
+	import { getKernel } from "../provider/context.ts";
+	import type { SettingsSection } from "../provider/settings-sections.ts";
 
 	let {
 		fields = [],
@@ -159,9 +160,9 @@
 					</span>
 				</div>
 			{:else if field.type === "custom" && field.component}
-				{@const CustomComponent = field.component as Component<
-					Record<string, unknown>
-				>}
+				{const CustomComponent = $derived(
+					field.component as Component<Record<string, unknown>>,
+				)}
 				<CustomComponent
 					value={getValue(field)}
 					commit={(val: unknown) => commitValue(field, val)}

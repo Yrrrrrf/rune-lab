@@ -4,7 +4,7 @@
 		RichInlineItem,
 		RichInlineLine,
 	} from "@chenglou/pretext/rich-inline";
-	import { getTextStore } from "../../plugin.ts";
+	import { getTextStore } from "../../context.ts";
 	import { resizeWidth } from "../../text/resize.ts";
 
 	let {
@@ -76,7 +76,7 @@
 </script>
 
 <div
-	use:resizeWidth={(w) => (measuredWidth = w)}
+	{@attach resizeWidth((w) => (measuredWidth = w))}
 	class="rl-rich-text w-full select-text"
 	style="line-height: {lineHeight}px;"
 >
@@ -96,12 +96,12 @@
 							class="shrink-0"
 						></span>
 					{/if}
-					{@const itemConfig = items[fragment.itemIndex]}
+					{const itemConfig = $derived(items[fragment.itemIndex])}
 					<span
-						class="inline-block select-text shrink-0"
-						class:badge={itemConfig.break === "never"}
-						class:badge-primary={itemConfig.break === "never"}
-						class:badge-sm={itemConfig.break === "never"}
+						class={[
+							"inline-block select-text shrink-0",
+							itemConfig.break === "never" && "badge badge-primary badge-sm",
+						]}
 						style="font: {itemConfig.font};"
 					>
 						{fragment.text}

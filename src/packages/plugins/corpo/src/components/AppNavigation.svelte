@@ -15,7 +15,7 @@
 			<li>
 				<a
 					href={link.href}
-					class:menu-active={activeHref === link.href}
+					class={{ "menu-active": activeHref === link.href }}
 					aria-current={activeHref === link.href ? "page" : undefined}
 					target={link.external ? "_blank" : undefined}
 					rel={link.external ? "noopener noreferrer" : undefined}

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { getLayoutStore } from "../plugin.ts";
+	import { getLayoutStore } from "../context.ts";
 
 	let { workspaceStrip }: { workspaceStrip?: Snippet } = $props();
 	const layoutStore = getLayoutStore();

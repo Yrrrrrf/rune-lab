@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getT } from "rune-lab/ui";
 	import type { Snippet } from "svelte";
-	import { getLayoutStore } from "../plugin.ts";
+	import { getLayoutStore } from "../context.ts";
 
 	let { detailPanel }: { detailPanel?: Snippet } = $props();
 	const layoutStore = getLayoutStore();
@@ -23,13 +23,13 @@
 
 {#if detailPanel}
 	<aside
-		class="rl-detail h-full shrink-0 bg-base-100 overflow-y-auto overflow-x-hidden transition-all duration-300 ease-in-out max-md:fixed max-md:right-0 max-md:!w-[var(--rl-detail-width)]"
-		class:border-l={visible}
-		class:border-base-content={true}
+		class={[
+			"rl-detail h-full shrink-0 bg-base-100 overflow-y-auto overflow-x-hidden transition-all duration-300 ease-in-out max-md:fixed max-md:right-0 max-md:!w-[var(--rl-detail-width)] border-base-content",
+			visible ? "border-l" : "max-md:translate-x-[200%]",
+		]}
 		style="border-opacity: 0.05; z-index: var(--rl-z-detail, 50); width: {visible
 			? `${size}px`
 			: '0px'}; --rl-detail-width: {size}px"
-		class:max-md:translate-x-[200%]={!visible}
 		data-rl-panel="detail"
 	>
 		<div class="w-full h-full flex flex-col">

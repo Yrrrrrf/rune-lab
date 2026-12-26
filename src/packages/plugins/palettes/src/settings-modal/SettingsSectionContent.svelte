@@ -16,10 +16,10 @@
 	{#if sectionId === "general"}
 		<GeneralSection groups={model.generalGroups} />
 	{:else}
-		{@const s = model.standalone.get(sectionId)}
+		{const s = $derived(model.standalone.get(sectionId))}
 		{#if s}
 			{#if s.component}
-				{@const ActiveComp = s.component}
+				{const ActiveComp = $derived(s.component)}
 				<ActiveComp />
 			{:else}
 				<SettingsFields fields={s.fields ?? []} />

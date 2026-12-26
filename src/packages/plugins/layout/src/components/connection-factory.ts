@@ -1,14 +1,14 @@
 // Connection functions that generate reactive prop bindings from LayoutStore.
 import type { LayoutStore } from "../stores/layout.svelte.ts";
 
-export interface NavigationConnection {
+interface NavigationConnection {
 	readonly activeId: string | null;
 	readonly collapsedIds: Set<string>;
 	onSelect: (item: { id?: string }) => void;
 	onToggle: (id: string, isOpen: boolean) => void;
 }
 
-export interface WorkspaceConnection {
+interface WorkspaceConnection {
 	readonly activeId: string | null;
 	onSelect: (id: string) => void;
 }

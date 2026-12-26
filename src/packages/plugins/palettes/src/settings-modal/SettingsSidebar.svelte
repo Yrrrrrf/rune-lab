@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getT } from "rune-lab/ui";
+	import { getT, Icon } from "rune-lab/ui";
 	import { onMount } from "svelte";
 	import type { SidebarEntry } from "./sections.ts";
 
@@ -77,7 +77,7 @@
 						onclick={() => onSectionChange(entry.id)}
 					>
 						{#if entry.icon}
-							<span class="text-base shrink-0">{entry.icon}</span>
+							<Icon name={entry.icon} class="text-base shrink-0" />
 						{/if}
 						<span>{entry.label}</span>
 					</button>

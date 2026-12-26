@@ -16,7 +16,7 @@
 
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { getLayoutStore } from "../plugin.ts";
+	import { getLayoutStore } from "../context.ts";
 	import ContentAreaZone from "./ContentAreaZone.svelte";
 	import DetailPanelZone from "./DetailPanelZone.svelte";
 	import NavigationPanelZone from "./NavigationPanelZone.svelte";

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getT, Icon } from "rune-lab/ui";
 	import { onMount, tick } from "svelte";
-	import { getCommandStore, getRegistryStore } from "../../plugin.ts";
+	import { getCommandStore, getRegistryStore } from "../../context.ts";
 	import type { Command } from "../../types.ts";
 
 	const commandStore = getCommandStore();
@@ -101,7 +101,7 @@
 
 	<!-- Search Input -->
 	<div class="border-b border-base-200 p-4 flex items-center gap-3">
-		<Icon name="search" class="opacity-50" />
+		<Icon name="lucide:search" class="opacity-50" />
 		<input
 			bind:this={input}
 			type="text"

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ResourceSelector } from "rune-lab/ui";
-	import { getCurrencyStore } from "../../plugin.ts";
+	import { getCurrencyStore } from "../../context.ts";
 	import { currencyPresenter } from "../presenter.ts";
 
 	const currencyStore = getCurrencyStore();
@@ -28,7 +28,7 @@
 	{/snippet}
 
 	{#snippet item(c: any)}
-		{@const p = currencyPresenter.present(c)}
+		{const p = $derived(currencyPresenter.present(c))}
 		<button
 			type="button"
 			class="flex items-center gap-3 w-full"
