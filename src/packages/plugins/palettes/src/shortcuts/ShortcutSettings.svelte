@@ -126,7 +126,7 @@
 
 					<button
 						type="button"
-						class="btn btn-xs btn-ghost opacity-0 group-hover:opacity-100 transition-opacity"
+						class="btn btn-xs btn-ghost"
 						onclick={() => startRecording(entry.id)}
 					>
 						{t("palettes.shortcuts.edit", "Edit")}

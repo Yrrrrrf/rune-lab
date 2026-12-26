@@ -1,7 +1,11 @@
 <script lang="ts" generics="T">
 	import type { Snippet } from "svelte";
 	import { getT } from "../provider/context.ts";
-	import type { SelectorGroup } from "./DesktopDropdown.svelte";
+	import OptionsFilterBar from "./OptionsFilterBar.svelte";
+	import {
+		OptionsFilter,
+		type SelectorGroup,
+	} from "./options-filter.svelte.ts";
 
 	let {
 		options,
@@ -24,39 +28,14 @@
 	} = $props();
 
 	let modal = $state<HTMLDialogElement>();
-	let query = $state("");
-	let activeGroup = $state<string>("all");
 	const t = getT();
 
-	const showSearch = $derived(
-		searchable === true || (searchable === "auto" && options.length > 10),
-	);
-
-	function defaultSearchText(opt: T): string {
-		if (opt && typeof opt === "object") {
-			return Object.values(opt as Record<string, unknown>)
-				.filter((v) => typeof v === "string")
-				.join(" ");
-		}
-		return String(opt ?? "");
-	}
-
-	const filteredOptions = $derived.by(() => {
-		let list = options;
-		if (activeGroup !== "all") {
-			const grp = groups.find((g) => g.id === activeGroup);
-			if (grp) list = list.filter(grp.match);
-		}
-		const q = query.trim().toLowerCase();
-		if (q) {
-			list = list.filter((opt) =>
-				(searchText ? searchText(opt) : defaultSearchText(opt))
-					.toLowerCase()
-					.includes(q),
-			);
-		}
-		return list;
-	});
+	const filter = new OptionsFilter<T>(() => ({
+		options,
+		groups,
+		searchable,
+		searchText,
+	}));
 
 	const gridClass = $derived.by(() => {
 		const cols =
@@ -66,8 +45,7 @@
 
 	function closeModal() {
 		modal?.close();
-		query = "";
-		activeGroup = "all";
+		filter.reset();
 	}
 </script>
 
@@ -95,55 +73,16 @@
 					<button
 						type="submit"
 						class="btn btn-sm btn-circle btn-ghost"
-						onclick={() => {
-							query = "";
-							activeGroup = "all";
-						}}
+						onclick={() => filter.reset()}
 					>
 						✕
 					</button>
 				</form>
 			</div>
-			{#if showSearch || groups.length > 0}
-				<div class="p-2 pb-0 flex flex-col gap-1.5">
-					{#if showSearch}
-						<input
-							bind:value={query}
-							type="search"
-							placeholder="Filter..."
-							aria-label="Filter options"
-							class="input input-sm input-bordered w-full"
-						/>
-					{/if}
-					{#if groups.length > 0}
-						<div role="tablist" class="tabs tabs-box tabs-sm">
-							<button
-								type="button"
-								role="tab"
-								aria-selected={activeGroup === "all"}
-								class="tab {activeGroup === 'all' ? 'tab-active' : ''}"
-								onclick={() => (activeGroup = "all")}
-							>
-								All
-							</button>
-							{#each groups as grp}
-								<button
-									type="button"
-									role="tab"
-									aria-selected={activeGroup === grp.id}
-									class="tab {activeGroup === grp.id ? 'tab-active' : ''}"
-									onclick={() => (activeGroup = grp.id)}
-								>
-									{grp.label}
-								</button>
-							{/each}
-						</div>
-					{/if}
-				</div>
-			{/if}
+			<OptionsFilterBar {filter} size="sm" class="p-2 pb-0" />
 			<div class="max-h-[60vh] overflow-y-auto p-2">
 				<ul class="menu bg-base-100 w-full p-0 {gridClass}" role="menu">
-					{#each filteredOptions as option}
+					{#each filter.matches as option}
 						<li
 							class="border-b border-base-100 last:border-0 {value === option
 								? 'bg-base-200 rounded-btn font-medium'
@@ -173,13 +112,7 @@
 			</div>
 		</div>
 		<form method="dialog" class="modal-backdrop">
-			<button
-				type="submit"
-				onclick={() => {
-					query = "";
-					activeGroup = "all";
-				}}
-			>
+			<button type="submit" onclick={() => filter.reset()}>
 				{t("ui.modal.close", "close")}
 			</button>
 		</form>

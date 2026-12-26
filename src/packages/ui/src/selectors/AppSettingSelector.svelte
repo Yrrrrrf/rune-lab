@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
-	import type { SelectorGroup } from "./DesktopDropdown.svelte";
+	import type { SelectorGroup } from "./options-filter.svelte.ts";
 
 	export type { SelectorGroup };
 

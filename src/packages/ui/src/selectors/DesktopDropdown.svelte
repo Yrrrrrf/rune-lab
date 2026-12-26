@@ -1,14 +1,11 @@
-<script lang="ts" module>
-	export interface SelectorGroup<T> {
-		id: string;
-		label: string;
-		match: (option: T) => boolean;
-	}
-</script>
-
 <script lang="ts" generics="T">
 	import { type Snippet, tick } from "svelte";
 	import { portal } from "../attachments/portal.ts";
+	import OptionsFilterBar from "./OptionsFilterBar.svelte";
+	import {
+		OptionsFilter,
+		type SelectorGroup,
+	} from "./options-filter.svelte.ts";
 
 	let {
 		options,
@@ -40,38 +37,13 @@
 		searchInputEl = $state<HTMLInputElement | null>(null);
 	let panelStyle = $state("position:fixed;visibility:hidden");
 	let tipStyle = $state<string | null>(null);
-	let query = $state("");
-	let activeGroup = $state<string>("all");
 
-	const showSearch = $derived(
-		searchable === true || (searchable === "auto" && options.length > 10),
-	);
-
-	function defaultSearchText(opt: T): string {
-		if (opt && typeof opt === "object") {
-			return Object.values(opt as Record<string, unknown>)
-				.filter((v) => typeof v === "string")
-				.join(" ");
-		}
-		return String(opt ?? "");
-	}
-
-	const filteredOptions = $derived.by(() => {
-		let list = options;
-		if (activeGroup !== "all") {
-			const grp = groups.find((g) => g.id === activeGroup);
-			if (grp) list = list.filter(grp.match);
-		}
-		const q = query.trim().toLowerCase();
-		if (q) {
-			list = list.filter((opt) =>
-				(searchText ? searchText(opt) : defaultSearchText(opt))
-					.toLowerCase()
-					.includes(q),
-			);
-		}
-		return list;
-	});
+	const filter = new OptionsFilter<T>(() => ({
+		options,
+		groups,
+		searchable,
+		searchText,
+	}));
 
 	const gridClass = $derived.by(() => {
 		const cols =
@@ -129,19 +101,18 @@
 			return;
 		}
 		tipStyle = null;
-		query = "";
-		activeGroup = "all";
+		filter.reset();
 		panelStyle = "position:fixed; visibility:hidden; z-index:9999";
 		isOpen = true;
 		await tick();
 		positionPanel();
-		if (showSearch) searchInputEl?.focus();
+		await tick(); // a hidden input cannot take focus
+		searchInputEl?.focus();
 	}
 
 	const close = () => {
 		isOpen = false;
-		query = "";
-		activeGroup = "all";
+		filter.reset();
 	};
 	const onOutside = (e: MouseEvent) => {
 		if (
@@ -205,49 +176,12 @@
 		style={panelStyle}
 		class="bg-base-100 rounded-box shadow-xl border border-base-200 p-2 flex flex-col gap-2"
 	>
-		{#if showSearch || groups.length > 0}
-			<div class="flex flex-col gap-1.5">
-				{#if showSearch}
-					<input
-						bind:this={searchInputEl}
-						bind:value={query}
-						type="search"
-						placeholder="Filter..."
-						aria-label="Filter options"
-						class="input input-xs input-bordered w-full"
-					/>
-				{/if}
-				{#if groups.length > 0}
-					<div role="tablist" class="tabs tabs-box tabs-xs">
-						<button
-							type="button"
-							role="tab"
-							aria-selected={activeGroup === "all"}
-							class="tab {activeGroup === 'all' ? 'tab-active' : ''}"
-							onclick={() => (activeGroup = "all")}
-						>
-							All
-						</button>
-						{#each groups as grp}
-							<button
-								type="button"
-								role="tab"
-								aria-selected={activeGroup === grp.id}
-								class="tab {activeGroup === grp.id ? 'tab-active' : ''}"
-								onclick={() => (activeGroup = grp.id)}
-							>
-								{grp.label}
-							</button>
-						{/each}
-					</div>
-				{/if}
-			</div>
-		{/if}
+		<OptionsFilterBar {filter} size="xs" bind:input={searchInputEl} />
 		<ul
 			role="listbox"
 			class="menu p-0 w-full max-h-96 overflow-y-auto {gridClass}"
 		>
-			{#each filteredOptions as option}
+			{#each filter.matches as option}
 				<li
 					role="option"
 					aria-selected={value === option}
