@@ -6,7 +6,7 @@
 #
 #   - strip i18n artifacts svelte-package copied into dist
 #   - rewrite .ts -> .js imports and @rune-lab/* -> rune-lab/* specifiers
-#   - strip the dev-time manifest import, inline the version as a literal
+#   - inline the version over the "0.0.0-dev" placeholder in ui/version
 #
 # svelte-package already writes every member to its final dist/src/<path>
 # location, so no reshuffling happens here.
@@ -40,22 +40,15 @@ def strip-i18n-artifacts [root: path, dist: path]: nothing -> nothing {
 # Patch one dist file; returns what changed so the caller can report totals.
 def patch-file [file: path, version: string]: nothing -> record {
   let ts_import_re = "(from\\s+[\"'])([^\"']*?)\\.ts([\"'])"
-  # Dev-time manifest import: `import pkgConfig from "../../deno.json" with { type: "json" };`
-  # (matches the old package.json form too, with or without the inline attribute)
-  let manifest_import_re = "import\\s+(?:rootConfig|pkgConfig)\\s+from\\s+[\"'][^\"']*(?:deno|package)\\.json[\"']\\s*(?:with\\s*\\{[^}]*\\})?\\s*;?\\s*\\n?"
-  let with_type_re = "(?m)^\\s*with\\s*\\{\\s*type:\\s*[\"']json[\"']\\s*\\}\\s*;?\\s*\\n?"
-  let version_call_re = "(?:rootConfig|pkgConfig)\\.version"
 
   let original = (open --raw $file)
   let rewritten = ($original
     | str replace --all --regex $ts_import_re '$1$2.js$3'
   )
 
-  let patched = ($rewritten
-    | str replace --all --regex $manifest_import_re ''
-    | str replace --all --regex $with_type_re ''
-    | str replace --all --regex $version_call_re $"\"($version)\""
-  )
+  let patched = if ($file | path basename) == "version.js" {
+    $rewritten | str replace --all '"0.0.0-dev"' $"\"($version)\""
+  } else { $rewritten }
   if $patched != $original { $patched | save -f $file }
   {rewrote: ($rewritten != $original), injected: ($patched != $rewritten)}
 }
@@ -89,9 +82,11 @@ def main [
     print "  rewrote  specifiers and .ts -> .js imports"
   }
   let injected = ($results | where {|r| $r.injected } | length)
-  if $injected > 0 {
-    print $"  injected version \"($version)\" into ($injected) files"
+  # version() must report what we publish, so a missed placeholder is an error.
+  if $injected != 1 {
+    error make {msg: $"Expected to inject the version into 1 file, got ($injected). Check src/packages/ui/src/version.ts"}
   }
+  print $"  injected version \"($version)\""
 
   # Verification gates
   print "Running verification gates..."

@@ -1,8 +1,8 @@
 // Plugins shipped in the published rune-lab package (core + ui always ship).
 // NOTE: plugins depend on each other (observer uses layout) - prune with
 // care. C24.3 hoisted the shared selector shell (Icon, ResourceSelector,
-// AppSettingSelector) into `ui`, so palettes and i18n no longer need layout
-// just to reach it.
+// AppSettingSelector) into `ui`, so i18n no longer needs layout just to
+// reach it. palettes still requires it at runtime.
 //   layout   - workspace layout + pretext text engine
 //   palettes - commands / shortcuts / notifications / settings wiring
 //   i18n     - languages + currencies engine
@@ -23,7 +23,7 @@ export const PLUGIN_DEPS: Record<PluginName, readonly PluginName[]> = {
 	api: [],
 	corpo: ["layout", "palettes", "i18n", "api"],
 	layout: [],
-	palettes: [],
+	palettes: ["layout"],
 	i18n: [],
 	observer: ["layout"],
 } as const;

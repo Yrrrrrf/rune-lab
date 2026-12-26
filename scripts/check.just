@@ -31,14 +31,16 @@ TYPES_RULES := '''
     "pattern": "src/tsconfig.json",
     "engine": "svelte-check-native",
     "cwd": "src",
-    "command": ["deno", "run", "-A", "npm:svelte-check-native", "--tsconfig", "./tsconfig.json"]
+    "env": { "SVN_ENGINE": "tsrs" },
+    "command": ["deno", "run", "-A", "npm:svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
   },
   {
     "packages": "apps/lab",
     "pattern": "apps/lab/tsconfig.json",
     "engine": "svelte-check-native",
     "cwd": "apps/lab",
-    "command": ["deno", "run", "-A", "npm:svelte-check-native", "--tsconfig", "./tsconfig.json"]
+    "env": { "SVN_ENGINE": "tsrs" },
+    "command": ["deno", "run", "-A", "npm:svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
   }
 ]
 '''

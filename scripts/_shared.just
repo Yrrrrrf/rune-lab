@@ -2,7 +2,7 @@
 # layer via `import`; settings and variables live here once.
 
 PROJECT := "rune-lab"
-CLI := "deno run -A jsr:@yrrrrrf/dv@0.0.4"
+CLI := "deno run -A jsr:@yrrrrrf/dv@0.0.5"
 export DV_JUSTFILE := justfile()
 
 [default]
@@ -20,7 +20,7 @@ menu:
 [group('build')]
 [private]
 _paraglide project outdir:
-    ^deno run -A npm:@inlang/paraglide-js compile --project "{{ project }}" --outdir "{{ outdir }}" --emit-ts-declarations
+    ^deno run -A npm:@inlang/paraglide-js@2.29.3 compile --project "{{ project }}" --outdir "{{ outdir }}" --emit-ts-declarations
 
 SVELTE_SHIM := justfile_directory() / "scripts/shims/package.json"
 
@@ -29,7 +29,7 @@ SVELTE_SHIM := justfile_directory() / "scripts/shims/package.json"
 [private]
 svelte-package dir out=("src" / dir):
     just with-shim src "{{ SVELTE_SHIM }}" \
-      deno run -A --node-modules-dir=auto npm:@sveltejs/package -i packages/{{ dir }}/src \
+      deno run -A --node-modules-dir=auto npm:@sveltejs/package@3.0.3 -i packages/{{ dir }}/src \
       -o "{{ justfile_directory() }}/build/dist/{{ out }}"
 
 [doc('Copy a shim file into dir, run cmd there, always remove the shim')]

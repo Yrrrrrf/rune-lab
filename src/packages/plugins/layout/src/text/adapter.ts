@@ -62,7 +62,7 @@ export class PretextTextMeasurer implements TextMeasurer {
 		start: pretext.LayoutCursor,
 		maxWidth: number,
 	): pretext.LayoutLine | null {
-		return pretext.layoutNextLine(prepared, start, maxWidth);
+		return pretext.layoutNextLine(prepared, maxWidth, start);
 	}
 
 	layoutNextLineRange(
@@ -70,7 +70,7 @@ export class PretextTextMeasurer implements TextMeasurer {
 		start: pretext.LayoutCursor,
 		maxWidth: number,
 	): pretext.LayoutLineRange | null {
-		return pretext.layoutNextLineRange(prepared, start, maxWidth);
+		return pretext.layoutNextLineRange(prepared, maxWidth, start);
 	}
 
 	layoutWithLines(

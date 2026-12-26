@@ -79,15 +79,16 @@ CSS rule can resolve the OS preference instead.
 
 ## Setup & Quick Start
 
-`RuneProvider` ships with `layout` and `palettes` wired in **by default** — you
-don't need to pass them yourself. Any `plugins` you do pass are added on top,
-never replacing the defaults. Here's the minimal setup in your root
-`+layout.svelte`:
+`RuneProvider` loads exactly the plugins you pass in `plugins`; nothing is on by
+default. Most apps want at least `layout` and `palettes` (which requires
+`layout`). Here's the minimal setup in your root `+layout.svelte`:
 
 ```svelte
 <script lang="ts">
 import "./layout.css";
 import { RuneProvider, version } from "rune-lab";
+import { layout } from "rune-lab/layout";
+import { palettes } from "rune-lab/palettes";
 import type { Snippet } from "svelte";
 import AppLayout from "./AppLayout.svelte";
 
@@ -97,6 +98,7 @@ let { children }: { children: Snippet } = $props();
 </script>
 
 <RuneProvider
+  plugins={[layout, palettes]}
   config={{
     app: {
       name: "Rune Lab",
@@ -113,18 +115,20 @@ let { children }: { children: Snippet } = $props();
 </RuneProvider>
 ```
 
-Opt into the rest (`i18n`, `observer`) by adding them to `plugins` — they're
-never on by default:
+Add the others the same way. A plugin whose requirements are missing throws at
+startup and names what it needs:
 
 ```svelte
 <script lang="ts">
 import { RuneProvider, version } from "rune-lab";
 import { i18n } from "rune-lab/i18n";
+import { layout } from "rune-lab/layout";
 import { observer } from "rune-lab/observer";
+import { palettes } from "rune-lab/palettes";
 // ...
 </script>
 
-<RuneProvider plugins={[i18n, observer]} config={{ /* ... */ }}>
+<RuneProvider plugins={[layout, palettes, i18n, observer]} config={{ /* ... */ }}>
   <AppLayout>{@render children()}</AppLayout>
 </RuneProvider>
 ```
@@ -133,14 +137,18 @@ import { observer } from "rune-lab/observer";
 
 Rune Lab is modular. Plugins are documented in their respective directories:
 
-- **Layout Plugin (`rune-lab/layout`)** — default: workspace layout shell,
+- **Layout Plugin (`rune-lab/layout`)** — workspace layout shell,
   theming (`data-theme`, daisyUI themes), and the pretext text engine.
-- **Palettes Plugin (`rune-lab/palettes`)** — default: command palette,
+- **Palettes Plugin (`rune-lab/palettes`)** — requires `layout`: command palette,
   keyboard shortcuts, toast notifications, and the settings modal.
-- **i18n Plugin (`rune-lab/i18n`)** — opt-in: language selection and currency
+- **i18n Plugin (`rune-lab/i18n`)** — language selection and currency
   formatting/selection.
-- **Observer Plugin (`rune-lab/observer`)** — opt-in: docked developer tools
+- **Observer Plugin (`rune-lab/observer`)** — requires `layout`: docked developer tools
   and a capabilities page in settings.
+- **API Plugin (`rune-lab/api`)** — HTTP client with environment selection and
+  health monitoring.
+- **Corpo Plugin (`rune-lab/corpo`)** — requires `layout`, `palettes`, `i18n` and
+  `api`: company branding and app chrome. `CorpoShell` registers all of them.
 
 ## License
 
