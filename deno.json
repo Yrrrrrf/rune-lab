@@ -25,7 +25,9 @@
 		"tsrs": "npm:tsrs@7.1.0",
 		"@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@7.4.0",
 		"effect": "npm:effect@^3",
-		"esm-env": "npm:esm-env@^1"
+		"esm-env": "npm:esm-env@^1",
+		"jsdom": "npm:jsdom@31.3.0",
+		"@testing-library/jest-dom": "npm:@testing-library/jest-dom@8.0.0"
 	},
 	"test": {
 		"exclude": ["apps/**", "src/packages/ui/**", "src/packages/plugins/**"]

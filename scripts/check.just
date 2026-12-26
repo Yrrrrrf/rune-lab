@@ -16,13 +16,13 @@ lint *flags:
 [group('check')]
 [positional-arguments]
 audit *flags:
-    ^{{ CLI }} exec {{ flags }} --title AUDIT -- deno run -A npm:fallow -c config/fallowrc.json
+    ^{{ CLI }} exec {{ flags }} --title AUDIT -- {{ EXEC }}fallow@4.0.1 -c config/fallowrc.json
 
 [doc('Check code health')]
 [group('check')]
 [positional-arguments]
 health *flags:
-    ^{{ CLI }} exec {{ flags }} --title HEALTH -- deno run -A npm:fallow health --score -c config/fallowrc.json
+    ^{{ CLI }} exec {{ flags }} --title HEALTH -- {{ EXEC }}fallow@4.0.1 health --score -c config/fallowrc.json
 
 TYPES_RULES := '''
 [
@@ -32,15 +32,15 @@ TYPES_RULES := '''
     "engine": "svelte-check-native",
     "cwd": "src",
     "env": { "SVN_ENGINE": "tsrs" },
-    "command": ["deno", "run", "-A", "npm:svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
+    "command": ["{exec}svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
   },
   {
-    "packages": "apps/lab",
-    "pattern": "apps/lab/tsconfig.json",
+    "packages": "apps/*",
+    "pattern": "apps/*/tsconfig.json",
     "engine": "svelte-check-native",
-    "cwd": "apps/lab",
+    "cwd": "{package}",
     "env": { "SVN_ENGINE": "tsrs" },
-    "command": ["deno", "run", "-A", "npm:svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
+    "command": ["{exec}svelte-check-native@1.18.0", "--tsconfig", "./tsconfig.json"]
   }
 ]
 '''
@@ -49,7 +49,7 @@ TYPES_RULES := '''
 [group('check')]
 [positional-arguments]
 types *flags:
-    ^{{ CLI }} matrix --title "TYPES" --rules '{{ TYPES_RULES }}' {{ flags }}
+    ^{{ CLI }} matrix --title "TYPES" --rules '{{ replace(TYPES_RULES, '"{exec}', EXEC_JSON) }}' {{ flags }}
 
 [doc('Run all check quality gates (pass -v for detailed logs, -b for timing, -p for parallel)')]
 [group('check')]
