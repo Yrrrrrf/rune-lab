@@ -5,13 +5,13 @@
 //   build/README.md     <- copied from repo root
 //   build/LICENSE       <- copied from repo root
 //
-// Usage: deno run -A scripts/manifest.ts <plugin> [<plugin> ...]
+// Usage: deno run -A scripts/manifest.ts
 //
-// core + ui always ship; plugins are opt-in via the arg list. The canonical
-// list is validated against scripts/plugins.ts so the build recipe and
-// this manifest can never disagree about what's in the package.
+// core + ui always ship, plus every plugin in scripts/plugins.ts. svelte-package
+// packages all of src/packages, so a plugin directory missing from that registry
+// would ship without an export: that is an error here.
 //
-// Run from the repo root. svelte-package fills build/dist afterwards.
+// Run from the repo root, after svelte-package has filled build/dist.
 // The root deno.json is the canonical source for name/version/description/
 // license/repository.
 
@@ -22,18 +22,23 @@ const parseNpmSpec = (spec: string): { name: string; range: string } => {
 	return { name: m[1], range: m[2] ?? "*" };
 };
 
-import { PLUGIN_DEPS, PLUGINS, type PluginName } from "./plugins.ts";
+import { PLUGIN_DEPS, PLUGINS } from "./plugins.ts";
 
-const plugins = Deno.args as PluginName[];
+const plugins = PLUGINS;
 
-// 1. Check for unknown plugins
-for (const p of plugins) {
-	if (!PLUGINS.includes(p)) {
-		console.error(
-			`Error: Unknown plugin "${p}". Expected one of: ${PLUGINS.join(", ")}`,
-		);
-		Deno.exit(1);
-	}
+// 1. The registry and the plugin directories must agree
+const dirs = [...Deno.readDirSync("src/packages/plugins")]
+	.filter((d) => d.isDirectory)
+	.map((d) => d.name);
+const unregistered = dirs.filter(
+	(d) => !(plugins as readonly string[]).includes(d),
+);
+const absent = plugins.filter((p) => !dirs.includes(p));
+if (unregistered.length > 0 || absent.length > 0) {
+	console.error(
+		`Error: scripts/plugins.ts does not match src/packages/plugins. Unregistered: ${unregistered.join(", ") || "none"}. Missing: ${absent.join(", ") || "none"}`,
+	);
+	Deno.exit(1);
 }
 
 // 2. Validate dependency closure
@@ -55,11 +60,11 @@ const root = JSON.parse(await Deno.readTextFile("deno.json"));
 // "git+https://github.com/user/repo.git" -> "https://github.com/user/repo"
 const repoUrl = root.repository.url.replace(/^git\+/, "").replace(/\.git$/, "");
 
-// dist layout is uniform: every member lives at dist/src/<path>/mod.{js,d.ts}
+// svelte-package 4 layout: code in dist/src/<path>/src, declarations in dist/types/<path>/src
 const member = (path: string, svelteEntry = true) => ({
-	types: `./dist/src/${path}/mod.d.ts`,
-	...(svelteEntry ? { svelte: `./dist/src/${path}/mod.js` } : {}),
-	default: `./dist/src/${path}/mod.js`,
+	types: `./dist/types/${path}/src/mod.d.ts`,
+	...(svelteEntry ? { svelte: `./dist/src/${path}/src/mod.js` } : {}),
+	default: `./dist/src/${path}/src/mod.js`,
 });
 
 const exports = {

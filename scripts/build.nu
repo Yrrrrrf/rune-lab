@@ -4,42 +4,26 @@
 # manifest.ts owns package.json / README / LICENSE; this script only cleans and
 # rewrites the compiled output:
 #
-#   - strip i18n artifacts svelte-package copied into dist
-#   - rewrite .ts -> .js imports and @rune-lab/* -> rune-lab/* specifiers
+#   - strip dev files svelte-package copied into dist (tests, deno.json, inlang project)
+#   - rewrite .ts -> .js imports
 #   - inline the version over the "0.0.0-dev" placeholder in ui/version
 #
-# svelte-package already writes every member to its final dist/src/<path>
-# location, so no reshuffling happens here.
 # The version comes from the root deno.json (the canonical one).
 
-# Remove inlang project files and test output that svelte-package copied into dist.
-def strip-i18n-artifacts [root: path, dist: path]: nothing -> nothing {
-  let removals = [
-    ($dist | path join "src" "plugins" "i18n" "lang" "project.inlang")
-    ($dist | path join "src" "plugins" "i18n" "lang" "translations")
-    ($dist | path join "src" "plugins" "i18n" "lang" "paraglide" ".gitignore")
-  ]
-  $removals | where {|p| $p | path exists } | each {|p|
-    rm -r -f $p
-    print $"  removed  ($p | path relative-to $root)"
-  } | ignore
-
-  let i18n_dir = ($dist | path join "src" "plugins" "i18n")
-  if ($i18n_dir | path exists) {
-    glob ($i18n_dir | path join "**" "*.test.js") | each {|p|
-      rm -f $p
-      print $"  removed  ($p | path relative-to $root)"
-    } | ignore
-    glob ($i18n_dir | path join "**" "*.test.d.ts") | each {|p|
-      rm -f $p
-      print $"  removed  ($p | path relative-to $root)"
-    } | ignore
-  }
+# Remove everything svelte-package copied into dist that only matters in the repo.
+def strip-dev-files [dist: path]: nothing -> nothing {
+  let removals = (
+    ["*.test.*" "*TestHost.*" "deno.json" "README.md" "project.inlang" "translations" ".gitignore"]
+    | each {|name| glob ($dist | path join "**" $name) }
+    | flatten
+  )
+  $removals | where {|p| $p | path exists } | each {|p| rm -r -f $p } | ignore
+  print $"  removed  ($removals | length) dev files"
 }
 
 # Patch one dist file; returns what changed so the caller can report totals.
 def patch-file [file: path, version: string]: nothing -> record {
-  let ts_import_re = "(from\\s+[\"'])([^\"']*?)\\.ts([\"'])"
+  let ts_import_re = "((?:from\\s+|import\\()\\s*[\"'])(\\.[^\"']*?)\\.ts([\"'])"
 
   let original = (open --raw $file)
   let rewritten = ($original
@@ -64,13 +48,7 @@ def main [
   let version = (open ($root | path join "deno.json") | get version)
 
   print $"Patching build/dist at: ($root)"
-  strip-i18n-artifacts $root $dist
-
-  # Remove all test files in dist
-  glob ($dist | path join "**" "*.test.*") | each {|p|
-    rm -r -f $p
-    print $"  removed  ($p | path relative-to $root)"
-  } | ignore
+  strip-dev-files $dist
 
   let results = (
     glob ($dist | path join "**" "*.{js,ts,svelte}")
@@ -127,7 +105,7 @@ def main [
 
   # Gate: no .ts specifiers may survive in dist
   let ts_leftovers = (
-    glob ($dist | path join "**" "*.{js,svelte}")
+    glob ($dist | path join "**" "*.{js,ts,svelte}")
     | where {|p| ($p | path type) == "file" }
     | where {|p| (open --raw $p) =~ "(from\\s+|import\\()\\s*[\"'][^\"']+\\.ts[\"']" }
   )

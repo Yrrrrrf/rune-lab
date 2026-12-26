@@ -1,4 +1,3 @@
-// @deno-types="./paraglide/messages.d.ts"
 import * as messages from "./paraglide/messages.js";
 
 // re-export all the messages as m

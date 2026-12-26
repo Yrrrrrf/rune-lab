@@ -1,8 +1,5 @@
 # deploy.just — ship · build, preview, publish, and release
 
-# Plugins shipped in the published rune-lab package. Canonical registry and dependency facts live in scripts/plugins.ts
-BUILD_PLUGINS := "layout palettes i18n observer api corpo"
-
 [doc('Run quality gate (check + test) (pass -v for detailed logs, -p for parallel)')]
 [group('ci')]
 [positional-arguments]
@@ -13,15 +10,14 @@ ci *flags: (test flags) (check flags)
 build:
     # * Clean previous build
     ^{{ CLI }} rm --paths '["build"]'
-    # * Generate build/package.json (exports & deps derived from BUILD_PLUGINS)
-    deno run -A scripts/manifest.ts {{ BUILD_PLUGINS }}
     # * Compile i18n messages → paraglide runtime
     just _paraglide src/packages/plugins/i18n/src/lang/project.inlang src/packages/plugins/i18n/src/lang/paraglide
-    # * Bundle workspace members: core + ui always, plugins from BUILD_PLUGINS
-    just svelte-package ui
-    just svelte-package core
-    "{{ BUILD_PLUGINS }}" | split row " " | each {|p| just svelte-package $"plugins/($p)" } | ignore
-    # * Post-build: strip i18n artifacts, rewrite .ts→.js imports, inline the version
+    # * Package every member in one pass. This must run before build/package.json exists:
+    #   its "type": "module" would give build/ another module format than src/ (TS18125).
+    ^{{ EXEC }}@sveltejs/package@4.0.1 -i src/packages -o build/dist
+    # * Generate build/package.json (exports & deps derived from scripts/plugins.ts)
+    deno run -A scripts/manifest.ts
+    # * Drop dev files, rewrite .ts→.js imports, inline the version, verify exports
     nu scripts/build.nu
     @echo "✓ build done"
 

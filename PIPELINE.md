@@ -4,6 +4,11 @@
 
 ---
 
+> **Status (v0.5.5).** Points 1 to 4 below are resolved and kept for history: `just test`
+> runs the Vitest suites, the package.json shim is gone, packaging is one
+> `@sveltejs/package` pass (full build 12.3s → 2.7s), and Biome was replaced by oxfmt and
+> oxlint. Point 5 (dv cards for `just build`) is still open.
+
 ## 🧭 Executive Summary
 
 With the migration to the **4-phase CLI-assisted harness** (`neo-harness`), the workspace now benefits from centralized configurations in [`config/`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/config), unified task discovery via `dv list` / `dv menu`, and deterministic `cycle: prepare (ci "-vp") build` execution.
