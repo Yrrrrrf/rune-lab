@@ -1,10 +1,11 @@
 # dev.just — run, live preview, and prepare workspace
 
-[doc('Run an app on the dev server')]
+# --force: Vite pre-bundles rune-lab and would keep serving the old copy after an inject
+[doc('Build + inject the lib, then run an app on the dev server')]
 [group('dev')]
 [positional-arguments]
-run *flags:
-    ^{{ CLI }} exec {{ flags }} --title DEV --select one --cwd 'apps/*' -- deno run -A npm:vite dev --host
+run *flags: build inject
+    ^{{ CLI }} exec {{ flags }} --title DEV --select one --cwd 'apps/*' -- deno run -A npm:vite dev --host --force
 
 [doc('Prune all node_modules, .svelte-kit, .vite, build/, dist/, coverage (keeps deno.lock)')]
 [group('dev')]
@@ -20,12 +21,15 @@ prepare *flags: (prune flags)
     just _paraglide src/packages/plugins/i18n/src/lang/project.inlang src/packages/plugins/i18n/src/lang/paraglide
     glob apps/*/src/routes | each {|routes| cd ($routes | path dirname | path dirname); ^deno install; ^deno run -A npm:@sveltejs/kit/svelte-kit sync } | ignore
 
-[doc('Inject the built pkg (build/) into lab for local testing')]
+[doc('Inject the built pkg (build/) into every app for local testing')]
 [group('dev')]
 [script]
 inject root=justfile_directory():
-    let lab_modules = $"{{ root }}/apps/lab/node_modules"
-    rm -rf $"($lab_modules)/rune-lab"
-    cp -r $"{{ root }}/build" $"($lab_modules)/rune-lab"
-    diff -r $"{{ root }}/build" $"($lab_modules)/rune-lab"
-    print "✓ injected into node_modules/rune-lab"
+    for app in (glob $"{{ root }}/apps/*" --no-file) {
+        let modules = $"($app)/node_modules"
+        if not ($modules | path exists) { cd $app; ^deno install }
+        rm -rf $"($modules)/rune-lab"
+        cp -r $"{{ root }}/build" $"($modules)/rune-lab"
+        ^diff -r $"{{ root }}/build" $"($modules)/rune-lab"
+        print $"✓ injected into ($app | path basename)"
+    }
