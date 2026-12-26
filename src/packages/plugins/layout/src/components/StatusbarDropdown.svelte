@@ -16,6 +16,7 @@
 		{#each collapsed as item (item.id)}
 			<li>
 				<button
+					type="button"
 					onclick={item.onClick}
 					class="w-full text-left py-2 px-3 flex items-center gap-2"
 				>

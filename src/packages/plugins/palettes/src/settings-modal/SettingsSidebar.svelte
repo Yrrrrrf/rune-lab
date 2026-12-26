@@ -69,6 +69,7 @@
 			{#each sidebar as entry}
 				<li>
 					<button
+						type="button"
 						class="flex items-center gap-2.5 px-3 py-2 text-sm font-medium {activeSectionId ===
 							entry.id && !searchQuery
 							? 'menu-active bg-primary text-primary-content'

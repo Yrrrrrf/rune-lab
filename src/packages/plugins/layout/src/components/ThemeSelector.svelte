@@ -20,6 +20,7 @@
 
 	{#snippet item(t: any)}
 		<button
+			type="button"
 			class="flex items-center gap-3 w-full"
 			aria-current={themeStore.current === t.name ? "true" : undefined}
 			aria-pressed={themeStore.current === t.name}

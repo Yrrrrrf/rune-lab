@@ -13,6 +13,7 @@
 
 {#if detailPanel && visible}
 	<button
+		type="button"
 		class="fixed inset-0 bg-black/50 md:hidden cursor-default border-none"
 		style="z-index: var(--rl-z-backdrop, 40)"
 		onclick={() => layoutStore.toggleZone("detail")}

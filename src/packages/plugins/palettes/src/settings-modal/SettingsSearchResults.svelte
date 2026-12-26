@@ -52,9 +52,10 @@
 				{#each results as result, index}
 					<li>
 						<button
+							type="button"
 							class="flex justify-between items-center py-3 px-4 rounded-lg {index ===
 							selectedIndex
-								? 'active bg-primary text-primary-content'
+								? 'menu-active bg-primary text-primary-content'
 								: 'hover:bg-base-200'}"
 							onclick={() => onResultClick(result)}
 						>

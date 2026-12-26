@@ -23,9 +23,12 @@
 	});
 
 	$effect(() => {
+		void selectedIndex;
 		if (filtered.length > 0) {
 			tick().then(() => {
-				const activeEl = document.querySelector(".rl-command-list .active");
+				const activeEl = document.querySelector(
+					".rl-command-list .menu-active",
+				);
 				activeEl?.scrollIntoView({ block: "nearest" });
 			});
 		}
@@ -85,7 +88,7 @@
 		<div class="breadcrumbs text-xs px-4 pt-4 opacity-50">
 			<ul>
 				<li>
-					<button onclick={goBack}>
+					<button type="button" onclick={goBack}>
 						{t("palettes.commands.root", "Root")}
 					</button>
 				</li>
@@ -132,10 +135,11 @@
 				{#each filtered as cmd, i}
 					<li>
 						<button
+							type="button"
 							onclick={() => handleAction(cmd)}
 							class="
                 flex justify-between items-center py-3 {i === selectedIndex
-								? 'active bg-primary text-primary-content'
+								? 'menu-active bg-primary text-primary-content'
 								: ''}
               "
 						>

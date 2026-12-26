@@ -30,6 +30,7 @@
 	{#snippet item(c: any)}
 		{@const p = currencyPresenter.present(c)}
 		<button
+			type="button"
 			class="flex items-center gap-3 w-full"
 			onclick={() => {
 				currencyStore.set(c.code);

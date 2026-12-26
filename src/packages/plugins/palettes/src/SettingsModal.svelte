@@ -101,6 +101,7 @@
 			class="flex items-center justify-end px-4 py-3 border-b border-base-200 shrink-0"
 		>
 			<button
+				type="button"
 				class="btn btn-sm btn-circle btn-ghost"
 				onclick={() => registry.close()}
 			>

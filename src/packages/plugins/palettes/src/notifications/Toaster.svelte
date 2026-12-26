@@ -70,6 +70,7 @@
 
 			<!-- Dismiss Button -->
 			<button
+				type="button"
 				class="shrink-0 -mr-2 -mt-2 btn btn-ghost btn-xs btn-circle opacity-60 hover:opacity-100 transition-opacity"
 				onclick={() => toastStore.dismiss(toast.id)}
 				aria-label={t("palettes.notifications.close", "Close notification")}

@@ -92,7 +92,7 @@
 			{/if}
 		</div>
 		<form method="dialog" class="modal-backdrop">
-			<button onclick={() => registryStore.close()}>close</button>
+			<button type="submit" onclick={() => registryStore.close()}>close</button>
 		</form>
 	{/if}
 </dialog>

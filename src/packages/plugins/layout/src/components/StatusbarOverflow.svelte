@@ -76,8 +76,9 @@
 	<div class="flex items-center gap-2 overflow-hidden">
 		{#each layoutGroups.visible as item (item.id)}
 			<button
+				type="button"
 				onclick={item.onClick}
-				class="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-base-content/10 transition-colors"
+				class="btn btn-ghost btn-xs font-normal"
 			>
 				{#if item.icon}<span class="text-sm">{item.icon}</span>{/if}
 				<span>{item.label}</span>

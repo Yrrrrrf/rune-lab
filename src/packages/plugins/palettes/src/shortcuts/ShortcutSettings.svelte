@@ -111,7 +111,11 @@
 					<span class="btn btn-xs btn-primary animate-pulse">
 						{t("palettes.shortcuts.press_keys", "Press keys...")}
 					</span>
-					<button class="btn btn-xs btn-ghost" onclick={stopRecording}>
+					<button
+						type="button"
+						class="btn btn-xs btn-ghost"
+						onclick={stopRecording}
+					>
 						{t("palettes.shortcuts.cancel", "Cancel")}
 					</button>
 				{:else}
@@ -130,6 +134,7 @@
 					</div>
 
 					<button
+						type="button"
 						class="btn btn-xs btn-ghost opacity-0 group-hover:opacity-100 transition-opacity"
 						onclick={() => startRecording(entry.id)}
 					>

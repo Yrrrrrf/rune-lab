@@ -33,6 +33,7 @@
 	{#snippet item(l: any)}
 		{@const p = languagePresenter.present(l)}
 		<button
+			type="button"
 			class="flex items-center gap-3 w-full"
 			onclick={() => {
 				languageStore.set(l.code);

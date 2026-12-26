@@ -133,7 +133,9 @@
 			bind:value={draft}
 			onkeydown={(e) => e.key === "Enter" && handleGo()}
 		/>
-		<button class="btn btn-sm btn-primary" onclick={handleGo}>Go</button>
+		<button type="button" class="btn btn-sm btn-primary" onclick={handleGo}>
+			Go
+		</button>
 	</div>
 
 	{#if status === "connected" && snapshot}

@@ -176,6 +176,7 @@
 	onmouseleave={hideTip}
 >
 	<button
+		type="button"
 		aria-haspopup="listbox"
 		aria-expanded={isOpen}
 		aria-label={tooltip}

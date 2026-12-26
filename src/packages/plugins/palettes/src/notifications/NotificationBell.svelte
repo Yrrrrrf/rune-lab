@@ -29,6 +29,7 @@
 </script>
 
 <button
+	type="button"
 	class="btn btn-ghost btn-sm btn-square relative"
 	class:rl-bell-animate={animate && showBadge}
 	{onclick}

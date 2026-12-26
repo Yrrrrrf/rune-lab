@@ -16,6 +16,7 @@
 	<div class="flex flex-col gap-1 mt-2">
 		{#each sections as section (section.id)}
 			<button
+				type="button"
 				class="btn btn-square btn-sm {observer.activeSection === section.id
 					? 'btn-primary'
 					: 'btn-ghost'}"

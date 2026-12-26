@@ -39,8 +39,14 @@
 	<div class="flex items-center justify-between shrink-0">
 		<h2 class="font-bold uppercase text-xs tracking-widest">Storage</h2>
 		<div class="flex items-center gap-1.5">
-			<button class="btn btn-xs btn-outline" onclick={loadKeys}>Refresh</button>
-			<button class="btn btn-xs btn-error btn-outline" onclick={clearAll}>
+			<button type="button" class="btn btn-xs btn-outline" onclick={loadKeys}>
+				Refresh
+			</button>
+			<button
+				type="button"
+				class="btn btn-xs btn-error btn-outline"
+				onclick={clearAll}
+			>
 				Clear
 			</button>
 		</div>
@@ -67,6 +73,7 @@
 							</td>
 							<td class="text-right w-8">
 								<button
+									type="button"
 									class="btn btn-xs btn-ghost text-error"
 									onclick={() => deleteKey(entry.key)}
 								>

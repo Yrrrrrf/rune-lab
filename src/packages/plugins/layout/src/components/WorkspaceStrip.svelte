@@ -30,6 +30,7 @@
 			></div>
 
 			<button
+				type="button"
 				onclick={() => handleWorkspaceClick(item)}
 				class="w-12 h-12 flex items-center justify-center rounded-[24px] hover:rounded-[16px] transition-all duration-200 bg-base-100 group-hover:bg-primary group-hover:text-primary-content shadow-sm overflow-hidden"
 				class:rounded-[16px]={activeId === item.id}

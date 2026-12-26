@@ -93,6 +93,7 @@
 				</h3>
 				<form method="dialog">
 					<button
+						type="submit"
 						class="btn btn-sm btn-circle btn-ghost"
 						onclick={() => {
 							query = "";
@@ -173,6 +174,7 @@
 		</div>
 		<form method="dialog" class="modal-backdrop">
 			<button
+				type="submit"
 				onclick={() => {
 					query = "";
 					activeGroup = "all";
