@@ -1,6 +1,5 @@
 {
 	"name": "@rune-lab/corpo",
-	"version": "0.5.3",
 	"exports": { ".": "./src/mod.ts" },
 	"publish": { "exclude": ["**/*.test.ts", "**/*.test.svelte"] }
 }

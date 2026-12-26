@@ -13,7 +13,7 @@ A provider-scoped HTTP client built on **up-fetch 2.6.0**, with reactive environ
    deno install
    ```
 
-   The patch targets the exact supplied September 30 source export. It registers the workspace member, build plugin, dependency entry, source aliases, and test project; it also sets both version declarations to `0.5.3`. It does not redesign the pipeline or add corpo. If your files have since changed, use `INTEGRATION.md` to make those small registrations manually.
+   The patch targets the exact supplied September 30 source export. It registers the workspace member, build plugin, dependency entry, source aliases, and test project. It does not redesign the pipeline or add corpo. If your files have since changed, use `INTEGRATION.md` to make those small registrations manually.
 
 3. Add `api` to `RuneProvider.plugins` and supply the configuration below.
 4. Build and inject the package using your existing `just build` and `just inject` workflow. `scripts/manifest.ts` derives the `rune-lab/api` public export and the `up-fetch` runtime dependency from the plugin registry and its `deno.json`.

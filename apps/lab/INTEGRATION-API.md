@@ -2,14 +2,13 @@
 
 The included patch targets the supplied source snapshot. Copy `api/` to `src/packages/plugins/api/` first. If `git apply --check` reports changed context, make these equivalent edits manually:
 
-| File                         | Edit                                                                                                                                                                       |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Root `deno.json`             | Add `./src/packages/plugins/api` to `workspace`; set root version to `0.5.3`.                                                                                              |
-| `scripts/plugins.ts`         | Add `"api"` to `PLUGINS`; add `api: []` to `PLUGIN_DEPS`.                                                                                                                  |
-| `scripts/deploy.just`        | Append `api` to `BUILD_PLUGINS`.                                                                                                                                           |
-| `src/tsconfig.json`          | Add `"rune-lab/api": ["./packages/plugins/api/src/mod.ts"]` to paths.                                                                                                      |
-| Root `vite.config.ts`        | Add `"rune-lab/api": resolve("./src/packages/plugins/api/src/mod.ts")` to aliases and `svelteProject("api", PLUGINS)` to projects (using the existing `PLUGINS` variable). |
-| `src/packages/ui/src/mod.ts` | Update `version()` to return `"0.5.3"`.                                                                                                                                    |
+| File                  | Edit                                                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Root `deno.json`      | Add `./src/packages/plugins/api` to `workspace`.                                                                                                                           |
+| `scripts/plugins.ts`  | Add `"api"` to `PLUGINS`; add `api: []` to `PLUGIN_DEPS`.                                                                                                                  |
+| `scripts/deploy.just` | Append `api` to `BUILD_PLUGINS`.                                                                                                                                           |
+| `src/tsconfig.json`   | Add `"rune-lab/api": ["./packages/plugins/api/src/mod.ts"]` to paths.                                                                                                      |
+| Root `vite.config.ts` | Add `"rune-lab/api": resolve("./src/packages/plugins/api/src/mod.ts")` to aliases and `svelteProject("api", PLUGINS)` to projects (using the existing `PLUGINS` variable). |
 
 No changes are required to the kernel, provider, core contracts, existing plugin source, or manifest generation logic. No runtime plugin dependencies are declared: core/UI are always shipped by the existing packaging system, and `up-fetch` is declared in this plugin's own `deno.json`.
 

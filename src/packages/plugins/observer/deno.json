@@ -1,6 +1,5 @@
 {
 	"name": "@rune-lab/observer",
-	"version": "0.0.1",
 	"exports": {
 		".": "./src/mod.ts"
 	},

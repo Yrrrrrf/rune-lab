@@ -1,6 +1,5 @@
 {
 	"name": "@rune-lab/svelte",
-	"version": "0.0.1",
 	"exports": {
 		".": "./src/mod.ts"
 	},
