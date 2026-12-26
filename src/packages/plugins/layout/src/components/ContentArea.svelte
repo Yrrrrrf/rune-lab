@@ -1,23 +1,23 @@
 <script lang="ts">
-import type { Snippet } from "svelte";
+	import type { Snippet } from "svelte";
 
-let {
-	header,
-	children,
-}: {
-	header?: Snippet;
-	children: Snippet;
-} = $props();
+	let {
+		header,
+		children,
+	}: {
+		header?: Snippet;
+		children: Snippet;
+	} = $props();
 </script>
 
 {#if header}
-  <header
-    class="h-12 flex-none flex items-center px-4 border-b border-base-content/5 bg-base-100/80 backdrop-blur-sm sticky top-0 z-10"
-  >
-    {@render header()}
-  </header>
+	<header
+		class="h-12 flex-none flex items-center px-4 border-b border-base-content/5 bg-base-100/80 backdrop-blur-sm sticky top-0 z-10"
+	>
+		{@render header()}
+	</header>
 {/if}
 
 <div class="flex-1 overflow-y-auto">
-  {@render children()}
+	{@render children()}
 </div>

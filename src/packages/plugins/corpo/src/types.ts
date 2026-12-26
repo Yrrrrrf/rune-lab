@@ -52,19 +52,18 @@ export interface CorpoConfig {
 	allowEnvironmentSwitch?: boolean;
 	showApiDetails?: boolean;
 }
-export interface ResolvedCorpoConfig
-	extends Omit<
-		CorpoConfig,
-		| "variant"
-		| "regions"
-		| "actions"
-		| "navigation"
-		| "footerLinks"
-		| "showVersion"
-		| "showApi"
-		| "allowEnvironmentSwitch"
-		| "showApiDetails"
-	> {
+export interface ResolvedCorpoConfig extends Omit<
+	CorpoConfig,
+	| "variant"
+	| "regions"
+	| "actions"
+	| "navigation"
+	| "footerLinks"
+	| "showVersion"
+	| "showApi"
+	| "allowEnvironmentSwitch"
+	| "showApiDetails"
+> {
 	variant: CorpoVariant;
 	regions: CorpoRegions;
 	actions: CorpoActions;

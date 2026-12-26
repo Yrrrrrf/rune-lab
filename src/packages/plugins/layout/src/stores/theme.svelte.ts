@@ -84,10 +84,7 @@ export function createThemeStore(
 			store.addItems(discovered);
 			const names = new Set(discovered.map((t) => t.name));
 			// Drop the placeholder for a saved theme that no longer exists in CSS.
-			store.available = [
-				SYSTEM,
-				...discovered,
-			];
+			store.available = [SYSTEM, ...discovered];
 			if (store.current !== SYSTEM.name && !names.has(String(store.current))) {
 				store.set(SYSTEM.name);
 			}

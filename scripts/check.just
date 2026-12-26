@@ -1,16 +1,19 @@
 # check.just — fix · writes & type/quality gates
 
-[doc('Format workspace')]
+[doc('Format workspace (oxfmt --write)')]
 [group('check')]
-[positional-arguments]
-fmt *flags:
-    ^{{ CLI }} exec {{ flags }} --title FMT -- biome format --config-path=config/biome.json --write .
+fmt:
+    ^{{ EXEC }}oxfmt@0.84.0 -c config/oxfmtrc.json --write .
 
-[doc('Lint workspace')]
+[doc('Check workspace formatting without modifying files (oxfmt --check)')]
 [group('check')]
-[positional-arguments]
-lint *flags:
-    -^{{ CLI }} exec {{ flags }} --title LINT -- biome lint --config-path=config/biome.json --write .
+fmt-check:
+    ^{{ EXEC }}oxfmt@0.84.0 -c config/oxfmtrc.json --check .
+
+[doc('Lint workspace (oxlint)')]
+[group('check')]
+lint:
+    ^{{ EXEC }}oxlint@1.99.0 -c config/oxlintrc.json .
 
 [doc('Audit all code namespaces')]
 [group('check')]
@@ -51,14 +54,7 @@ TYPES_RULES := '''
 types *flags:
     ^{{ CLI }} matrix --title "TYPES" --rules '{{ replace(TYPES_RULES, '"{exec}', EXEC_JSON) }}' {{ flags }}
 
-[doc('Run all check quality gates (pass -v for detailed logs, -b for timing, -p for parallel)')]
+[doc('Run all check quality gates, changing no source file (pass -v for detailed logs, -p for parallel)')]
 [group('check')]
 [positional-arguments]
-check *args: fmt lint (types args)
-
-[doc('Run biome check with auto-fix')]
-[group('check')]
-[positional-arguments]
-biome *flags:
-    -^{{ CLI }} exec {{ flags }} --title BIOME -- biome check --config-path=config/biome.json --fix .
-    just fmt
+check *args: fmt-check lint (types args)

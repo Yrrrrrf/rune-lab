@@ -24,39 +24,52 @@ Copying a directory alone cannot register a plugin in the supplied explicit work
 
 ```svelte
 <script lang="ts">
-  import { RuneProvider } from "rune-lab";
-  import { api, type ApiConfig } from "rune-lab/api";
-  import { layout } from "rune-lab/layout";
-  import { palettes } from "rune-lab/palettes";
-  import type { Snippet } from "svelte";
-  import AppLayout from "./AppLayout.svelte";
+	import { RuneProvider } from "rune-lab";
+	import { api, type ApiConfig } from "rune-lab/api";
+	import { layout } from "rune-lab/layout";
+	import { palettes } from "rune-lab/palettes";
+	import type { Snippet } from "svelte";
+	import AppLayout from "./AppLayout.svelte";
 
-  let { children }: { children: Snippet } = $props();
+	let { children }: { children: Snippet } = $props();
 
-  const apiConfig = {
-    environments: [
-      { id: "dev", label: "Development", baseUrl: "http://localhost:8000/api/app/main" },
-      { id: "prod", label: "Production", baseUrl: "https://db.example.com/api/app/main" },
-    ],
-    initialEnvironment: "dev",
-    health: {
-      path: "/health",
-      interpret: (data) => {
-        const result = data as { status?: string; db_status?: string };
-        return { status: result.status === "ok" && result.db_status !== "error" ? "healthy" : "degraded" };
-      },
-    },
-    autoCheck: true,
-    monitoring: false,
-    pollIntervalMs: 30_000,
-  } satisfies ApiConfig;
+	const apiConfig = {
+		environments: [
+			{
+				id: "dev",
+				label: "Development",
+				baseUrl: "http://localhost:8000/api/app/main",
+			},
+			{
+				id: "prod",
+				label: "Production",
+				baseUrl: "https://db.example.com/api/app/main",
+			},
+		],
+		initialEnvironment: "dev",
+		health: {
+			path: "/health",
+			interpret: (data) => {
+				const result = data as { status?: string; db_status?: string };
+				return {
+					status:
+						result.status === "ok" && result.db_status !== "error"
+							? "healthy"
+							: "degraded",
+				};
+			},
+		},
+		autoCheck: true,
+		monitoring: false,
+		pollIntervalMs: 30_000,
+	} satisfies ApiConfig;
 </script>
 
 <RuneProvider
-  plugins={[layout, palettes, api]}
-  config={{ pluginConfig: { "rune-lab.api": { api: apiConfig } } }}
+	plugins={[layout, palettes, api]}
+	config={{ pluginConfig: { "rune-lab.api": { api: apiConfig } } }}
 >
-  <AppLayout>{@render children()}</AppLayout>
+	<AppLayout>{@render children()}</AppLayout>
 </RuneProvider>
 ```
 
@@ -68,32 +81,32 @@ An absent configuration creates an inert store so application setup can be compo
 
 ```svelte
 <script lang="ts">
-  import { getApiStore, isResponseError } from "rune-lab/api";
-  const api = getApiStore(); // During component initialization.
+	import { getApiStore, isResponseError } from "rune-lab/api";
+	const api = getApiStore(); // During component initialization.
 
-  async function saveOrder() {
-    try {
-      const order = await api.post("/orders", { quantity: 2 });
-      // Use a schema for validated, inferred response types.
-    } catch (error) {
-      if (isResponseError(error)) console.error(error.status, error.data);
-    }
-  }
+	async function saveOrder() {
+		try {
+			const order = await api.post("/orders", { quantity: 2 });
+			// Use a schema for validated, inferred response types.
+		} catch (error) {
+			if (isResponseError(error)) console.error(error.status, error.data);
+		}
+	}
 </script>
 ```
 
 The small public request surface is:
 
-| Method | Arguments |
-| --- | --- |
-| `request<T>()` | `path, options?` |
-| `get<T>()` | `path, options?` |
-| `post<T>()`, `put<T>()`, `patch<T>()` | `path, body?, options?` |
-| `delete<T>()` | `path, options?` |
-| `execRaw<T>()` | `query, params?, options?` |
-| `checkHealth()` | No arguments; resolves to a health snapshot |
-| `setEnvironment()` | A configured environment ID |
-| `onEnvironmentChange()` | Listener; returns unsubscribe |
+| Method                                | Arguments                                   |
+| ------------------------------------- | ------------------------------------------- |
+| `request<T>()`                        | `path, options?`                            |
+| `get<T>()`                            | `path, options?`                            |
+| `post<T>()`, `put<T>()`, `patch<T>()` | `path, body?, options?`                     |
+| `delete<T>()`                         | `path, options?`                            |
+| `execRaw<T>()`                        | `query, params?, options?`                  |
+| `checkHealth()`                       | No arguments; resolves to a health snapshot |
+| `setEnvironment()`                    | A configured environment ID                 |
+| `onEnvironmentChange()`               | Listener; returns unsubscribe               |
 
 Options retain up-fetch's `params`, `headers`, `schema`, custom parsing/serialization, hooks, progress callbacks, retry policy, and standard fetch options. `baseUrl` is owned by the selected environment. Requests accept base-relative string paths, not arbitrary origins or `Request` objects.
 
@@ -104,8 +117,8 @@ const customer = await api.get("/customers/42", { schema: CustomerSchema });
 // customer is inferred from CustomerSchema, which also validates the payload.
 const controller = new AbortController();
 await api.get("/customers", {
-  params: { limit: 20, offset: 0 },
-  signal: controller.signal,
+	params: { limit: 20, offset: 0 },
+	signal: controller.signal,
 });
 ```
 
@@ -161,7 +174,7 @@ Render inside your existing status-bar snippet:
 
 ```svelte
 <script lang="ts">
-  import { APIMonitor } from "rune-lab/api";
+	import { APIMonitor } from "rune-lab/api";
 </script>
 
 <APIMonitor showEnvironmentSelector showDetails />
@@ -204,8 +217,8 @@ Configure only when your backend implements an execution endpoint:
 
 ```ts
 const configuration: ApiConfig = {
-  environments: [{ id: "dev", label: "Development", baseUrl: "/api" }],
-  execRaw: { path: "/exec-raw" },
+	environments: [{ id: "dev", label: "Development", baseUrl: "/api" }],
+	execRaw: { path: "/exec-raw" },
 };
 // Sends POST /api/exec-raw with { query, params }.
 await api.execRaw("RETURN $value", { value: 42 });

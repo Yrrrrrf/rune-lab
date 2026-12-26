@@ -21,12 +21,8 @@ build:
     just svelte-package ui
     just svelte-package core
     "{{ BUILD_PLUGINS }}" | split row " " | each {|p| just svelte-package $"plugins/($p)" } | ignore
-    # * Format build output
-    deno fmt build
     # * Post-build: strip i18n artifacts, rewrite .ts→.js imports, inline the version
     nu scripts/build.nu
-    -biome format --config-path=config/biome.json --write --vcs-use-ignore-file=false ./build
-    -biome check --config-path=config/biome.json --fix --vcs-use-ignore-file=false ./build
     @echo "✓ build done"
 
 [doc('Production-build and preview an app against the freshly injected pkg')]

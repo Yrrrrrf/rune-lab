@@ -1,6 +1,6 @@
 # 🚀 Pipeline Architecture & Seamlessness Roadmap
 
-> *Technical analysis and actionable roadmap for elevating the `rune-lab` CI/CD and developer loop from a functional migration to a 10/10 high-performance, seamless harness.*
+> _Technical analysis and actionable roadmap for elevating the `rune-lab` CI/CD and developer loop from a functional migration to a 10/10 high-performance, seamless harness._
 
 ---
 
@@ -33,20 +33,28 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
 
 ### 1. ⚠️ The Phantom Test Suite (Vitest is Orphaned from CI)
 
-* **Current Friction**:
+- **Current Friction**:
   [`scripts/test.just`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/scripts/test.just) only executes `deno test` against `src/packages/core` (18 unit tests). The entire Svelte component and plugin test suite (100+ tests across `ui`, `layout`, `palettes`, `i18n`, `observer`) is omitted from `ci`.
-* **Root Cause**:
+- **Root Cause**:
   In [`vite.config.ts`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/vite.config.ts), `svelte()` is declared at both the root level and within each project in `projects: [...]`. Under Vitest 5+, inline projects extend the root config by default, causing Svelte to compile `.svelte.ts` files twice. The second pass attempts to compile client JS (`import * as $ from 'svelte/internal/client'`), throwing `CompileError: The $ name is reserved`.
-* **The Seamless Upgrade**:
+- **The Seamless Upgrade**:
   1. Remove duplicate `svelte()` from inline projects in [`vite.config.ts`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/vite.config.ts) or set `extends: false`.
   2. Wire Vitest directly into `TEST_RULES` in [`scripts/test.just`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/scripts/test.just):
      ```json
      {
-       "packages": "src/packages/*",
-       "pattern": "src/packages/**/*.test.ts",
-       "engine": "vitest",
-       "cwd": "{root}",
-       "command": ["deno", "run", "-A", "npm:vitest", "run", "--project", "{name}"]
+     	"packages": "src/packages/*",
+     	"pattern": "src/packages/**/*.test.ts",
+     	"engine": "vitest",
+     	"cwd": "{root}",
+     	"command": [
+     		"deno",
+     		"run",
+     		"-A",
+     		"npm:vitest",
+     		"run",
+     		"--project",
+     		"{name}"
+     	]
      }
      ```
   3. **Impact**: All 120+ tests run natively in `dv matrix` with live progress bars, zero permission prompts, and deterministic exit codes.
@@ -55,9 +63,9 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
 
 ### 2. 💣 The `with-shim` Filesystem Mutation Hazard
 
-* **Current Friction**:
+- **Current Friction**:
   `svelte-package` and `test-project` temporarily copy [`scripts/shims/package.json`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/scripts/shims/package.json) to `src/package.json` or `./package.json`. If execution is aborted (`Ctrl+C`, `SIGTERM`, process kill), the `finally` block is bypassed, leaving an untracked `package.json` in the working tree that taints `git status`.
-* **The Seamless Upgrade**:
+- **The Seamless Upgrade**:
   1. **Immediate Safety**: Add `'package.json'` to the `dv rm` path pattern in `prune`:
      ```just
      prune *flags:
@@ -69,7 +77,7 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
 
 ### 3. 📜 Procedural & Serial Build Packaging
 
-* **Current Friction**:
+- **Current Friction**:
   In [`scripts/deploy.just`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/scripts/deploy.just), `build` runs 8 separate sequential commands. Each member (`ui`, `core`, and the four plugins) is compiled one by one:
   ```just
   just svelte-package ui
@@ -77,7 +85,7 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
   "{{ BUILD_PLUGINS }}" | split row " " | each {|p| just svelte-package $"plugins/($p)" } | ignore
   ```
   This serial execution takes **~14 seconds** on modern multi-core machines.
-* **The Seamless Upgrade**:
+- **The Seamless Upgrade**:
   Use `dv batch` or parallel execution (`-p`) to package independent workspace members concurrently:
   ```just
   [group('deploy')]
@@ -90,9 +98,9 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
 
 ### 4. 📢 Biome Noise Pollution on Generated Artifacts
 
-* **Current Friction**:
+- **Current Friction**:
   At the end of `build`, running `biome check --fix ./build` emits **150+ lines of warnings and errors** on generated `.d.ts` declaration files (e.g. Svelte-generated `{}` type signatures and accessibility warnings on pre-compiled templates). Because the recipe uses `-biome`, it ignores the failure, but the console is flooded with noise.
-* **The Seamless Upgrade**:
+- **The Seamless Upgrade**:
   In [`config/biome.json`](file:///home/yrrrrrf/Documents/lab/code/typescript/rune-lab/config/biome.json), disable the linter for compiled artifacts while preserving formatting:
   ```json
   "overrides": [
@@ -110,9 +118,9 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
 
 ### 5. 🎨 Unified Terminal Cadence & Visual Rhythm
 
-* **Current Friction**:
+- **Current Friction**:
   `just check` and `just test` render rich `dv` UI cards (`◆ FMT`, `◆ LINT`, `◆ TYPES`, `◆ TEST`). However, `just build` falls back to unformatted raw Nushell prints (`Patching build/dist...`, `verified export '.'...`).
-* **The Seamless Upgrade**:
+- **The Seamless Upgrade**:
   Wrap build verification stages in `dv exec`:
   ```just
   build:
@@ -129,10 +137,10 @@ However, the pipeline is currently at a **functional baseline (~7/10)**. Five sp
 
 ## 📊 Comparison Matrix
 
-| Quality Dimension | Baseline Migration (Current) | 10/10 Seamless State |
-| :--- | :--- | :--- |
-| **Component Test Coverage** | ❌ Omitted from CI | ✅ 120+ tests executed in `dv matrix` |
-| **Packaging Duration** | ⏳ ~14s (serial loop) | ⚡ ~3–4s (parallel `dv` batch) |
+| Quality Dimension            | Baseline Migration (Current)         | 10/10 Seamless State                    |
+| :--------------------------- | :----------------------------------- | :-------------------------------------- |
+| **Component Test Coverage**  | ❌ Omitted from CI                   | ✅ 120+ tests executed in `dv matrix`   |
+| **Packaging Duration**       | ⏳ ~14s (serial loop)                | ⚡ ~3–4s (parallel `dv` batch)          |
 | **Git Working Tree Hygiene** | ⚠️ Aborted shims leak `package.json` | 🛡️ Auto-cleaned by `prune` / zero shims |
-| **Build Console Output** | 📢 150+ lines of Biome noise | 🤫 Whisper-quiet, pristine logs |
-| **Telemetry & Aesthetics** | 🔀 Mixed (dv cards + raw stdout) | 🎯 Unified 60fps frame dashboards |
+| **Build Console Output**     | 📢 150+ lines of Biome noise         | 🤫 Whisper-quiet, pristine logs         |
+| **Telemetry & Aesthetics**   | 🔀 Mixed (dv cards + raw stdout)     | 🎯 Unified 60fps frame dashboards       |

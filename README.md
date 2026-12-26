@@ -44,7 +44,7 @@ unstyled:
 /* e.g. src/routes/layout.css */
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: all;
+	themes: all;
 }
 
 @source "../node_modules/rune-lab/dist";
@@ -63,10 +63,10 @@ before any other script or stylesheet that could paint content:
 ```html
 <!-- app.html -->
 <script>
-try {
-  var t = localStorage.getItem("rune-lab.layout:theme:theme");
-  if (t && t !== "system") document.documentElement.dataset.theme = t;
-} catch (_) {}
+	try {
+		var t = localStorage.getItem("rune-lab.layout:theme:theme");
+		if (t && t !== "system") document.documentElement.dataset.theme = t;
+	} catch (_) {}
 </script>
 ```
 
@@ -85,33 +85,33 @@ default. Most apps want at least `layout` and `palettes` (which requires
 
 ```svelte
 <script lang="ts">
-import "./layout.css";
-import { RuneProvider, version } from "rune-lab";
-import { layout } from "rune-lab/layout";
-import { palettes } from "rune-lab/palettes";
-import type { Snippet } from "svelte";
-import AppLayout from "./AppLayout.svelte";
+	import "./layout.css";
+	import { RuneProvider, version } from "rune-lab";
+	import { layout } from "rune-lab/layout";
+	import { palettes } from "rune-lab/palettes";
+	import type { Snippet } from "svelte";
+	import AppLayout from "./AppLayout.svelte";
 
-import faviconUrl from "$lib/assets/img/rune.png";
+	import faviconUrl from "$lib/assets/img/rune.png";
 
-let { children }: { children: Snippet } = $props();
+	let { children }: { children: Snippet } = $props();
 </script>
 
 <RuneProvider
-  plugins={[layout, palettes]}
-  config={{
-    app: {
-      name: "Rune Lab",
-      version: version(),
-      description: "Plugin test bench",
-      author: "Yrrrrrf",
-      icon: faviconUrl,
-    },
-  }}
+	plugins={[layout, palettes]}
+	config={{
+		app: {
+			name: "Rune Lab",
+			version: version(),
+			description: "Plugin test bench",
+			author: "Yrrrrrf",
+			icon: faviconUrl,
+		},
+	}}
 >
-  <AppLayout>
-    {@render children()}
-  </AppLayout>
+	<AppLayout>
+		{@render children()}
+	</AppLayout>
 </RuneProvider>
 ```
 
@@ -120,16 +120,16 @@ startup and names what it needs:
 
 ```svelte
 <script lang="ts">
-import { RuneProvider, version } from "rune-lab";
-import { i18n } from "rune-lab/i18n";
-import { layout } from "rune-lab/layout";
-import { observer } from "rune-lab/observer";
-import { palettes } from "rune-lab/palettes";
-// ...
+	import { RuneProvider, version } from "rune-lab";
+	import { i18n } from "rune-lab/i18n";
+	import { layout } from "rune-lab/layout";
+	import { observer } from "rune-lab/observer";
+	import { palettes } from "rune-lab/palettes";
+	// ...
 </script>
 
-<RuneProvider plugins={[layout, palettes, i18n, observer]} config={{ /* ... */ }}>
-  <AppLayout>{@render children()}</AppLayout>
+<RuneProvider plugins={[layout, palettes, i18n, observer]} config={{/* ... */}}>
+	<AppLayout>{@render children()}</AppLayout>
 </RuneProvider>
 ```
 

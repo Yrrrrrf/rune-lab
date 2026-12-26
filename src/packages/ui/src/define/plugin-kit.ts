@@ -9,9 +9,9 @@ export function createPluginKit<
 ): {
 	plugin: ForgedPlugin<TId, TSlots>;
 	accessors: {
-		[K in keyof TSlots as `get${Capitalize<K & string>}Store`]: () => ReturnType<
-			TSlots[K]["create"]
-		>;
+		[
+			K in keyof TSlots as `get${Capitalize<K & string>}Store`
+		]: () => ReturnType<TSlots[K]["create"]>;
 	};
 } {
 	const accessors = {} as Record<string, () => unknown>;
@@ -40,9 +40,9 @@ export function createPluginKit<
 	} as {
 		plugin: ForgedPlugin<TId, TSlots>;
 		accessors: {
-			[K in keyof TSlots as `get${Capitalize<K & string>}Store`]: () => ReturnType<
-				TSlots[K]["create"]
-			>;
+			[
+				K in keyof TSlots as `get${Capitalize<K & string>}Store`
+			]: () => ReturnType<TSlots[K]["create"]>;
 		};
 	};
 }

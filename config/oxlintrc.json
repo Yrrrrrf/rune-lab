@@ -1,0 +1,16 @@
+{
+	"$schema": "../node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "import", "oxc"],
+	"categories": {
+		"correctness": "error"
+	},
+	"ignorePatterns": [
+		"**/dist/**",
+		"**/build/**",
+		"**/node_modules/**",
+		"**/.vite/**",
+		"**/.svelte-kit/**",
+		"**/paraglide/**",
+		"**/.git/**"
+	]
+}

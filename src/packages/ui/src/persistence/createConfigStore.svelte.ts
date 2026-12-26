@@ -5,9 +5,10 @@ import {
 	ConfigStoreImpl as VanillaConfigStoreImpl,
 } from "rune-lab/core";
 
-class ReactiveConfigStoreImpl<T, K extends keyof T>
-	implements ConfigStore<T, K>
-{
+class ReactiveConfigStoreImpl<T, K extends keyof T> implements ConfigStore<
+	T,
+	K
+> {
 	#vanilla: VanillaConfigStoreImpl<T, K>;
 	#current = $state<T[K]>(null!);
 	#available = $state.raw<T[]>([]);

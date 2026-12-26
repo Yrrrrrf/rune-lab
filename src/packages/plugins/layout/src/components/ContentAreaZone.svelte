@@ -1,15 +1,15 @@
 <script lang="ts">
-import type { Snippet } from "svelte";
+	import type { Snippet } from "svelte";
 
-let { content }: { content?: Snippet } = $props();
+	let { content }: { content?: Snippet } = $props();
 </script>
 
 <main
-  class="rl-content h-full flex-1 min-w-0 bg-base-100 flex flex-col overflow-hidden relative"
+	class="rl-content h-full flex-1 min-w-0 bg-base-100 flex flex-col overflow-hidden relative"
 >
-  {#if content}
-    {@render content()}
-  {:else}
-    <div></div>
-  {/if}
+	{#if content}
+		{@render content()}
+	{:else}
+		<div></div>
+	{/if}
 </main>
