@@ -7,6 +7,8 @@ const PLUGINS = `${PKGS}/plugins`;
 
 const svelteProject = (name: string, root: string) => ({
 	root: `${root}/${name}`,
+	// Out of src/packages: svelte-package would package a cache written there.
+	cacheDir: resolve(`./node_modules/.vite/${name}`),
 	plugins: [
 		svelte({
 			configFile: false, // tells the compiler to skip loading tsconfig.json

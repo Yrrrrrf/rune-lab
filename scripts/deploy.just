@@ -10,6 +10,8 @@ ci *flags: (test flags) (check flags)
 build:
     # * Clean previous build
     ^{{ CLI }} rm --paths '["build"]'
+    # * Drop tool caches from the sources: svelte-package packages every file it finds
+    ^{{ CLI }} rm --glob 'src/packages/**/node_modules'
     # * Compile i18n messages → paraglide runtime
     just _paraglide src/packages/plugins/i18n/src/lang/project.inlang src/packages/plugins/i18n/src/lang/paraglide
     # * Package every member in one pass. This must run before build/package.json exists:
