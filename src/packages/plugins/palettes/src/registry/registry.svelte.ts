@@ -49,6 +49,7 @@ export class PaletteRegistryStore {
 	}
 
 	open(id: string, section?: string) {
+		if (!this.palettes.some((p) => p.id === id)) return;
 		this.activePaletteId = id;
 		if (section) {
 			this.activeSectionId = section;

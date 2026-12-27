@@ -1,8 +1,21 @@
 import type { SlotContext } from "rune-lab/core";
 
-export type ObserverSection = "content" | "storage";
+export const OBSERVER_SECTIONS = [
+	"plugins",
+	"stores",
+	"controls",
+	"storage",
+] as const;
+export type ObserverSection = (typeof OBSERVER_SECTIONS)[number];
+
+export interface ObserverConfig {
+	/** The page to watch, on this origin. Default: the current page. */
+	target?: string;
+}
 
 export interface ObserverState {
+	/** The configured page, if there is one. */
+	readonly target: string | undefined;
 	enabled: boolean;
 	targetUrl: string;
 	activeSection: ObserverSection;
@@ -13,25 +26,26 @@ function currentRoute(): string {
 	return location.pathname + location.search;
 }
 
-export function createObserverStateStore(
-	ctx: SlotContext<unknown>,
-): ObserverState {
-	let enabled = $state(ctx.persistence.get("enabled") !== "false");
+export function createObserverStateStore({
+	config,
+	persistence,
+}: SlotContext<ObserverConfig | undefined>): ObserverState {
+	const saved = persistence.get("activeSection");
+	let enabled = $state(persistence.get("enabled") !== "false");
 	let activeSection = $state<ObserverSection>(
-		(ctx.persistence.get("activeSection") as ObserverSection | null) ??
-			"content",
+		OBSERVER_SECTIONS.find((id) => id === saved) ?? "plugins",
 	);
-	// Deliberately not read from/written to persistence: "current route by
-	// default" means every fresh load, not "last URL ever typed into the bar".
-	let targetUrl = $state(currentRoute());
+	// Not saved: every load starts from the configured page.
+	let targetUrl = $state(config?.target ?? currentRoute());
 
 	return {
+		target: config?.target,
 		get enabled() {
 			return enabled;
 		},
 		set enabled(value: boolean) {
 			enabled = value;
-			ctx.persistence.set("enabled", String(value));
+			persistence.set("enabled", String(value));
 		},
 		get targetUrl() {
 			return targetUrl;
@@ -44,7 +58,7 @@ export function createObserverStateStore(
 		},
 		set activeSection(value: ObserverSection) {
 			activeSection = value;
-			ctx.persistence.set("activeSection", value);
+			persistence.set("activeSection", value);
 		},
 	};
 }

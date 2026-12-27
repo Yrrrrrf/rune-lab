@@ -1,3 +1,4 @@
 {
-	"extends": ["../../src/tsconfig.json", "$app/tsconfig"]
+	"extends": ["../../src/tsconfig.json", "$app/tsconfig"],
+	"exclude": ["build/**", "node_modules/**"]
 }

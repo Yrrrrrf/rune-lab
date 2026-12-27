@@ -26,7 +26,6 @@ export function resolveCorpoConfig(config: CorpoConfig): ResolvedCorpoConfig {
 		},
 		actions: {
 			commands: internal,
-			settings: internal,
 			theme: true,
 			language: true,
 			...config.actions,

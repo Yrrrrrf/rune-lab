@@ -35,7 +35,6 @@ export interface CorpoRegions {
 }
 export interface CorpoActions {
 	commands: boolean;
-	settings: boolean;
 	theme: boolean;
 	language: boolean;
 }

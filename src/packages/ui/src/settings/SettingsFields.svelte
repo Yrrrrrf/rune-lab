@@ -8,50 +8,45 @@
 		fields = [],
 		section,
 		disabled = false,
+		stores = getKernel().stores,
 		onCommit,
 	}: {
 		fields?: SettingsFieldSchema[];
 		section?: SettingsSection;
 		disabled?: boolean;
+		/** Where the fields read and write. Default: this app's stores. */
+		stores?: { get(id: string): unknown };
 		onCommit?: (fieldId: string, value: unknown) => void;
 	} = $props();
 
-	const kernel = getKernel();
-
-	function getStoreForField(
-		field: SettingsFieldSchema,
-	): Record<string, unknown> | undefined {
+	/** The object that holds the field's value. "regions.footer" is `footer` of the store's `regions`. */
+	function locate(field: SettingsFieldSchema) {
 		if (field.target?.type !== "store") return undefined;
 		const pluginId =
 			(field as { pluginId?: string }).pluginId ?? section?.pluginId ?? "";
-		const storeKey = `rl:${pluginId}:${field.target.storeId}`;
-		return kernel.stores.get(storeKey) as Record<string, unknown> | undefined;
+		const path = field.target.property.split(".");
+		const key = path.pop()!;
+		let owner = stores.get(`rl:${pluginId}:${field.target.storeId}`) as
+			| Record<string, unknown>
+			| undefined;
+		for (const step of path)
+			owner = owner?.[step] as Record<string, unknown> | undefined;
+		return owner && { owner, key };
 	}
 
 	function getValue(field: SettingsFieldSchema): unknown {
-		const store = getStoreForField(field);
-		return field.target?.type === "store"
-			? store?.[field.target.property]
-			: undefined;
+		const found = locate(field);
+		return found?.owner[found.key];
 	}
 
 	function commitValue(field: SettingsFieldSchema, val: unknown) {
-		if (field.target?.type === "store") {
-			const store = getStoreForField(field);
-			if (store) {
-				if (
-					typeof store.set === "function" &&
-					field.target.property === "current"
-				) {
-					(store.set as (v: unknown) => void)(val);
-				} else {
-					store[field.target.property] = val;
-				}
-			}
+		const found = locate(field);
+		if (found) {
+			const { owner, key } = found;
+			if (key === "current" && typeof owner.set === "function") owner.set(val);
+			else owner[key] = val;
 		}
-		if (onCommit) {
-			onCommit(field.id, val);
-		}
+		onCommit?.(field.id, val);
 	}
 
 	function handleInput(field: SettingsFieldSchema, event: Event) {
@@ -103,7 +98,7 @@
 					onchange={(e) => handleInput(field, e)}
 					{disabled}
 				>
-					{#each field.options?.() ?? [] as opt}
+					{#each field.options?.(locate(field)?.owner) ?? [] as opt}
 						<option value={opt.value}>{opt.label}</option>
 					{/each}
 				</select>

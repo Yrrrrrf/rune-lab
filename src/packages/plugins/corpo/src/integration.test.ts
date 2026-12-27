@@ -113,6 +113,51 @@ describe("CorpoShell with real Rune-Lab 0.5.3 plugins", () => {
 		).toBe("commands");
 		expect(target.textContent).toContain("v1.2.3");
 	});
+	it("has no settings window, button or shortcut", async () => {
+		const { target, state } = await render({ company, variant: "internal" });
+		const registry = state.kernel.stores.get(
+			"rl:rune-lab.palettes:registry",
+		) as { activePaletteId: string | null; open(id: string): void };
+		const shortcuts = state.kernel.stores.get(
+			"rl:rune-lab.palettes:shortcut",
+		) as { entries: { id: string }[] };
+		const ids = shortcuts.entries.map((entry) => entry.id);
+		expect(ids).toContain("rl:palette:commands");
+		expect(ids.filter((id) => id.includes("settings"))).toEqual([]);
+		expect(target.querySelector("button[aria-label='Settings']")).toBeNull();
+		registry.open("settings");
+		expect(registry.activePaletteId).toBeNull();
+	});
+	it("keeps switched regions when the variant changes, and follows the layout preset", async () => {
+		const { target, state } = await render({ company });
+		const shell = () =>
+			target.querySelector<HTMLElement>("[data-corpo-shell]")!.dataset
+				.corpoShell;
+		state.corpo.setRegion("footer", false);
+		state.layout.preset = "workspace";
+		flushSync();
+		expect(shell()).toBe("internal");
+		expect(state.corpo.regions.statusbar).toBe(true);
+		state.corpo.variant = "consumer";
+		flushSync();
+		expect(shell()).toBe("consumer");
+		expect(state.layout.preset).toBe("page");
+		expect(state.corpo.regions.footer).toBe(false);
+	});
+	it("has no navigation panel without links", async () => {
+		const { target, state } = await render({ company, variant: "internal" });
+		const panel = () => target.querySelector("[data-rl-panel=navigation]");
+		state.corpo.setRegion("navigation", true);
+		flushSync();
+		expect(panel()).toBeNull();
+		state.corpo.configure({
+			company,
+			variant: "internal",
+			navigation: [{ id: "home", label: "Home", href: "/" }],
+		});
+		flushSync();
+		expect(panel()?.textContent).toContain("Home");
+	});
 	it("honors custom regions and reactive footer configuration", async () => {
 		const { target, state } = await render(
 			{ company, variant: "internal", regions: { footer: true } },

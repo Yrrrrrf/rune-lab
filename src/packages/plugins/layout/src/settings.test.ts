@@ -1,12 +1,14 @@
-import { describe, expect, it } from "vite-plus/test";
+import { expect, it } from "vite-plus/test";
 import { layoutSettings } from "./settings.ts";
 
-describe("layoutSettings (C20): options thunk", () => {
-	it("theme field options thunk returns options list including system", () => {
-		const themeField = layoutSettings.fields.find(
-			(f) => f.id === "rune-lab.layout.theme",
-		);
-		const options = themeField?.options?.();
-		expect(Array.isArray(options)).toBe(true);
-	});
+it("offers the themes of the store", () => {
+	const field = layoutSettings.fields.find(
+		(f) => f.id === "rune-lab.layout.theme",
+	);
+	const available = [{ name: "system" }, { name: "cmyk" }];
+	expect(field?.options?.({ available })).toEqual([
+		{ value: "system", label: "System" },
+		{ value: "cmyk", label: "CMYK" },
+	]);
+	expect(field?.options?.(undefined)).toEqual([]);
 });

@@ -3,7 +3,6 @@ export { CORPO_PLUGIN_ID, getCorpoStore } from "./context.ts";
 export { createCorpoStore, type CorpoStore } from "./store.svelte.ts";
 export { resolveCorpoConfig } from "./config.ts";
 export { createCorpoIntegration } from "./integration.ts";
-export { corpoSettings } from "./settings.ts";
 export type * from "./types.ts";
 export { default as Logo } from "./components/Logo.svelte";
 export { default as AppIdentity } from "./components/AppIdentity.svelte";

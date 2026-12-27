@@ -9,7 +9,7 @@
 | `rune-lab/palettes` | `layout`                               | Command palette, shortcuts, toasts, settings window |
 | `rune-lab/i18n`     | –                                      | Languages, currencies, money components             |
 | `rune-lab/api`      | –                                      | HTTP client with environments and health checks     |
-| `rune-lab/observer` | `layout`                               | Developer shell to inspect plugins and storage      |
+| `rune-lab/observer` | `layout`                               | Watch and control another Rune Lab app              |
 | `rune-lab/corpo`    | `layout`, `palettes`, `i18n` and `api` | Company branding and a ready-made app shell         |
 
 Every store has an accessor, such as `getThemeStore()` or `getToastStore()`. Call
@@ -213,12 +213,14 @@ export const company = {
 } satisfies CompanyBrand;
 ```
 
-| Variant    | Layout          | Footer | Status bar | Command and settings buttons |
-| ---------- | --------------- | ------ | ---------- | ---------------------------- |
-| `consumer` | Normal page     | On     | Off        | Off                          |
-| `internal` | Workspace       | Off    | On         | On                           |
-| `docs`     | Workspace, docs | Off    | Off        | Off                          |
+| Variant    | Layout          | Footer | Status bar | Command button |
+| ---------- | --------------- | ------ | ---------- | -------------- |
+| `consumer` | Normal page     | On     | Off        | Off            |
+| `internal` | Workspace       | Off    | On         | On             |
+| `docs`     | Workspace, docs | Off    | Off        | Off            |
 
+- **Settings:** a corpo app has no settings window. The header has the theme and
+  language controls.
 - **Regions:** turn any of them on or off with `regions: { footer: true }`. Replace
   their content with the snippets `header`, `navigation`, `workspaceStrip`,
   `detail`, `statusbar` and `footer`. The snippet `actions` adds buttons.
@@ -228,3 +230,30 @@ export const company = {
   `.setRegion("footer", false)`.
 - **With your own `RuneProvider`:** pass it `{...createCorpoIntegration({ corpo })}`
   and put `CorpoLayout` inside. `CorpoShell` can't be nested in a provider.
+
+## observer
+
+Watches the Rune Lab app inside its frame. Add it to an app and point it at a page of
+the same origin; without `target` it watches the current page.
+
+```svelte
+<RuneProvider
+	plugins={[layout, observer]}
+	config={{
+		pluginConfig: { "rune-lab.observer": { state: { target: "/corpo/" } } },
+	}}
+>
+```
+
+| Section  | What it shows                                                          |
+| -------- | ---------------------------------------------------------------------- |
+| Plugins  | The app's plugins, what they require and their stores                  |
+| Stores   | The values of every store, updated twice a second                      |
+| Controls | The `settings` its plugins declare, except fields of the type `custom` |
+| Storage  | What its plugins saved in `localStorage`. Deleting reloads the app     |
+
+Values with a secret-looking name, such as `token`, `password` or `headers`, are shown
+as `[hidden]`.
+
+A plugin appears in Controls as soon as it declares `settings`. A field can reach a
+nested value with a path, such as `property: "regions.footer"`.

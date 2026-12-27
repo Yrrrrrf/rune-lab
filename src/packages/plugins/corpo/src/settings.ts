@@ -1,20 +1,34 @@
 import { defineSettings } from "rune-lab/core";
+
+const toggle = (property: string, label: string) => ({
+	id: `corpo.${property}`,
+	label,
+	type: "toggle" as const,
+	target: { type: "store" as const, storeId: "corpo", property },
+});
+
+/** A corpo app has no settings window. The observer uses these to control the app. */
 export const corpoSettings = defineSettings({
 	id: "corpo",
-	label: "Application",
+	label: "Company shell",
 	icon: "lucide:building-complex",
 	fields: [
 		{
-			id: "corpo.showVersion",
-			label: "Show app version",
-			type: "toggle",
-			target: { type: "store", storeId: "corpo", property: "showVersion" },
+			id: "corpo.variant",
+			label: "Variant",
+			type: "select",
+			target: { type: "store", storeId: "corpo", property: "variant" },
+			options: () => [
+				{ value: "consumer", label: "Consumer" },
+				{ value: "internal", label: "Internal" },
+				{ value: "docs", label: "Docs" },
+			],
 		},
-		{
-			id: "corpo.showApiDetails",
-			label: "Show API details",
-			type: "toggle",
-			target: { type: "store", storeId: "corpo", property: "showApiDetails" },
-		},
+		toggle("regions.header", "Header"),
+		toggle("regions.navigation", "Navigation"),
+		toggle("regions.statusbar", "Status bar"),
+		toggle("regions.footer", "Footer"),
+		toggle("showVersion", "App version"),
+		toggle("showApiDetails", "API details"),
 	],
 });

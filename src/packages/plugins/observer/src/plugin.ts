@@ -10,11 +10,12 @@ import ObserverShell from "./ObserverShell.svelte";
 import { observerSettings } from "./settings.ts";
 import {
 	createObserverStateStore,
+	type ObserverConfig,
 	type ObserverState,
 } from "./stores/state.svelte.ts";
 
 type ObserverSlots = {
-	state: SlotSpec<unknown, ObserverState>;
+	state: SlotSpec<ObserverConfig | undefined, ObserverState>;
 };
 
 export const observer: ForgedPlugin<typeof OBSERVER_PLUGIN_ID, ObserverSlots> =

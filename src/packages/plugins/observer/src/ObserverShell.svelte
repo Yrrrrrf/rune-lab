@@ -1,21 +1,23 @@
 <script lang="ts">
-	import { WorkspaceLayout } from "rune-lab/layout";
+	import { getLayoutStore, WorkspaceLayout } from "rune-lab/layout";
 	import type { Snippet } from "svelte";
 	import { getStateStore } from "./context.ts";
 	import ContentFrame from "./ContentFrame.svelte";
-	import PluginListPanel from "./PluginListPanel.svelte";
 	import SectionSwitcher from "./SectionSwitcher.svelte";
-	import StorageBrowser from "./StorageBrowser.svelte";
+	import { SECTIONS } from "./sections.ts";
+	import { WatchedApp } from "./watched-app.svelte.ts";
 
 	let { children }: { children: Snippet } = $props();
 
 	const observer = getStateStore();
+	const layout = getLayoutStore();
+	const app = new WatchedApp();
+	const section = $derived(SECTIONS[observer.activeSection]);
 
-	// Same-origin nesting guard: the content zone below embeds the current
-	// route by default, which boots this very app again. If we're already
-	// inside that embedded frame, fall straight through to the ordinary page
-	// instead of taking over the shell a second time.
+	// An app that watches itself loads itself in the frame: show the plain app there.
 	const isNested = typeof window !== "undefined" && window.self !== window.top;
+	if (!isNested && observer.enabled)
+		layout.zones.nav = { visible: true, size: 340 };
 </script>
 
 {#if isNested || !observer.enabled}
@@ -26,15 +28,21 @@
 			<SectionSwitcher {observer} />
 		{/snippet}
 		{#snippet navigationPanel()}
-			<PluginListPanel />
+			{const Panel = $derived(section.panel)}
+			<div class="flex h-full flex-col gap-2 overflow-y-auto p-3">
+				<header class="mb-1">
+					<h2 class="font-semibold">{section.label}</h2>
+					<p class="text-xs opacity-70">{section.help}</p>
+				</header>
+				{#if app.status === "connected"}
+					<Panel {app} />
+				{:else}
+					<p class="text-xs opacity-70">No app connected yet.</p>
+				{/if}
+			</div>
 		{/snippet}
 		{#snippet content()}
-			<ContentFrame {observer} />
-		{/snippet}
-		{#snippet detailPanel()}
-			{#if observer.activeSection === "storage"}
-				<StorageBrowser />
-			{/if}
+			<ContentFrame {observer} {app} />
 		{/snippet}
 	</WorkspaceLayout>
 {/if}

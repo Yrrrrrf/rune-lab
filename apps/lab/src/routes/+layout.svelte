@@ -1,30 +1,30 @@
 <script lang="ts">
 	import "./layout.css";
-	import { RuneProvider, version } from "rune-lab";
-	import { i18n } from "rune-lab/i18n";
+	import { namespaced } from "rune-lab/core";
 	import { layout } from "rune-lab/layout";
 	import { observer } from "rune-lab/observer";
-	import { palettes } from "rune-lab/palettes";
+	import { localStorageDriver, RuneProvider, version } from "rune-lab/ui";
 	import type { Snippet } from "svelte";
 	import faviconUrl from "../lib/assets/img/rune.png";
-	import AppLayout from "./AppLayout.svelte";
 
 	let { children }: { children: Snippet } = $props();
 </script>
 
+<!-- Lab watches the corpo app. Its server serves corpo under /corpo, see watch-app.ts -->
 <RuneProvider
-	plugins={[layout, palettes, i18n, observer]}
+	plugins={[layout, observer]}
 	config={{
+		// Both apps share localStorage, so lab keeps its keys apart.
+		persistence: namespaced(localStorageDriver, "lab:"),
+		pluginConfig: { "rune-lab.observer": { state: { target: "/corpo/" } } },
 		app: {
 			name: "Rune Lab",
 			version: version(),
-			description: "Plugin test bench",
+			description: "Watches corpo, the example app",
 			author: "Yrrrrrf",
 			icon: faviconUrl,
 		},
 	}}
 >
-	<AppLayout>
-		{@render children()}
-	</AppLayout>
+	{@render children()}
 </RuneProvider>

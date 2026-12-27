@@ -4,6 +4,7 @@ import {
 	type ContributionKey,
 	settingsSections,
 } from "../forge/define-contribution.ts";
+import type { SettingsSchema } from "../forge/define-settings.ts";
 import type { ForgedPlugin, PluginInput } from "../forge/define-plugin.ts";
 import type { LocaleAdapter } from "../ports/locale.ts";
 import type { PersistenceDriver } from "../ports/persistence.ts";
@@ -15,7 +16,7 @@ export interface PluginDescriptor {
 	id: string;
 	requires: string[];
 	slotNames: string[];
-	hasSettings: boolean;
+	settings?: SettingsSchema;
 }
 
 export interface SlotSummary {
@@ -125,7 +126,7 @@ export function createKernel<TCells = Record<string, unknown>>(
 				id: plugin.id,
 				requires: plugin.requires ?? [],
 				slotNames: Object.keys(plugin.slots ?? {}),
-				hasSettings: plugin.settings !== undefined,
+				settings: plugin.settings,
 			})),
 		listSlots: () =>
 			sortedSlots.map((slot) => ({

@@ -23,12 +23,6 @@
 				category: company.name,
 				action: sayHello,
 			},
-			{
-				id: "corpo.settings",
-				label: "Open settings",
-				category: company.name,
-				action: () => registry.open("settings"),
-			},
 		];
 		for (const item of items) commands.register(item);
 		return () => {
@@ -127,8 +121,7 @@
 				<div class="card-body gap-4 p-6">
 					<h3 class="card-title">Your workspace, your way</h3>
 					<p class="opacity-70">
-						Open commands, adjust your preferences, or send yourself a small
-						hello.
+						Open commands, or send yourself a small hello.
 					</p>
 					<div class="card-actions mt-2 flex-wrap">
 						<button
@@ -137,13 +130,6 @@
 							onclick={() => registry.open("commands")}
 						>
 							Commands
-						</button>
-						<button
-							type="button"
-							class="btn btn-outline btn-sm"
-							onclick={() => registry.open("settings")}
-						>
-							Settings
 						</button>
 						<button
 							type="button"

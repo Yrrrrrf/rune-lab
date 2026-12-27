@@ -1,23 +1,4 @@
-/**
- * The item-presenter contract (C24).
- *
- * One domain, one presenter, built from that domain's variant constant. Every
- * surface that has to render "a set of things you pick one of" reads the same
- * presenter instead of restating the set:
- *
- * - `toOptions()` produces the `{value,label}[]` a settings `select` field needs.
- * - `ResourceSelector` renders rows from `items` + `present()`.
- * - Future command-palette entries ("Set theme: …") derive from the same pair.
- *
- * `present()` returns **data, not markup**, and that is forced rather than
- * chosen: `SettingsFields` renders each option as a native `<option>`, which
- * cannot contain elements. A presenter that returned a snippet could not feed
- * the settings schema at all. Where a surface genuinely needs richer markup
- * than `{label, icon, hint}` — the theme swatch is the motivating case — the
- * consuming component takes a snippet override and the `<select>` ignores it.
- */
-
-/** The renderable shape of a single item. Text only, by construction. */
+/** How an item of a `ConfigStore` is shown. Text only, so a native `<option>` can use it. */
 export interface PresentedItem {
 	label: string;
 	/** A short leading glyph — an emoji, a flag, a currency symbol. */
@@ -27,7 +8,6 @@ export interface PresentedItem {
 }
 
 export interface ItemPresenter<T, Id extends string = string> {
-	readonly items: readonly T[];
 	id(item: T): Id;
 	present(item: T): PresentedItem;
 }
@@ -38,17 +18,15 @@ export interface SelectOption {
 	label: string;
 }
 
-/**
- * Derive the settings-field option list from a presenter.
- *
- * This is the single mechanism that keeps a settings dropdown from drifting
- * away from the constant it was hand-copied from.
- */
+/** The `options` of a `select` field: everything its store has available. */
 export function toOptions<T, Id extends string>(
 	presenter: ItemPresenter<T, Id>,
-): SelectOption[] {
-	return presenter.items.map((item) => ({
-		value: presenter.id(item),
-		label: presenter.present(item).label,
-	}));
+): (store: unknown) => SelectOption[] {
+	return (store) =>
+		((store as { available?: T[] } | undefined)?.available ?? []).map(
+			(item) => ({
+				value: presenter.id(item),
+				label: presenter.present(item).label,
+			}),
+		);
 }

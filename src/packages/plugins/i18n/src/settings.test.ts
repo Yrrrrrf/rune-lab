@@ -1,21 +1,20 @@
-import { describe, expect, it } from "vite-plus/test";
+import { expect, it } from "vite-plus/test";
 import { CURRENCIES } from "./money/stores/currency.svelte.ts";
 import { i18nSettings } from "./settings.ts";
 
-describe("i18nSettings options thunks", () => {
-	it("language field options thunk returns options array", () => {
-		const languageField = i18nSettings.fields.find(
-			(f) => f.id === "rune-lab.i18n.language",
-		);
-		const options = languageField?.options?.();
-		expect(Array.isArray(options)).toBe(true);
-	});
+const optionsOf = (id: string, store: unknown) =>
+	i18nSettings.fields.find((f) => f.id === id)?.options?.(store);
 
-	it("currency field options match CURRENCIES exactly", () => {
-		const currencyField = i18nSettings.fields.find(
-			(f) => f.id === "rune-lab.i18n.currency",
-		);
-		const optionValues = currencyField?.options?.().map((o) => o.value);
-		expect(optionValues).toEqual(CURRENCIES.map((c) => c.code));
+it("offers the languages of the store", () => {
+	const available = [{ code: "es", flag: "🇲🇽" }];
+	const options = optionsOf("rune-lab.i18n.language", { available });
+	expect(options?.map((o) => o.value)).toEqual(["es"]);
+	expect(options?.[0].label).toBeTruthy();
+});
+
+it("offers the currencies of the store", () => {
+	const options = optionsOf("rune-lab.i18n.currency", {
+		available: CURRENCIES,
 	});
+	expect(options?.map((o) => o.value)).toEqual(CURRENCIES.map((c) => c.code));
 });

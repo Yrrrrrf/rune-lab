@@ -1,3 +1,5 @@
+// fallow-ignore-next-line unresolved-import
+import { resolve } from "$app/paths";
 import type { ApiConfig } from "rune-lab/api";
 import type {
 	CompanyBrand,
@@ -10,11 +12,11 @@ export const company = {
 	name: "Northstar",
 	legalName: "Northstar Studio",
 	tagline: "Good ideas. Thoughtfully built.",
-	homeHref: "/",
+	homeHref: resolve("/"),
 	logo: { icon: "lucide:sparkles" },
 	links: [
-		{ id: "about", label: "About", href: "/#about" },
-		{ id: "experience", label: "Try it", href: "/#experience" },
+		{ id: "about", label: "About", href: `${resolve("/")}#about` },
+		{ id: "experience", label: "Try it", href: `${resolve("/")}#experience` },
 	],
 } satisfies CompanyBrand;
 
@@ -23,8 +25,9 @@ export const corpoConfig = {
 	variant: "consumer",
 	// FOOTER VISIBILITY: set footer: false here for an app without a company footer.
 	// Footer markup/content is customized in src/routes/+layout.svelte.
-	regions: { footer: true },
-	actions: { commands: true, settings: true, theme: true, language: true },
+	regions: { footer: true, navigation: false },
+	navigation: company.links,
+	actions: { commands: true, theme: true, language: true },
 } satisfies CorpoConfig;
 
 export const providerConfig = {

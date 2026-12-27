@@ -17,6 +17,7 @@ describe("installSettingsRoute router adapter and fallback behavior", () => {
 		const cleanup = installSettingsRoute(registry);
 
 		// Open settings section -> replaceState expected
+		registry.register({ id: "settings", title: "Settings" });
 		registry.open("settings", "general");
 		await Promise.resolve();
 
@@ -53,6 +54,7 @@ describe("installSettingsRoute router adapter and fallback behavior", () => {
 			const cleanup = installSettingsRoute(registry);
 
 			// Open settings section -> history.replaceState fallback expected
+			registry.register({ id: "settings", title: "Settings" });
 			registry.open("settings", "appearance");
 			await Promise.resolve();
 

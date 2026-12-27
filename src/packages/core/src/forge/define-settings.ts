@@ -6,7 +6,8 @@ export interface SettingsFieldSchema {
 	label: string;
 	type: "select" | "toggle" | "text" | "number" | "range" | "color" | "custom";
 	component?: unknown;
-	options?: () => SelectOption[];
+	/** Gets the store the field targets. */
+	options?: (store: unknown) => SelectOption[];
 	min?: number;
 	max?: number;
 	step?: number;

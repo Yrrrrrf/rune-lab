@@ -25,16 +25,6 @@
 			<span aria-hidden="true"><Icon name="lucide:search" /></span>
 		</button>
 	{/if}
-	{#if corpo.actions.settings}
-		<button
-			type="button"
-			class="btn btn-ghost btn-sm"
-			aria-label={t("corpo.settings", "Settings")}
-			onclick={() => registry.open("settings")}
-		>
-			<span aria-hidden="true"><Icon name="lucide:settings" /></span>
-		</button>
-	{/if}
 	{#if corpo.actions.theme}<ThemeSelector />{/if}
 	{#if corpo.actions.language}<LanguageSelector />{/if}
 	{@render children?.()}

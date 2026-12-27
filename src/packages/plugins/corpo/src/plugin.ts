@@ -1,7 +1,7 @@
 import { definePlugin, defineSlot } from "rune-lab/core";
 import { CORPO_PLUGIN_ID } from "./context.ts";
-import { createCorpoStore, type CorpoStore } from "./store.svelte.ts";
 import { corpoSettings } from "./settings.ts";
+import { createCorpoStore, type CorpoStore } from "./store.svelte.ts";
 import type { CorpoConfig } from "./types.ts";
 export const corpo = definePlugin({
 	id: CORPO_PLUGIN_ID,

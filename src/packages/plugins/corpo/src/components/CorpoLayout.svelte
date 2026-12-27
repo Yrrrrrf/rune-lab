@@ -2,8 +2,9 @@
 	import { untrack } from "svelte";
 	import { getT } from "rune-lab/ui";
 	import { getLayoutStore, WorkspaceLayout } from "rune-lab/layout";
+	import { getRegistryStore } from "rune-lab/palettes";
 	import { getCorpoStore } from "../context.ts";
-	import type { CorpoLayoutProps } from "../types.ts";
+	import type { CorpoLayoutProps, CorpoVariant } from "../types.ts";
 	import AppHeader from "./AppHeader.svelte";
 	import AppNavigation from "./AppNavigation.svelte";
 	import AppStatusbar from "./AppStatusbar.svelte";
@@ -24,17 +25,23 @@
 	const corpo = getCorpoStore();
 	const layout = getLayoutStore();
 	const t = getT();
+	// A corpo app has no settings window: the header has the theme and language controls.
+	getRegistryStore().unregister("settings");
 	const contentId = $props.id();
+	const PRESETS: Record<CorpoVariant, string> = {
+		consumer: "page",
+		internal: "workspace",
+		docs: "docs",
+	};
+	// Without links or a snippet there is nothing to put in the panel.
+	const hasNavigation = $derived(
+		corpo.regions.navigation &&
+			(navigation !== undefined || corpo.navigation.length > 0),
+	);
 	// Initialize before WorkspaceLayout renders (also during SSR).
 	// Thereafter, layout owns user toggles. Only corpo region changes resynchronize them.
 	function syncLayout() {
-		layout.applyPreset(
-			corpo.variant === "docs"
-				? "docs"
-				: corpo.variant === "consumer"
-					? "page"
-					: "workspace",
-		);
+		layout.applyPreset(PRESETS[corpo.variant]);
 		layout.zones.nav = {
 			...layout.zones.nav,
 			visible: corpo.regions.navigation,
@@ -75,6 +82,16 @@
 			previous = current;
 		});
 	});
+	// The preset and the variant are the same choice: follow the preset when it changes elsewhere.
+	$effect(() => {
+		const { preset } = layout;
+		untrack(() => {
+			const variant = (Object.keys(PRESETS) as CorpoVariant[]).find(
+				(id) => PRESETS[id] === preset,
+			);
+			if (variant && variant !== corpo.variant) corpo.variant = variant;
+		});
+	});
 </script>
 
 {#snippet shellHeader()}
@@ -83,7 +100,7 @@
 	{/if}
 {/snippet}
 {#snippet shellNavigation()}
-	{#if corpo.regions.navigation}
+	{#if hasNavigation}
 		{#if navigation}
 			{@render navigation()}
 		{:else}
@@ -126,7 +143,7 @@
 	{:else}
 		<WorkspaceLayout
 			{dir}
-			navigationPanel={corpo.regions.navigation ? shellNavigation : undefined}
+			navigationPanel={hasNavigation ? shellNavigation : undefined}
 			workspaceStrip={corpo.regions.workspaceStrip ? workspaceStrip : undefined}
 			detailPanel={corpo.regions.detail ? detail : undefined}
 			statusbar={shellStatus}

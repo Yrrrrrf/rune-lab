@@ -94,6 +94,13 @@ The root `deno.json` is the only place the version is set.
 | `just ci`      | `test` and `check`                                                  |
 | `just publish` | Build and publish to npm                                            |
 
+## Apps
+
+- `apps/corpo` is the example app: a company site built with `CorpoShell`.
+- `apps/lab` watches it with the `observer` plugin. `apps/lab/watch-app.ts`
+  serves corpo under `/corpo`, in development and in lab's build, because the observer
+  can only read an app on its own origin.
+
 ## TypeScript
 
 Type checks run on `tsrs`, the Rust port of TypeScript 7.1. The `contentMappers`
