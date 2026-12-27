@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Lists every shortcut; what is specific to this view is rebinding a key.
-	import { FilterableGroupedList, getT } from "rune-lab/ui";
+	import { FilterableGroupedList, getT, MiddleCut } from "rune-lab/ui";
 	import { onDestroy } from "svelte";
 	import { getShortcutStore } from "../context.ts";
 	import type { ShortcutEntry } from "../types.ts";
@@ -92,9 +92,10 @@
 				>
 					{entry.label}
 				</span>
-				<span class="text-[10px] text-base-content/30 font-mono truncate">
-					{entry.id}
-				</span>
+				<MiddleCut
+					text={entry.id}
+					class="text-[10px] text-base-content/30 font-mono"
+				/>
 			</div>
 
 			<div class="flex items-center gap-2 shrink-0">

@@ -123,6 +123,30 @@ plugin would import each other.
    `vite.config.ts`.
 3. Run `just ci` and `just build`.
 
+## layout
+
+`Text` measures its lines before painting them, so it knows how many there are:
+
+```svelte
+<Text
+	content={story}
+	font="16px Inter"
+	lineHeight={24}
+	clamping={3}
+	expandable
+/>
+```
+
+`clamping` is the most lines to show, and a longer text ends in "…". `expandable` adds a
+"Show more" button. Without `font` it uses the theme's. Set the font here and not with a
+class, because the text is measured with it.
+
+`RichText` does the same for `items` with different fonts. An item with `break: "never"` is
+painted as a badge.
+
+For a URL or an id, `MiddleCut` from `rune-lab/ui` keeps both ends of the text and cuts the
+middle.
+
 ## api
 
 ```svelte

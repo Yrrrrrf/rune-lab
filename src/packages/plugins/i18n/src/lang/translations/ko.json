@@ -67,5 +67,7 @@
 	"sunset": "선셋",
 	"caramellatte": "카라멜 라떼",
 	"abyss": "어비스",
-	"silk": "실크"
+	"silk": "실크",
+	"layout.text.show_more": "더 보기",
+	"layout.text.show_less": "간단히 보기"
 }

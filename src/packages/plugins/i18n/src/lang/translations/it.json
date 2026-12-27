@@ -67,5 +67,7 @@
 	"sunset": "Tramonto",
 	"caramellatte": "Caramello Latte",
 	"abyss": "Abisso",
-	"silk": "Seta"
+	"silk": "Seta",
+	"layout.text.show_more": "Mostra di più",
+	"layout.text.show_less": "Mostra meno"
 }

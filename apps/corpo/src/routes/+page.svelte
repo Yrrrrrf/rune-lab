@@ -2,6 +2,7 @@
 	import { onMount } from "svelte";
 	import { APIMonitor } from "rune-lab/api";
 	import { Logo } from "rune-lab/corpo";
+	import { Text } from "rune-lab/layout";
 	import {
 		getCommandStore,
 		getRegistryStore,
@@ -9,6 +10,9 @@
 		type Command,
 	} from "rune-lab/palettes";
 	import { company } from "../lib/config";
+
+	const story =
+		"One identity, from your first visit to your everyday workspace. We care about the small details that make an experience feel connected. The colors you pick stay with you, the language you choose is the one you read, and every tool is where you left it. Nothing to learn twice, and nothing in your way.";
 
 	const commands = getCommandStore();
 	const registry = getRegistryStore();
@@ -90,10 +94,9 @@
 			<h2 id="about-title" class="text-3xl font-semibold tracking-tight">
 				A familiar feel.<br />Everywhere you work.
 			</h2>
-			<p class="max-w-xl text-lg leading-relaxed opacity-70">
-				One identity, from your first visit to your everyday workspace. We care
-				about the small details that make an experience feel connected.
-			</p>
+			<div class="max-w-xl opacity-80">
+				<Text content={story} lineHeight={28} clamping={3} expandable />
+			</div>
 		</div>
 	</section>
 

@@ -1,12 +1,9 @@
 <script lang="ts">
-	import type {
-		LayoutCursor,
-		LayoutLine,
-		PrepareOptions,
-	} from "@chenglou/pretext";
+	import type { LayoutLine, PrepareOptions } from "@chenglou/pretext";
+	import { getT } from "rune-lab/ui";
 	import { getTextStore } from "../../context.ts";
+	import { clampLines } from "../../text/clamp.ts";
 	import { resizeWidth } from "../../text/resize.ts";
-	import TextLine from "./TextLine.svelte";
 
 	let {
 		content,
@@ -14,6 +11,7 @@
 		options,
 		lineHeight = 20,
 		clamping,
+		expandable = false,
 		lineCount = $bindable(0),
 		naturalWidth = $bindable(0),
 		overflow = $bindable(false),
@@ -22,13 +20,18 @@
 		font?: string;
 		options?: PrepareOptions;
 		lineHeight?: number;
+		/** The most lines to show. A longer text ends in "…". */
 		clamping?: number;
+		/** Adds a "Show more" button to a text that `clamping` cuts. */
+		expandable?: boolean;
 		lineCount?: number;
 		naturalWidth?: number;
 		overflow?: boolean;
 	} = $props();
 
 	const textStore = getTextStore();
+	const t = getT();
+	let expanded = $state(false);
 	let measuredWidth = $state(0);
 	const effectiveFont = $derived(font ?? textStore.font);
 
@@ -54,16 +57,15 @@
 		const engine = textStore.engine;
 		const stats = engine.measureLineStats(prepared, measuredWidth);
 		const clamped = clamping !== undefined && stats.lineCount > clamping;
-		const limit = clamped ? clamping! : stats.lineCount;
-
-		const lines: LayoutLine[] = [];
-		let cursor: LayoutCursor = { segmentIndex: 0, graphemeIndex: 0 };
-		while (lines.length < limit) {
-			const range = engine.layoutNextLineRange(prepared, cursor, measuredWidth);
-			if (!range) break;
-			lines.push(engine.materializeLineRange(prepared, range));
-			cursor = range.end;
-		}
+		const lines = clampLines(
+			engine,
+			prepared,
+			measuredWidth,
+			clamped && !expanded ? clamping! : stats.lineCount,
+			engine.measureNaturalWidth(
+				engine.prepareWithSegments("…", effectiveFont, options),
+			),
+		);
 		return { lines, lineCount: stats.lineCount, overflow: clamped };
 	});
 
@@ -74,16 +76,37 @@
 	});
 </script>
 
+<!-- Paints exactly what was measured: same font, spacing and lines, never wrapped again. -->
 <div
 	{@attach resizeWidth((w) => (measuredWidth = w))}
 	class="rl-text-container w-full select-text"
-	style="line-height: {lineHeight}px;"
+	style:font={effectiveFont}
+	style:line-height="{lineHeight}px"
+	style:letter-spacing="{options?.letterSpacing ?? 0}px"
+	style:tab-size="8"
 >
 	{#if !textStore.ready}
 		<div class="rl-text-fallback whitespace-pre-wrap">{content}</div>
 	{:else}
 		{#each layoutResult.lines as line, i (i)}
-			<TextLine text={line.text} width={line.width} />
+			<div
+				class="rl-text-line whitespace-pre select-text"
+				style:height="{lineHeight}px"
+			>
+				{line.text}
+			</div>
 		{/each}
 	{/if}
 </div>
+{#if expandable && layoutResult.overflow}
+	<button
+		type="button"
+		class="btn btn-ghost btn-xs mt-1 -ml-2"
+		aria-expanded={expanded}
+		onclick={() => (expanded = !expanded)}
+	>
+		{expanded
+			? t("layout.text.show_less", "Show less")
+			: t("layout.text.show_more", "Show more")}
+	</button>
+{/if}

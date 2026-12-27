@@ -67,5 +67,7 @@
 	"sunset": "غروب",
 	"caramellatte": "كراميل لاتيه",
 	"abyss": "هاوية",
-	"silk": "حرير"
+	"silk": "حرير",
+	"layout.text.show_more": "عرض المزيد",
+	"layout.text.show_less": "عرض أقل"
 }

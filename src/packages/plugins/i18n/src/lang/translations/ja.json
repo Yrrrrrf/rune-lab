@@ -67,5 +67,7 @@
 	"sunset": "サンセット",
 	"caramellatte": "キャラメルラテ",
 	"abyss": "アビス",
-	"silk": "シルク"
+	"silk": "シルク",
+	"layout.text.show_more": "もっと見る",
+	"layout.text.show_less": "折りたたむ"
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getT, Icon } from "rune-lab/ui";
+	import { getT, Icon, MiddleCut } from "rune-lab/ui";
 	import { onDestroy } from "svelte";
 	import { getApiStore } from "../context.ts";
 	import APIEnvironmentSelector from "./APIEnvironmentSelector.svelte";
@@ -99,7 +99,7 @@
 			title={api.environment.baseUrl}
 			aria-label={t("api.copy_url", "Copy API URL")}
 		>
-			<span class="truncate font-mono">{api.environment.baseUrl}</span>
+			<MiddleCut text={api.environment.baseUrl} class="font-mono" />
 			<span aria-hidden="true">
 				<Icon name={copied ? "lucide:check" : "lucide:copy"} />
 			</span>

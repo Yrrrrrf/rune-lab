@@ -23,12 +23,22 @@
 		overflow?: boolean;
 	} = $props();
 
+	// Room for the badge that an unbreakable item is painted as.
+	const BADGE_PADDING = 16;
+
 	const textStore = getTextStore();
+	const measuredItems = $derived(
+		items.map((item) =>
+			item.break === "never" ? { extraWidth: BADGE_PADDING, ...item } : item,
+		),
+	);
 	let measuredWidth = $state(0);
 
 	let prepared = $derived.by(() => {
 		const _ = textStore.epoch;
-		return textStore.ready ? textStore.engine.prepareRichInline(items) : null;
+		return textStore.ready
+			? textStore.engine.prepareRichInline(measuredItems)
+			: null;
 	});
 
 	$effect(() => {
@@ -87,7 +97,8 @@
 	{:else}
 		{#each layoutResult.lines as line, i (i)}
 			<div
-				class="rl-rich-line flex items-center select-text h-[{lineHeight}px]"
+				class="rl-rich-line flex items-center select-text"
+				style:height="{lineHeight}px"
 			>
 				{#each line.fragments as fragment}
 					{#if fragment.gapBefore > 0}
@@ -99,10 +110,13 @@
 					{const itemConfig = $derived(items[fragment.itemIndex])}
 					<span
 						class={[
-							"inline-block select-text shrink-0",
-							itemConfig.break === "never" && "badge badge-primary badge-sm",
+							"box-border p-0 text-center whitespace-pre select-text shrink-0",
+							itemConfig.break === "never" &&
+								"badge badge-primary badge-sm border-0",
 						]}
-						style="font: {itemConfig.font};"
+						style:font={itemConfig.font}
+						style:letter-spacing="{itemConfig.letterSpacing ?? 0}px"
+						style:width="{fragment.occupiedWidth}px"
 					>
 						{fragment.text}
 					</span>

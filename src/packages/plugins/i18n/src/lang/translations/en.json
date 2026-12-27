@@ -94,5 +94,7 @@
 	"palettes.commands.search_actions_pages_settings": "Search actions, pages, or settings",
 	"palettes.notifications.title": "Notifications",
 	"palettes.notifications.unread_suffix": "unread",
-	"palettes.notifications.close": "Close notification"
+	"palettes.notifications.close": "Close notification",
+	"layout.text.show_more": "Show more",
+	"layout.text.show_less": "Show less"
 }

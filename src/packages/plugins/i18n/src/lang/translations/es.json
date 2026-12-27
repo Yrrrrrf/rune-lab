@@ -67,5 +67,7 @@
 	"sunset": "Atardecer",
 	"caramellatte": "Caramel Latte",
 	"abyss": "Abismo",
-	"silk": "Seda"
+	"silk": "Seda",
+	"layout.text.show_more": "Mostrar más",
+	"layout.text.show_less": "Mostrar menos"
 }

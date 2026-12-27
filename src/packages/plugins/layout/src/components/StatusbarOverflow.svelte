@@ -9,9 +9,9 @@
 
 <script lang="ts">
 	import { getKernel, useCell } from "rune-lab/ui";
-	import { onMount } from "svelte";
 	import { statusbar } from "../contributions.ts";
 	import { getTextStore } from "../context.ts";
+	import { resizeWidth } from "../text/resize.ts";
 	import StatusbarDropdown from "./StatusbarDropdown.svelte";
 
 	let { items: propsItems }: { items?: StatusbarItem[] } = $props();
@@ -27,50 +27,49 @@
 	let containerEl = $state<HTMLElement>(),
 		containerWidth = $state(0);
 
-	let measuredItems = $derived.by(() => {
+	// What the classes below take, in px: the button's sides (btn-xs), the space
+	// between two buttons and beside an icon (gap-2), and the "•••" button.
+	const SIDES = 16;
+	const GAP = 8;
+	const MORE = 72;
+
+	// Measured and painted with the same fonts.
+	const family = $derived.by(() => {
+		const _ = textStore.epoch;
+		return containerEl ? getComputedStyle(containerEl).fontFamily : "monospace";
+	});
+	const labelFont = $derived(`11px ${family}`);
+	const iconFont = $derived(`14px ${family}`);
+
+	const widths = $derived.by(() => {
 		const _ = textStore.epoch;
 		if (!textStore.ready) return [];
-		return items.map((item) => {
-			const prepared = textStore.engine.prepareWithSegments(
-				item.label,
-				"12px sans-serif",
-			);
-			const labelWidth = textStore.engine.measureNaturalWidth(prepared);
-			return { item, width: labelWidth + (item.icon ? 32 : 16) };
-		});
+		const { engine } = textStore;
+		const measure = (text: string, font: string) =>
+			engine.measureNaturalWidth(engine.prepareWithSegments(text, font));
+		return items.map(
+			({ label, icon }) =>
+				SIDES +
+				measure(label, labelFont) +
+				(icon ? measure(icon, iconFont) + GAP : 0),
+		);
 	});
 
-	let layoutGroups = $derived.by(() => {
-		const visible: StatusbarItem[] = [],
-			collapsed: StatusbarItem[] = [];
-		if (containerWidth <= 0) return { visible: items, collapsed: [] };
-		let currentWidth = 0;
-		for (let i = 0; i < measuredItems.length; i++) {
-			const { item, width } = measuredItems[i];
-			const limit =
-				i === measuredItems.length - 1 ? containerWidth : containerWidth - 50;
-			if (currentWidth + width <= limit) {
-				visible.push(item);
-				currentWidth += width;
-			} else {
-				collapsed.push(item);
-			}
-		}
-		return { visible, collapsed };
-	});
-
-	onMount(() => {
-		if (!containerEl) return;
-		const observer = new ResizeObserver((entries) => {
-			for (const entry of entries) containerWidth = entry.contentRect.width;
-		});
-		observer.observe(containerEl);
-		return () => observer.disconnect();
+	const layoutGroups = $derived.by(() => {
+		const all = { visible: items, collapsed: [] as StatusbarItem[] };
+		if (containerWidth <= 0 || !textStore.ready) return all;
+		// Where each button ends.
+		let end = -GAP;
+		const ends = widths.map((width) => (end += GAP + width));
+		if (end <= containerWidth) return all;
+		const count = ends.filter((e) => e <= containerWidth - MORE).length;
+		return { visible: items.slice(0, count), collapsed: items.slice(count) };
 	});
 </script>
 
 <div
 	bind:this={containerEl}
+	{@attach resizeWidth((w) => (containerWidth = w))}
 	class="flex items-center justify-between w-full h-full text-xs text-base-content/75 font-mono select-none"
 >
 	<div class="flex items-center gap-2 overflow-hidden">
@@ -78,9 +77,10 @@
 			<button
 				type="button"
 				onclick={item.onClick}
-				class="btn btn-ghost btn-xs font-normal"
+				class="btn btn-ghost btn-xs gap-2 border-0 px-2 whitespace-nowrap"
+				style:font={labelFont}
 			>
-				{#if item.icon}<span class="text-sm">{item.icon}</span>{/if}
+				{#if item.icon}<span style:font={iconFont}>{item.icon}</span>{/if}
 				<span>{item.label}</span>
 			</button>
 		{/each}
