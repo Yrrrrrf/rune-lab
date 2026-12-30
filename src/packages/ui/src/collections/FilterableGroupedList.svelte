@@ -140,7 +140,9 @@
 						<div class="h-px flex-1 bg-primary/10"></div>
 					</header>
 
-					<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+					<div
+						class="grid grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),1fr))] gap-x-8 gap-y-4"
+					>
 						{#each
 							Object.entries(grouped[groupKey] ?? {}) as [
 								subKey,

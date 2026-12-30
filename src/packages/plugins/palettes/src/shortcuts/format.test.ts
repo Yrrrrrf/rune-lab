@@ -41,6 +41,13 @@ describe("formatCombos", () => {
 		]);
 	});
 
+	it("keeps the comma key", () => {
+		expect(formatCombos("cmd+,,ctrl+,")).toEqual([
+			["⌘", ","],
+			["⌃", ","],
+		]);
+	});
+
 	it("handles a single combo", () => {
 		expect(formatCombos("cmd+shift+k")).toEqual([["⌘", "⇧", "K"]]);
 	});

@@ -58,7 +58,7 @@ export function formatKeyPart(part: string): string {
  */
 export function formatCombos(keys: string): string[][] {
 	return keys
-		.split(",")
+		.split(/(?<!\+|^),/) // a comma right after "+" is the key itself
 		.map((combo) => combo.trim())
 		.filter(Boolean)
 		.map((combo) => combo.split("+").map(formatKeyPart));
