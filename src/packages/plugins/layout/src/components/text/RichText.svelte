@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type {
-		RichInlineCursor,
 		RichInlineItem,
 		RichInlineLine,
 	} from "@chenglou/pretext/rich-inline";
 	import { getTextStore } from "../../context.ts";
+	import { clampRichLines } from "../../text/clamp.ts";
 	import { resizeWidth } from "../../text/resize.ts";
 
 	let {
@@ -17,6 +17,7 @@
 	}: {
 		items: RichInlineItem[];
 		lineHeight?: number;
+		/** The most lines to show. A longer text ends in "…". */
 		clamping?: number;
 		lineCount?: number;
 		naturalWidth?: number;
@@ -53,30 +54,29 @@
 
 	let layoutResult = $derived.by(() => {
 		if (!prepared || !textStore.ready || measuredWidth <= 0) {
-			return { lines: [] as RichInlineLine[], lineCount: 0, overflow: false };
+			return {
+				lines: [] as RichInlineLine[],
+				ellipsisFont: undefined,
+				lineCount: 0,
+				overflow: false,
+			};
 		}
 		const engine = textStore.engine;
 		const stats = engine.measureRichInlineStats(prepared, measuredWidth);
 		const clamped = clamping !== undefined && stats.lineCount > clamping;
-		const limit = clamped ? clamping! : stats.lineCount;
-
-		const lines: RichInlineLine[] = [];
-		let cursor: RichInlineCursor = {
-			itemIndex: 0,
-			segmentIndex: 0,
-			graphemeIndex: 0,
+		const { lines, ellipsisFont } = clampRichLines(
+			engine,
+			prepared,
+			measuredItems,
+			measuredWidth,
+			clamped ? clamping! : stats.lineCount,
+		);
+		return {
+			lines,
+			ellipsisFont,
+			lineCount: stats.lineCount,
+			overflow: clamped,
 		};
-		while (lines.length < limit) {
-			const range = engine.layoutNextRichInlineLineRange(
-				prepared,
-				measuredWidth,
-				cursor,
-			);
-			if (!range) break;
-			lines.push(engine.materializeRichInlineLineRange(prepared, range));
-			cursor = range.end;
-		}
-		return { lines, lineCount: stats.lineCount, overflow: clamped };
 	});
 
 	$effect(() => {
@@ -121,6 +121,9 @@
 						{fragment.text}
 					</span>
 				{/each}
+				{#if layoutResult.ellipsisFont && i === layoutResult.lines.length - 1}
+					<span class="shrink-0" style:font={layoutResult.ellipsisFont}>…</span>
+				{/if}
 			</div>
 		{/each}
 	{/if}

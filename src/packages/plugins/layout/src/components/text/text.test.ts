@@ -99,6 +99,24 @@ it("gives rich lines their height and items their extra width", () => {
 	expect(all(".badge")[0].style.width).toBe("52px");
 });
 
+it("ends cut rich text in …, in the font of its last words", () => {
+	const items = [
+		{ text: "one ", font: "16px Arial" },
+		{ text: "two three four", font: "12px Arial" },
+	];
+	render({ rich: { items, clamping: 1 } });
+	const [line] = all(".rl-rich-line");
+	expect(line.textContent.replace(/\s+/g, " ").trim()).toMatch(/two ?…$/);
+	expect((line.lastElementChild as HTMLElement).style.fontSize).toBe("12px");
+});
+
+it("leaves rich text that fits alone", () => {
+	render({
+		rich: { items: [{ text: "one two", font: "16px Arial" }], clamping: 1 },
+	});
+	expect(all(".rl-rich-line")[0].textContent).not.toContain("…");
+});
+
 it("measures status bar items in the font they are painted in", () => {
 	const item = (id: string) => ({ id, label: "abcd" });
 	render({ items: [item("a")] });
@@ -109,5 +127,8 @@ it("measures status bar items in the font they are painted in", () => {
 
 it("moves status bar items that don't fit into the menu", () => {
 	render({ items: ["a", "b"].map((id) => ({ id, label: "abcd" })) });
-	expect(all(".dropdown li")).toHaveLength(2);
+	expect(all("[popover] li")).toHaveLength(2);
+	expect(all("[popovertarget]")[0].getAttribute("popovertarget")).toBe(
+		all("[popover]")[0].id,
+	);
 });

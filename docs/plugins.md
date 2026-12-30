@@ -141,7 +141,7 @@ plugin would import each other.
 "Show more" button. Without `font` it uses the theme's. Set the font here and not with a
 class, because the text is measured with it.
 
-`RichText` does the same for `items` with different fonts. An item with `break: "never"` is
+`RichText` does the same for `items` with different fonts, without `expandable`. An item with `break: "never"` is
 painted as a badge.
 
 For a URL or an id, `MiddleCut` from `rune-lab/ui` keeps both ends of the text and cuts the
