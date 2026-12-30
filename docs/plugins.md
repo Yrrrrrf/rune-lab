@@ -122,9 +122,7 @@ plugin would import each other.
    `paths` in `src/tsconfig.json`, and to the aliases and projects in
    `vite.config.ts`.
 3. Add its labels to every file in `src/packages/plugins/i18n/src/lang/translations`, or
-   `just test` fails. A component uses `getT()`: `t("counter.reset", "Reset")`. The labels
-   in `settings.ts` are found by id: `settings.<field id>`, and
-   `settings.<field id>.<value>` for an option.
+   `just test` fails. A component uses `getT()`: `t("counter.reset", "Reset")`.
 4. Run `just ci` and `just build`.
 
 ## layout
@@ -150,6 +148,36 @@ painted as a badge.
 
 For a URL or an id, `MiddleCut` from `rune-lab/ui` keeps both ends of the text and cuts the
 middle.
+
+## i18n
+
+`getT()` from `rune-lab/ui` translates a label: `t("counter.reset", "Reset")`. Give it your
+own labels by language and key. They win over Rune Lab's:
+
+```svelte
+<RuneProvider
+	plugins={[layout, palettes, i18n, counter]}
+	config={{
+		pluginConfig: {
+			"rune-lab.i18n": {
+				messages: {
+					es: {
+						"counter.reset": "Reiniciar",
+						"settings.counter.enabled": "Activar contador",
+					},
+				},
+			},
+		},
+	}}
+>
+```
+
+The labels in a plugin's `settings.ts` are found by id: `settings.<field id>`, and
+`settings.<field id>.<value>` for an option.
+
+The plugin sets `lang` and `dir` on `<html>`, so Arabic reads from right to left. In your
+own components, use `ms-2`, `text-start` or `border-e` instead of `ml-2`, `text-left` or
+`border-r`, and the layout follows.
 
 ## api
 

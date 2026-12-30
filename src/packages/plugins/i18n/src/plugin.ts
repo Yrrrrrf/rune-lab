@@ -8,7 +8,8 @@ import type {
 import { definePlugin, defineSlot } from "rune-lab/core";
 import { I18N_PLUGIN_ID } from "./context.ts";
 import { createLanguageStore, type Language } from "./lang/store.svelte.ts";
-import { createTranslator } from "./lang/translator.ts";
+import { getLocale } from "./lang/paraglide/runtime.js";
+import { createTranslator, type Translations } from "./lang/translator.ts";
 import {
 	type CurrencyConfig,
 	type CurrencyStore,
@@ -22,7 +23,7 @@ import { i18nSettings } from "./settings.ts";
 
 type I18nSlots = {
 	language: SlotSpec<unknown, ConfigStore<Language, "code">>;
-	messages: SlotSpec<unknown, Translator>;
+	messages: SlotSpec<Translations, Translator, Translations>;
 	currency: SlotSpec<CurrencyConfig, CurrencyStore, CurrencyConfig>;
 	exchangeRate: SlotSpec<
 		{
@@ -51,7 +52,15 @@ export const i18n: ForgedPlugin<typeof I18N_PLUGIN_ID, I18nSlots> =
 				persist: true,
 			}),
 			messages: defineSlot({
-				create: () => createTranslator(),
+				create: (ctx) =>
+					createTranslator(
+						() => (ctx.locale ? ctx.locale.getLocale() : getLocale()),
+						ctx.config,
+					),
+				config: Schema.Record({
+					key: Schema.String,
+					value: Schema.Record({ key: Schema.String, value: Schema.String }),
+				}),
 			}),
 			currency: defineSlot({
 				create: (ctx) => {
