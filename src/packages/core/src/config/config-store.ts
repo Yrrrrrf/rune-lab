@@ -14,6 +14,8 @@ export type ConfigStore<T, K extends keyof T = keyof T> = {
 
 export interface ConfigStoreOptions<T, K extends keyof T = keyof T> {
 	items: readonly T[];
+	/** The item to start with when none is saved. Default: the first one. */
+	initial?: T[K];
 	storageKey: string;
 	displayName: string;
 	idKey: K;
@@ -31,11 +33,16 @@ export class ConfigStoreImpl<T, K extends keyof T> {
 
 	constructor(options: ConfigStoreOptions<T, K>) {
 		this.#options = options;
-		const { items, idKey, driver = createInMemoryDriver() } = options;
+		const {
+			items,
+			idKey,
+			initial = items[0][idKey],
+			driver = createInMemoryDriver(),
+		} = options;
 		this.#driver = driver;
 
 		this.available = [...items] as T[];
-		this.current = items[0][idKey];
+		this.current = this.get(initial) ? initial : items[0][idKey];
 
 		this.#loadFromDriver(this.#driver);
 	}

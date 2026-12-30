@@ -43,6 +43,14 @@ function applyToPage(locale: string): void {
 	document.documentElement.dir = paraglideRuntime.getTextDirection(locale);
 }
 
+/** What a first visit starts in: the browser's language, if there is a translation. */
+function browserLocale(): string {
+	const locale = BROWSER
+		? paraglideRuntime.extractLocaleFromNavigator()
+		: undefined;
+	return locale ?? paraglideRuntime.baseLocale;
+}
+
 export function createLanguageStore(
 	ctx: SlotContext<unknown>,
 ): ConfigStore<Language, "code"> {
@@ -58,6 +66,8 @@ export function createLanguageStore(
 
 	const store = createConfigStore<Language, "code">({
 		items,
+		// An app with its own adapter has already chosen a language.
+		initial: ctx.locale?.getLocale() ?? browserLocale(),
 		storageKey: "language",
 		displayName: "Language",
 		idKey: "code",

@@ -176,6 +176,10 @@ own labels by language and key. They win over Rune Lab's:
 The labels in a plugin's `settings.ts` are found by id: `settings.<field id>`, and
 `settings.<field id>.<value>` for an option.
 
+A first visit starts in the browser's language, or in English if there is no translation
+for it. An app with its own `localeAdapter` starts in that adapter's language. The language
+picked in the settings is saved and wins over both.
+
 The plugin sets `lang` and `dir` on `<html>`, so Arabic reads from right to left. In your
 own components, use `ms-2`, `text-start` or `border-e` instead of `ml-2`, `text-left` or
 `border-r`, and the layout follows.
