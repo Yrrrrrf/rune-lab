@@ -18,6 +18,7 @@
 		"./src/packages/plugins/i18n",
 		"./src/packages/plugins/layout",
 		"./src/packages/plugins/observer",
+		"./src/packages/plugins/paint",
 		"./src/packages/plugins/palettes"
 	],
 	"imports": {

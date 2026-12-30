@@ -28,6 +28,7 @@ const svelteProject = (name: string, root: string) => ({
 			"rune-lab/observer": resolve(
 				"./src/packages/plugins/observer/src/mod.ts",
 			),
+			"rune-lab/paint": resolve("./src/packages/plugins/paint/src/mod.ts"),
 			"rune-lab/palettes": resolve(
 				"./src/packages/plugins/palettes/src/mod.ts",
 			),
@@ -58,6 +59,7 @@ export default defineConfig({
 			svelteProject("ui", `${PKGS}`),
 			svelteProject("api", `${PLUGINS}`),
 			svelteProject("corpo", `${PLUGINS}`),
+			svelteProject("paint", `${PLUGINS}`),
 			svelteProject("palettes", `${PLUGINS}`),
 			svelteProject("observer", `${PLUGINS}`),
 			svelteProject("layout", `${PLUGINS}`),

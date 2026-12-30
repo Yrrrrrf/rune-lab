@@ -155,6 +155,8 @@ startup and names what it needs:
   formatting/selection.
 - **Observer Plugin (`rune-lab/observer`)** — requires `layout`: docked developer tools
   and a capabilities page in settings.
+- **Paint Plugin (`rune-lab/paint`)** — draw marks on images: pen, arrows, shapes,
+  text, numbers.
 - **API Plugin (`rune-lab/api`)** — HTTP client with environment selection and
   health monitoring.
 - **Corpo Plugin (`rune-lab/corpo`)** — requires `layout`, `palettes`, `i18n` and

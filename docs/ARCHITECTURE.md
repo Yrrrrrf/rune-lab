@@ -101,7 +101,7 @@ The root `deno.json` is the only place the version is set.
   serves corpo under `/corpo`, in development and in lab's build, because the observer
   can only read an app on its own origin.
 - `/showcase` in lab is a small app of its own. It shows what corpo leaves out: the
-  settings window, the shortcut editor, rich text and the status bar menu. Open it
+  settings window, the shortcut editor, rich text, the status bar menu and paint. Open it
   directly, or type its address in the observer to watch it.
 
 ## TypeScript

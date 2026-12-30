@@ -1,13 +1,16 @@
 <script lang="ts">
 	import { RichText, StatusbarOverflow, Text } from "rune-lab/layout";
+	import { type Mark, Paint } from "rune-lab/paint";
 	import { getRegistryStore, getToastStore } from "rune-lab/palettes";
 	import { MiddleCut } from "rune-lab/ui";
+	import picture from "../../lib/assets/img/rune.png";
 
 	const registry = getRegistryStore();
 	const toasts = getToastStore();
 
 	let width = $state(420);
 	let clamping = $state(2);
+	let marks = $state.raw<Mark[]>([]);
 
 	const story =
 		"Pretext measures every line before it is painted, so this paragraph knows how tall it is at any width. Drag the slider and watch the lines change.";
@@ -111,4 +114,9 @@
 			</div>
 		</section>
 	</div>
+
+	<section>
+		<h2 class="mb-2 text-sm font-semibold">Paint</h2>
+		<Paint src={picture} alt="The Rune Lab logo" bind:marks />
+	</section>
 </main>

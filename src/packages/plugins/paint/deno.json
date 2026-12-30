@@ -1,0 +1,5 @@
+{
+	"name": "@rune-lab/paint",
+	"exports": { ".": "./src/mod.ts" },
+	"publish": { "exclude": ["**/*.test.ts", "**/*.test.svelte"] }
+}

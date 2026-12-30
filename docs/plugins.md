@@ -10,6 +10,7 @@
 | `rune-lab/i18n`     | –                                      | Languages, currencies, money components             |
 | `rune-lab/api`      | –                                      | HTTP client with environments and health checks     |
 | `rune-lab/observer` | `layout`                               | Watch and control another Rune Lab app              |
+| `rune-lab/paint`    | –                                      | Draw marks on images                                |
 | `rune-lab/corpo`    | `layout`, `palettes`, `i18n` and `api` | Company branding and a ready-made app shell         |
 
 Every store has an accessor, such as `getThemeStore()` or `getToastStore()`. Call
@@ -234,6 +235,34 @@ const customer = await api.get("/customers/42", { schema: CustomerSchema });
   URL for `DEFINE API` routes.
 - **Raw queries:** `execRaw` needs an endpoint in your backend, set with
   `execRaw: { path }`. The server must decide who may run what.
+
+## paint
+
+Draws marks on an image: pen, highlighter, line, arrow, rectangle, ellipse, text, numbers
+and a solid cover.
+
+```svelte
+<script lang="ts">
+	import { type Mark, Paint } from "rune-lab/paint";
+
+	let marks = $state.raw<Mark[]>([]);
+	let picture: Paint;
+</script>
+
+<!-- inside <RuneProvider plugins={[paint]}> -->
+<Paint src="/photo.jpg" alt="Our new office" bind:marks bind:this={picture} />
+```
+
+- **Saving the marks:** `marks` is plain data in the image's own pixels. Save it as JSON
+  and give it back later; it fits the image at any size. `readonly` shows them without
+  the tools.
+- **Saving the image:** the save button downloads a PNG in full size, and
+  `picture.toBlob()` gives it to your code. An image from another site needs
+  `crossorigin="anonymous"` and that site's permission (CORS).
+- **Covering something private:** `marks` leaves the original image as it is. Share the PNG,
+  not the image with its marks.
+- **Keys:** Ctrl+Z and Ctrl+Shift+Z undo and redo. With a mark selected, the arrow keys move
+  it and Delete removes it.
 
 ## corpo
 
