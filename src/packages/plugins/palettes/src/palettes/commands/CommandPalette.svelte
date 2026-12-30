@@ -159,7 +159,9 @@
 									<span class="badge badge-sm badge-outline opacity-50">
 										{cmd.children.length}
 									</span>
-									<span class="text-xs opacity-40">→</span>
+									<span class="inline-block text-xs opacity-40 rtl:rotate-180">
+										→
+									</span>
 								{:else}
 									<span class="text-xs opacity-40">↵</span>
 								{/if}

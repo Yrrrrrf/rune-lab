@@ -113,7 +113,7 @@
 						{t("palettes.shortcuts.cancel", "Cancel")}
 					</button>
 				{:else}
-					<div class="flex gap-1.5 items-center">
+					<div class="flex gap-1.5 items-center" dir="ltr">
 						{#each formatCombos(entry.keys) as combo, i (i)}
 							<div class="flex gap-1 items-center">
 								{#each combo as key, j (j)}

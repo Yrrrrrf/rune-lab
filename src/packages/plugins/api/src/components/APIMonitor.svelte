@@ -79,7 +79,7 @@
 
 <div
 	class="flex flex-wrap items-center gap-2 text-xs {floating
-		? 'fixed bottom-4 left-4 z-50 rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg'
+		? 'fixed bottom-4 start-4 z-50 rounded-xl border border-base-300 bg-base-100 p-3 shadow-lg'
 		: ''} {className}"
 >
 	<span class="status status-sm {color}" aria-hidden="true"></span>

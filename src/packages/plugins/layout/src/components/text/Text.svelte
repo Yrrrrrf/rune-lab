@@ -79,6 +79,7 @@
 <!-- Paints exactly what was measured: same font, spacing and lines, never wrapped again. -->
 <div
 	{@attach resizeWidth((w) => (measuredWidth = w))}
+	dir="auto"
 	class="rl-text-container w-full select-text"
 	style:font={effectiveFont}
 	style:line-height="{lineHeight}px"
@@ -101,7 +102,7 @@
 {#if expandable && layoutResult.overflow}
 	<button
 		type="button"
-		class="btn btn-ghost btn-xs mt-1 -ml-2"
+		class="btn btn-ghost btn-xs mt-1 -ms-2"
 		aria-expanded={expanded}
 		onclick={() => (expanded = !expanded)}
 	>

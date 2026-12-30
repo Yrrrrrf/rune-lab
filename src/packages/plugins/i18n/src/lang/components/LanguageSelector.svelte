@@ -42,7 +42,7 @@
 		>
 			<span class="text-lg">{p.icon}</span>
 			<span class="text-xs opacity-50 uppercase">{l.code}</span>
-			<span class="flex-grow text-left">{p.label}</span>
+			<span class="flex-grow text-start">{p.label}</span>
 		</button>
 	{/snippet}
 </ResourceSelector>

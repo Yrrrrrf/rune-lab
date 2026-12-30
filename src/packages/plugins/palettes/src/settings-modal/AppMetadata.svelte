@@ -41,7 +41,7 @@
 		{/if}
 	</div>
 
-	<div class="text-right shrink-0 flex flex-col items-end gap-1">
+	<div class="text-end shrink-0 flex flex-col items-end gap-1">
 		{#if appStore.data.author}
 			<span class="text-base-content/70 text-xs font-medium">
 				{appStore.data.author}

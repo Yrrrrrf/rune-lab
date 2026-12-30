@@ -81,7 +81,7 @@
 				style:font={labelFont}
 			>
 				{#if item.icon}<span style:font={iconFont}>{item.icon}</span>{/if}
-				<span>{item.label}</span>
+				<span dir="auto">{item.label}</span>
 			</button>
 		{/each}
 	</div>

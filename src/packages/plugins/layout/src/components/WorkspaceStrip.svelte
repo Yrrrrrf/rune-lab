@@ -23,7 +23,7 @@
 			<!-- Discord-style active indicator -->
 			<div
 				class={[
-					"absolute left-0 w-1 bg-base-content rounded-r-full transition-all duration-200",
+					"absolute start-0 w-1 bg-base-content rounded-e-full transition-all duration-200",
 					activeId === item.id ? "h-10 opacity-100" : "h-2 opacity-0",
 				]}
 			></div>
@@ -50,7 +50,7 @@
 
 				{#if item.badge}
 					<span
-						class="absolute -top-1 -right-1 badge badge-error badge-xs border-none text-[10px] font-bold p-1"
+						class="absolute -top-1 -end-1 badge badge-error badge-xs border-none text-[10px] font-bold p-1"
 					>
 						{item.badge}
 					</span>

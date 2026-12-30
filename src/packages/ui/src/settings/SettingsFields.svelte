@@ -139,7 +139,7 @@
 						step={field.step ?? 1}
 						{disabled}
 					/>
-					<span class="text-xs font-mono w-8 text-right">
+					<span class="text-xs font-mono w-8 text-end">
 						{String(getValue(field) ?? 0)}
 					</span>
 				</div>

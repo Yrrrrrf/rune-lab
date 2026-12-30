@@ -30,7 +30,7 @@
 			onclick={() => themeStore.set(theme.name)}
 		>
 			<ThemeSwatch name={theme.name} />
-			<span class="flex-grow text-left whitespace-nowrap">
+			<span class="flex-grow text-start whitespace-nowrap">
 				{label(theme.name)}
 			</span>
 		</button>

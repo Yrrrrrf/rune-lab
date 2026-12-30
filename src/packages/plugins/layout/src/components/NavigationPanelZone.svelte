@@ -32,11 +32,13 @@
 	<aside
 		class={[
 			"rl-nav h-full shrink-0 bg-base-200 overflow-hidden flex flex-col transition-all duration-300 ease-in-out max-md:fixed max-md:!w-[var(--rl-nav-width)] border-base-content",
-			visible ? "border-r" : "max-md:-translate-x-[200%]",
+			visible
+				? "border-e"
+				: "max-md:-translate-x-[200%] rtl:max-md:translate-x-[200%]",
 		]}
 		style="border-opacity: 0.05; z-index: var(--rl-z-nav, 50); width: {visible
 			? `${size}px`
-			: '0px'}; --rl-nav-width: {size}px; left: {stripSize}px"
+			: '0px'}; --rl-nav-width: {size}px; inset-inline-start: {stripSize}px"
 		data-rl-panel="navigation"
 	>
 		<div class="w-full h-full flex flex-col">

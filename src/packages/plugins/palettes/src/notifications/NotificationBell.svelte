@@ -59,7 +59,7 @@
 	<!-- Badge -->
 	{#if showBadge}
 		<span
-			class="absolute -top-1 -right-1 badge badge-error badge-xs text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center"
+			class="absolute -top-1 -end-1 badge badge-error badge-xs text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center"
 		>
 			{badgeText}
 		</span>

@@ -10,6 +10,7 @@
 		statusbar?: Snippet;
 		namespace?: string;
 		config?: LayoutConfig;
+		/** Default: the direction of the page. */
 		dir?: "ltr" | "rtl";
 	}
 </script>
@@ -32,7 +33,7 @@
 		detailPanel,
 		statusbar,
 		namespace = "default",
-		dir = "ltr",
+		dir,
 	}: WorkspaceLayoutProps = $props();
 
 	onMount(() => {

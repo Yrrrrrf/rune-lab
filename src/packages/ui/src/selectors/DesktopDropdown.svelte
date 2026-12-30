@@ -84,7 +84,9 @@
 				window.innerHeight - rect.bottom < panelRect.height + margin &&
 				rect.top > window.innerHeight - rect.bottom);
 
-		let left = direction === "end" ? rect.right - panelRect.width : rect.left;
+		const isRtl = getComputedStyle(triggerEl).direction === "rtl";
+		const alignRight = (direction === "end") !== isRtl;
+		let left = alignRight ? rect.right - panelRect.width : rect.left;
 		if (left + panelRect.width > window.innerWidth - margin) {
 			left = window.innerWidth - panelRect.width - margin;
 		}

@@ -110,6 +110,6 @@
 		sourceCurrency &&
 		sourceCurrency !== resolvedDisplayCurrency
 	}
-		<small class="opacity-50 ml-1">({sourceCurrency})</small>
+		<small class="opacity-50 ms-1">({sourceCurrency})</small>
 	{/if}
 </data>

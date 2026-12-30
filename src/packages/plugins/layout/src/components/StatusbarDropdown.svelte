@@ -28,10 +28,10 @@
 				popovertarget={id}
 				popovertargetaction="hide"
 				onclick={item.onClick}
-				class="flex w-full items-center gap-2 px-3 py-2 text-left"
+				class="flex w-full items-center gap-2 px-3 py-2 text-start"
 			>
 				{#if item.icon}<span>{item.icon}</span>{/if}
-				<span>{item.label}</span>
+				<span dir="auto">{item.label}</span>
 			</button>
 		</li>
 	{/each}

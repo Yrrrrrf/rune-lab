@@ -24,8 +24,10 @@
 {#if detailPanel}
 	<aside
 		class={[
-			"rl-detail h-full shrink-0 bg-base-100 overflow-y-auto overflow-x-hidden transition-all duration-300 ease-in-out max-md:fixed max-md:right-0 max-md:!w-[var(--rl-detail-width)] border-base-content",
-			visible ? "border-l" : "max-md:translate-x-[200%]",
+			"rl-detail h-full shrink-0 bg-base-100 overflow-y-auto overflow-x-hidden transition-all duration-300 ease-in-out max-md:fixed max-md:end-0 max-md:!w-[var(--rl-detail-width)] border-base-content",
+			visible
+				? "border-s"
+				: "max-md:translate-x-[200%] rtl:max-md:-translate-x-[200%]",
 		]}
 		style="border-opacity: 0.05; z-index: var(--rl-z-detail, 50); width: {visible
 			? `${size}px`

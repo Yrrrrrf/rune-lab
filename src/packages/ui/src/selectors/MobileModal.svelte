@@ -92,7 +92,7 @@
 							<div
 								role="button"
 								tabindex="0"
-								class="w-full text-left py-2.5 cursor-pointer hover:bg-base-200 px-3 transition-colors"
+								class="w-full text-start py-2.5 cursor-pointer hover:bg-base-200 px-3 transition-colors"
 								onclick={closeModal}
 								onkeydown={(e) =>
 									(e.key === "Enter" || e.key === " ") && closeModal()

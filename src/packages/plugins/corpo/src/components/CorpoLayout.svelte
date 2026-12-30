@@ -12,7 +12,7 @@
 	let {
 		children,
 		activeHref,
-		dir = "ltr",
+		dir,
 		class: className = "",
 		header,
 		actions,

@@ -1,3 +1,4 @@
+import { BROWSER } from "esm-env";
 import type { ConfigStore, LocaleAdapter, SlotContext } from "rune-lab/core";
 import { createConfigStore } from "rune-lab/ui";
 import { createMessageResolver } from "./message-resolver.ts";
@@ -35,6 +36,13 @@ const FLAGS: Record<Locale, string> = {
 	vi: "🇻🇳",
 };
 
+/** Browsers, screen readers and the text engine read the page's language from here. */
+function applyToPage(locale: string): void {
+	if (!BROWSER) return;
+	document.documentElement.lang = locale;
+	document.documentElement.dir = paraglideRuntime.getTextDirection(locale);
+}
+
 export function createLanguageStore(
 	ctx: SlotContext<unknown>,
 ): ConfigStore<Language, "code"> {
@@ -68,6 +76,10 @@ export function createLanguageStore(
 	if (store.current && localeAdapter.getLocale() !== String(store.current)) {
 		localeAdapter.setLocale(String(store.current));
 	}
+
+	applyToPage(String(store.current));
+	store.onChange((code) => applyToPage(String(code)));
+	localeAdapter.onChange(applyToPage);
 
 	return store;
 }

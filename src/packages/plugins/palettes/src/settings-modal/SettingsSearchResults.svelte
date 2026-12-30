@@ -61,7 +61,7 @@
 						>
 							<div class="flex items-center gap-3 min-w-0">
 								<span class="text-lg shrink-0">{getGlyph(result.type)}</span>
-								<div class="flex flex-col text-left min-w-0">
+								<div class="flex flex-col text-start min-w-0">
 									<span class="font-medium text-sm truncate">
 										{result.title}
 									</span>

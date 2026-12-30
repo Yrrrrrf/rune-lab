@@ -71,7 +71,7 @@
 			<!-- Dismiss Button -->
 			<button
 				type="button"
-				class="shrink-0 -mr-2 -mt-2 btn btn-ghost btn-xs btn-circle opacity-60 hover:opacity-100 transition-opacity"
+				class="shrink-0 -me-2 -mt-2 btn btn-ghost btn-xs btn-circle opacity-60 hover:opacity-100 transition-opacity"
 				onclick={() => toastStore.dismiss(toast.id)}
 				aria-label={t("palettes.notifications.close", "Close notification")}
 			>
@@ -93,7 +93,7 @@
 
 			<!-- Progress Bar (Optional Visual Accent) -->
 			<div
-				class="absolute bottom-0 left-0 h-0.5 w-full bg-current opacity-10"
+				class="absolute bottom-0 start-0 h-0.5 w-full bg-current opacity-10"
 			></div>
 		</div>
 	{/each}

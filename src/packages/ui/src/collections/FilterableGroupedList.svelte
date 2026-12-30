@@ -109,7 +109,7 @@
 					{/if}
 				</div>
 			{/if}
-			<div class="relative w-64 shrink-0 {title || subtitle ? '' : 'ml-auto'}">
+			<div class="relative w-64 shrink-0 {title || subtitle ? '' : 'ms-auto'}">
 				<input
 					bind:this={input}
 					bind:value={query}

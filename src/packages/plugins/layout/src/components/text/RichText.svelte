@@ -87,6 +87,7 @@
 
 <div
 	{@attach resizeWidth((w) => (measuredWidth = w))}
+	dir="auto"
 	class="rl-rich-text w-full select-text"
 	style="line-height: {lineHeight}px;"
 >

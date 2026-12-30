@@ -24,7 +24,7 @@
 </script>
 
 <div
-	class="w-64 bg-base-200/40 border-r border-base-200 flex flex-col p-4 gap-4 shrink-0"
+	class="w-64 bg-base-200/40 border-e border-base-200 flex flex-col p-4 gap-4 shrink-0"
 >
 	<label
 		class="input input-sm flex items-center gap-2 w-full bg-base-100 shrink-0"

@@ -13,7 +13,11 @@
 	const end = $derived(letters.slice(letters.length - tail).join(""));
 </script>
 
-<span class={["flex min-w-0 max-w-full", className]} title={text}>
+<span
+	class={["flex w-fit min-w-0 max-w-full", className]}
+	title={text}
+	dir="ltr"
+>
 	<span class="truncate whitespace-pre">{start}</span><span
 		class="shrink-0 whitespace-pre"
 	>
