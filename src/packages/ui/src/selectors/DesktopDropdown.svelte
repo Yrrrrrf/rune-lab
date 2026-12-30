@@ -1,6 +1,7 @@
 <script lang="ts" generics="T">
 	import { type Snippet, tick } from "svelte";
 	import { portal } from "../attachments/portal.ts";
+	import { getT } from "../provider/context.ts";
 	import OptionsFilterBar from "./OptionsFilterBar.svelte";
 	import {
 		OptionsFilter,
@@ -30,6 +31,8 @@
 		groups?: SelectorGroup<T>[];
 		searchText?: (option: T) => string;
 	} = $props();
+
+	const t = getT();
 
 	let isOpen = $state(false),
 		triggerEl = $state<HTMLElement>(),
@@ -201,7 +204,7 @@
 				<li
 					class="col-span-full text-xs opacity-60 px-2 py-3 text-center pointer-events-none"
 				>
-					No matches
+					{t("ui.filter.no_matches", "No matches")}
 				</li>
 			{/each}
 		</ul>

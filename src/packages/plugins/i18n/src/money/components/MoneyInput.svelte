@@ -17,6 +17,7 @@
 </script>
 
 <script lang="ts">
+	import { getT } from "rune-lab/ui";
 	import { getCurrencyStore } from "../../context.ts";
 	import { toMinorUnit } from "../primitives/money.ts";
 
@@ -34,6 +35,7 @@
 	}: MoneyInputProps = $props();
 
 	const currencyStore = getCurrencyStore();
+	const t = getT();
 
 	// A MoneyPrimitive always carries minor units.
 	const effectiveUnit = $derived(money ? "minor" : unit);
@@ -164,7 +166,7 @@
 		{placeholder}
 		{disabled}
 		oninput={handleInput}
-		aria-label={`Amount in ${resolvedDisplayCurrency}`}
+		aria-label={`${t("i18n.money.amount_in", "Amount in")} ${resolvedDisplayCurrency}`}
 	/>
 	<span class="text-base-content/30 text-xs font-mono select-none">
 		{resolvedDisplayCurrency}

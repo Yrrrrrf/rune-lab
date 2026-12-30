@@ -69,10 +69,12 @@
 	items={shortcutStore.entries}
 	itemKey={(entry: ShortcutEntry) => entry.id}
 	group={(entry: ShortcutEntry) => entry.scope ?? "global"}
-	subgroup={(entry: ShortcutEntry) => entry.category ?? "General"}
+	subgroup={(entry: ShortcutEntry) =>
+		entry.category ?? t("palettes.category.general", "General")
+	}
 	matches={matchesQuery}
 	sortGroups={sortScopes}
-	groupLabel={scopeLabel}
+	groupLabel={(scope) => t(`palettes.scope.${scope}`, scopeLabel(scope))}
 	title={t("palettes.shortcuts.title", "Keyboard Shortcuts")}
 	subtitle={t(
 		"palettes.shortcuts.subtitle",

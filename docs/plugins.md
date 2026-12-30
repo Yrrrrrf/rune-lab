@@ -121,7 +121,11 @@ plugin would import each other.
 2. Add it to `workspace` in the root `deno.json`, to
    `paths` in `src/tsconfig.json`, and to the aliases and projects in
    `vite.config.ts`.
-3. Run `just ci` and `just build`.
+3. Add its labels to every file in `src/packages/plugins/i18n/src/lang/translations`, or
+   `just test` fails. A component uses `getT()`: `t("counter.reset", "Reset")`. The labels
+   in `settings.ts` are found by id: `settings.<field id>`, and
+   `settings.<field id>.<value>` for an option.
+4. Run `just ci` and `just build`.
 
 ## layout
 

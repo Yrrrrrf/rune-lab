@@ -1,3 +1,5 @@
+import type { Translator } from "rune-lab/core";
+import { fieldLabel } from "rune-lab/ui";
 import type { FieldGroup, SidebarEntry } from "./sections.ts";
 
 function fuzzyScore(query: string, text: string): number {
@@ -36,6 +38,7 @@ export function computeSearchResults(
 	generalGroups: FieldGroup[],
 	shortcuts: { label?: string; keys: string; category?: string }[],
 	commands: { label: string; category?: string; action?: () => void }[],
+	t: Translator,
 ): SearchResult[] {
 	const q = query.trim();
 	if (!q) return [];
@@ -49,8 +52,7 @@ export function computeSearchResults(
 			list.push({
 				type: "section",
 				title: entry.label,
-				description: `Go to ${entry.label} settings section`,
-				badge: "Section",
+				badge: t("palettes.search.section", "Section"),
 				sectionId: entry.id,
 				score,
 			});
@@ -60,16 +62,14 @@ export function computeSearchResults(
 	// (b) each field in each generalGroups[*].fields
 	for (const group of generalGroups) {
 		for (const field of group.fields) {
-			const score = Math.max(
-				fuzzyScore(q, field.label || ""),
-				fuzzyScore(q, group.label),
-			);
+			const label = fieldLabel(t, field);
+			const score = Math.max(fuzzyScore(q, label), fuzzyScore(q, group.label));
 			if (score > 0) {
 				list.push({
 					type: "field",
-					title: field.label || "",
-					description: `Setting in ${group.label}`,
-					badge: group.label,
+					title: label,
+					description: group.label,
+					badge: t("palettes.search.setting", "Setting"),
 					sectionId: "general",
 					score,
 				});
@@ -88,8 +88,8 @@ export function computeSearchResults(
 			list.push({
 				type: "shortcut",
 				title: sh.label || "",
-				description: `Shortcut: ${sh.keys || ""}`,
-				badge: sh.category || "Shortcut",
+				description: sh.keys,
+				badge: t("palettes.search.shortcut", "Shortcut"),
 				sectionId: "shortcuts",
 				score,
 			});
@@ -106,8 +106,8 @@ export function computeSearchResults(
 			list.push({
 				type: "command",
 				title: cmd.label,
-				description: `Command Category: ${cmd.category || "General"}`,
-				badge: "Command",
+				description: cmd.category,
+				badge: t("palettes.search.command", "Command"),
 				sectionId: "commands",
 				action: cmd.action,
 				score,

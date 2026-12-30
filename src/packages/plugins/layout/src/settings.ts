@@ -4,7 +4,7 @@ import { themePresenter } from "./theme-presenter.ts";
 
 export const layoutSettings: SettingsSchema = defineSettings({
 	id: "general",
-	label: "General Settings",
+	label: "General",
 	icon: "lucide:settings",
 	fields: [
 		{

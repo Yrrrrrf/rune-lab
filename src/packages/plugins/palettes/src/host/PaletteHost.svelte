@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getT } from "rune-lab/ui";
 	import { onMount } from "svelte";
 	import { getRegistryStore, getShortcutStore } from "../context.ts";
 	import { installSettingsRoute } from "../settings-modal/route.svelte.ts";
@@ -6,6 +7,7 @@
 
 	const registryStore = getRegistryStore();
 	const shortcutStore = getShortcutStore();
+	const t = getT();
 
 	onMount(() => {
 		const unbindShortcuts = bindShortcuts(shortcutStore);
@@ -35,8 +37,7 @@
 				shortcutStore.register({
 					id: `rl:palette:${palette.id}`,
 					keys: palette.hotkey,
-					label: `Open ${palette.title}`,
-					category: "General",
+					label: t(`palettes.open.${palette.id}`, `Open ${palette.title}`),
 					scope: "global",
 					handler: (e) => {
 						e.preventDefault();
@@ -48,8 +49,7 @@
 				shortcutStore.register({
 					id: `rl:palette:${palette.id}:${entry.section}`,
 					keys: entry.hotkey,
-					label: `Open ${entry.title}`,
-					category: "General",
+					label: t(`palettes.open.${entry.section}`, `Open ${entry.title}`),
 					scope: "global",
 					handler: (e) => {
 						e.preventDefault();
@@ -92,7 +92,9 @@
 			{/if}
 		</div>
 		<form method="dialog" class="modal-backdrop">
-			<button type="submit" onclick={() => registryStore.close()}>close</button>
+			<button type="submit" onclick={() => registryStore.close()}>
+				{t("ui.modal.close", "close")}
+			</button>
 		</form>
 	{/if}
 </dialog>

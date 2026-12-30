@@ -1,5 +1,5 @@
-import type { SettingsFieldSchema } from "rune-lab/core";
-import type { SettingsSection } from "rune-lab/ui";
+import type { SettingsFieldSchema, Translator } from "rune-lab/core";
+import { sectionLabel, type SettingsSection } from "rune-lab/ui";
 
 export interface FieldGroup {
 	id: string;
@@ -20,7 +20,10 @@ export interface ModalModel {
 	standalone: Map<string, SettingsSection>;
 }
 
-export function deriveModalModel(raw: SettingsSection[]): ModalModel {
+export function deriveModalModel(
+	raw: SettingsSection[],
+	t: Translator,
+): ModalModel {
 	const generalGroups: FieldGroup[] = [];
 	const standalone = new Map<string, SettingsSection>();
 
@@ -30,7 +33,7 @@ export function deriveModalModel(raw: SettingsSection[]): ModalModel {
 		} else if (section.fields && section.fields.length > 0) {
 			generalGroups.push({
 				id: section.id,
-				label: section.label,
+				label: sectionLabel(t, section),
 				fields: section.fields,
 				pluginId: section.pluginId,
 			});
@@ -38,13 +41,13 @@ export function deriveModalModel(raw: SettingsSection[]): ModalModel {
 	}
 
 	const sidebar: SidebarEntry[] = [
-		{ id: "general", label: "General", icon: "⚙️" },
+		{ id: "general", label: t("settings.general", "General"), icon: "⚙️" },
 	];
 
 	for (const [id, section] of standalone) {
 		sidebar.push({
 			id,
-			label: section.label,
+			label: sectionLabel(t, section),
 			icon: section.icon ?? "•",
 		});
 	}

@@ -28,7 +28,7 @@ export function useShortcuts(configs: ShortcutConfig[]): {
 				config.handler(event);
 			},
 			label: config.label ?? config.id,
-			category: config.category ?? "General",
+			category: config.category,
 			scope: config.scope ?? "global",
 			enabled: true,
 		}));

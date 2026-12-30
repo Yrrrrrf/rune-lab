@@ -19,6 +19,7 @@
 	 */
 	import type { Snippet } from "svelte";
 	import { onMount, tick } from "svelte";
+	import { getT } from "../provider/context.ts";
 
 	interface Props {
 		items: readonly T[];
@@ -55,11 +56,12 @@
 		groupLabel,
 		title,
 		subtitle,
-		searchPlaceholder = "Search...",
+		searchPlaceholder,
 		autofocus = false,
 		footer,
 	}: Props = $props();
 
+	const t = getT();
 	let input = $state<HTMLInputElement>();
 	let query = $state("");
 
@@ -112,7 +114,7 @@
 					bind:this={input}
 					bind:value={query}
 					type="text"
-					placeholder={searchPlaceholder}
+					placeholder={searchPlaceholder ?? t("ui.list.search", "Search...")}
 					class="input input-sm w-full"
 				/>
 			</div>
@@ -123,9 +125,9 @@
 		{#if groupKeys.length === 0}
 			<div class="py-12 text-center opacity-40 italic">
 				{#if query}
-					No results matching "{query}"
+					{t("ui.list.no_results", "No results for")} "{query}"
 				{:else}
-					Nothing to show
+					{t("ui.list.empty", "Nothing to show")}
 				{/if}
 			</div>
 		{:else}

@@ -1,8 +1,9 @@
 <script lang="ts">
 	import type { SettingsFieldSchema } from "rune-lab/core";
 	import type { Component } from "svelte";
-	import { getKernel } from "../provider/context.ts";
+	import { getKernel, getT } from "../provider/context.ts";
 	import type { SettingsSection } from "../provider/settings-sections.ts";
+	import { fieldLabel, optionLabel } from "./labels.ts";
 
 	let {
 		fields = [],
@@ -18,6 +19,8 @@
 		stores?: { get(id: string): unknown };
 		onCommit?: (fieldId: string, value: unknown) => void;
 	} = $props();
+
+	const t = getT();
 
 	/** The object that holds the field's value. "regions.footer" is `footer` of the store's `regions`. */
 	function locate(field: SettingsFieldSchema) {
@@ -71,7 +74,7 @@
 					class="label pb-1.5 font-medium text-sm text-base-content/80"
 					for={field.id}
 				>
-					{field.label}
+					{fieldLabel(t, field)}
 				</label>
 			{/if}
 
@@ -80,7 +83,7 @@
 					class="label cursor-pointer justify-between py-2 px-1 rounded-lg hover:bg-base-200/50 transition-colors font-medium text-sm text-base-content/80"
 					for={field.id}
 				>
-					{field.label}
+					{fieldLabel(t, field)}
 					<input
 						id={field.id}
 						type="checkbox"
@@ -99,7 +102,7 @@
 					{disabled}
 				>
 					{#each field.options?.(locate(field)?.owner) ?? [] as opt}
-						<option value={opt.value}>{opt.label}</option>
+						<option value={opt.value}>{optionLabel(t, field, opt)}</option>
 					{/each}
 				</select>
 			{:else if field.type === "text"}

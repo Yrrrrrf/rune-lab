@@ -1,4 +1,5 @@
 <script lang="ts" generics="T">
+	import { getT } from "../provider/context.ts";
 	import type { OptionsFilter } from "./options-filter.svelte.ts";
 
 	let {
@@ -13,7 +14,11 @@
 		class?: string;
 	} = $props();
 
-	const tabs = $derived([{ id: "all", label: "All" }, ...filter.groups]);
+	const t = getT();
+	const tabs = $derived([
+		{ id: "all", label: t("ui.filter.all", "All") },
+		...filter.groups,
+	]);
 </script>
 
 {#if filter.showSearch || filter.groups.length > 0}
@@ -23,8 +28,8 @@
 				bind:this={input}
 				bind:value={filter.query}
 				type="search"
-				placeholder="Filter..."
-				aria-label="Filter options"
+				placeholder={t("ui.filter.placeholder", "Filter...")}
+				aria-label={t("ui.filter.label", "Filter options")}
 				class={[
 					"input input-bordered w-full",
 					size === "xs" ? "input-xs" : "input-sm",

@@ -105,7 +105,7 @@
 						<li
 							class="col-span-full text-sm opacity-60 px-2 py-4 text-center pointer-events-none"
 						>
-							No matches
+							{t("ui.filter.no_matches", "No matches")}
 						</li>
 					{/each}
 				</ul>

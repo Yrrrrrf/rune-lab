@@ -1,6 +1,8 @@
 /** How an item of a `ConfigStore` is shown. Text only, so a native `<option>` can use it. */
 export interface PresentedItem {
 	label: string;
+	/** The key of the label's translation, unless `label` is translated already. */
+	key?: string;
 	/** A short leading glyph — an emoji, a flag, a currency symbol. */
 	icon?: string;
 	/** Secondary text, e.g. a key combo or a native-language name. */
@@ -16,6 +18,7 @@ export interface ItemPresenter<T, Id extends string = string> {
 export interface SelectOption {
 	value: string;
 	label: string;
+	key?: string;
 }
 
 /** The `options` of a `select` field: everything its store has available. */
@@ -24,9 +27,9 @@ export function toOptions<T, Id extends string>(
 ): (store: unknown) => SelectOption[] {
 	return (store) =>
 		((store as { available?: T[] } | undefined)?.available ?? []).map(
-			(item) => ({
-				value: presenter.id(item),
-				label: presenter.present(item).label,
-			}),
+			(item) => {
+				const { label, key } = presenter.present(item);
+				return { value: presenter.id(item), label, key };
+			},
 		);
 }

@@ -12,5 +12,5 @@ export function themeLabel(name: string): string {
 
 export const themePresenter: ItemPresenter<Theme> = {
 	id: (t) => t.name,
-	present: (t) => ({ label: themeLabel(t.name) }),
+	present: (t) => ({ label: themeLabel(t.name), key: t.name }),
 };

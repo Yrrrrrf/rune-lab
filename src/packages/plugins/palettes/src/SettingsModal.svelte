@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getSettingsSections } from "rune-lab/ui";
+	import { getSettingsSections, getT } from "rune-lab/ui";
 	import {
 		getCommandStore,
 		getRegistryStore,
@@ -18,7 +18,8 @@
 	const commandStore = getCommandStore();
 	const registry = getRegistryStore();
 
-	const model = $derived(deriveModalModel(getSettingsSections()));
+	const t = getT();
+	const model = $derived(deriveModalModel(getSettingsSections(), t));
 	const activeSectionId = $derived(registry.activeSectionId);
 
 	let searchQuery = $state("");
@@ -37,6 +38,7 @@
 			model.generalGroups,
 			shortcutStore.entries,
 			commandStore.commands,
+			t,
 		),
 	);
 

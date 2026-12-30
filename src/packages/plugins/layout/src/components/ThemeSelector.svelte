@@ -1,16 +1,19 @@
 <script lang="ts">
-	import { ResourceSelector } from "rune-lab/ui";
+	import { getT, ResourceSelector } from "rune-lab/ui";
 	import { getThemeStore } from "../context.ts";
 	import { themeLabel } from "../theme-presenter.ts";
 	import ThemeSwatch from "./ThemeSwatch.svelte";
 
 	const themeStore = getThemeStore();
+	const t = getT();
+	const label = (name: string) => t(name, themeLabel(name));
 </script>
 
 <ResourceSelector
 	store={themeStore}
 	idKey="name"
-	tooltip={themeLabel(String(themeStore.current))}
+	tooltip={label(String(themeStore.current))}
+	searchText={({ name }) => `${name} ${label(name)}`}
 >
 	{#snippet triggerLabel(active: any)}
 		<div class="flex items-center gap-2">
@@ -18,17 +21,17 @@
 		</div>
 	{/snippet}
 
-	{#snippet item(t: any)}
+	{#snippet item(theme: any)}
 		<button
 			type="button"
 			class="flex items-center gap-3 w-full"
-			aria-current={themeStore.current === t.name ? "true" : undefined}
-			aria-pressed={themeStore.current === t.name}
-			onclick={() => themeStore.set(t.name)}
+			aria-current={themeStore.current === theme.name ? "true" : undefined}
+			aria-pressed={themeStore.current === theme.name}
+			onclick={() => themeStore.set(theme.name)}
 		>
-			<ThemeSwatch name={t.name} />
+			<ThemeSwatch name={theme.name} />
 			<span class="flex-grow text-left whitespace-nowrap">
-				{themeLabel(t.name)}
+				{label(theme.name)}
 			</span>
 		</button>
 	{/snippet}

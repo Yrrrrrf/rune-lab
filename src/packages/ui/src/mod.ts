@@ -29,6 +29,7 @@ export {
 export { default as Icon } from "./selectors/Icon.svelte";
 export { default as MiddleCut } from "./selectors/MiddleCut.svelte";
 export { default as ResourceSelector } from "./selectors/ResourceSelector.svelte";
+export { fieldLabel, sectionLabel } from "./settings/labels.ts";
 export { default as SettingsFields } from "./settings/SettingsFields.svelte";
 
 export { version } from "./version.ts";
