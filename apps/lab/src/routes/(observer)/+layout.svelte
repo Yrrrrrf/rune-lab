@@ -1,11 +1,11 @@
 <script lang="ts">
-	import "./layout.css";
+	import "../layout.css";
 	import { namespaced } from "rune-lab/core";
 	import { layout } from "rune-lab/layout";
 	import { observer } from "rune-lab/observer";
 	import { localStorageDriver, RuneProvider, version } from "rune-lab/ui";
 	import type { Snippet } from "svelte";
-	import faviconUrl from "../lib/assets/img/rune.png";
+	import faviconUrl from "../../lib/assets/img/rune.png";
 
 	let { children }: { children: Snippet } = $props();
 </script>
